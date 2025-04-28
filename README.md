@@ -1,6 +1,26 @@
 # Gruppe O
 
+## Usage Backend
 
+Benötigt:
+- Java 21
+- Maven
+- Docker
+
+In einer git bash Konsole im Projekt Verzeichnis:
+```bash
+
+cd backend/
+mvn clean package -DskipTests
+
+# Startet den mysql Server im Hintergrund. docker compose down um ihn zu stoppen.
+docker compose up -d
+
+# Startet den backend Server. Der mysql Server muss gestartet sein.
+java -jar target/backend-0.0.1-SNAPSHOT.jar
+
+#Öffne http://localhost:8080/backend/all. Es sollte eine leere json Datei angezeigt werden.
+```
 
 ## Getting started
 
