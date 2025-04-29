@@ -1,4 +1,4 @@
-package com.example.demo.user;
+package gruppeO.backend.benutzerverwaltung;
 
 import org.springframework.stereotype.Service;
 
