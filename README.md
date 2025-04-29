@@ -22,6 +22,12 @@ java -jar target/backend-0.0.1-SNAPSHOT.jar
 #Öffne http://localhost:8080/backend/all. Es sollte eine leere json Datei angezeigt werden.
 ```
 
+## Usage Frontend
+
+Befehle ausführen in \frontend\SEP-Drive:
+- npm install
+- ng serve --open
+
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
