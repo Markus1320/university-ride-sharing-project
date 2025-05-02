@@ -19,7 +19,7 @@ docker compose up -d
 # Startet den backend Server. Der mysql Server muss gestartet sein.
 java -jar target/backend-0.0.1-SNAPSHOT.jar
 
-#Öffne http://localhost:8080/backend/all. Es sollte eine leere json Datei angezeigt werden.
+#Öffne http://localhost:8080/api/users. Es sollte ein json Datei angezeigt werden.
 ```
 
 ## Usage Frontend
