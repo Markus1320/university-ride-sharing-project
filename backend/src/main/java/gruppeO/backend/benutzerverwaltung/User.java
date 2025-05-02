@@ -1,20 +1,27 @@
 package gruppeO.backend.benutzerverwaltung;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
+import java.time.LocalDate;
 
 @Entity
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String username;
     private String email;
     private String password;
+    private String firstName;
+    private String lastName;
+    @Enumerated(EnumType.STRING)
+    private Role role;
+    private LocalDate birthDate;
+    private String profilePictureURL;
+    private double rating;
+    private int totalRides;
+
 
     public User() {}
 
@@ -22,6 +29,18 @@ public class User {
         this.username = username;
         this.email = email;
         this.password = password;
+    }
+
+    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureURL, double rating, int totalRides) {
+        this.username = username;
+        this.email = email;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.role = role;
+        this.birthDate = birthDate;
+        this.profilePictureURL = profilePictureURL;
+        this.rating = rating;
+        this.totalRides = totalRides;
     }
 
     public Long getId() {
@@ -54,5 +73,35 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getFirstName() { return firstName; }
+
+    public void setFirstName(String firstName) { this.firstName = firstName; }
+
+    public String getLastName() { return lastName; }
+
+    public void setLastName(String lastName) { this.lastName = lastName; }
+
+    public Role getRole() { return role; }
+
+    public void setRole(Role role) { this.role = role; }
+
+    public LocalDate getBirthDate() { return birthDate; }
+
+    public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
+
+    public String getProfilePictureURL() { return profilePictureURL; }
+
+    public void setProfilePictureURL(String profilePictureURL) { this.profilePictureURL = profilePictureURL; }
+
+    public double getRating() { return rating; }
+
+    public void setRating(double rating) { this.rating = rating; }
+
+    public int getTotalRides() { return totalRides; }
+
+    public void setTotalRides(int totalRides) {
+        this.totalRides = totalRides;
     }
 }
