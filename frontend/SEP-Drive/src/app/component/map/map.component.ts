@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import {AfterViewInit, Component, Input} from '@angular/core';
+import * as leaflet from 'leaflet';
+import {Layer} from "leaflet";
 
 @Component({
   selector: 'app-map',
@@ -7,6 +9,80 @@ import { Component } from '@angular/core';
   templateUrl: './map.component.html',
   styleUrl: './map.component.css'
 })
-export class MapComponent {
+export class MapComponent implements AfterViewInit{
+  private markerIcon! : leaflet.Icon;
+  private map! : leaflet.Map;
 
+  private routeLayer! : leaflet.GeoJSON;
+
+  @Input("route") public set routeJson(value : any)
+  {
+    this.routeLayer?.removeFrom(this.map);
+
+    if(value == null) return;
+
+    this.showRoute(value);
+  }
+
+  ngAfterViewInit() {
+    this.markerIcon = leaflet.icon({
+      iconUrl: 'assets/marker-icon.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      iconRetinaUrl: 'assets/marker-icon-2x.png',
+      shadowUrl: 'assets/marker-shadow.png',
+      shadowSize: [41,41],
+    });
+
+    this.createMap();
+  }
+
+  createMap()
+  {
+    this.map = leaflet.map('map');
+    this.map.setView([51.505, -0.09], 13);
+
+    leaflet.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(this.map);
+  }
+
+  showRoute(routeJson : any)
+  {
+    let waypoints : {name: string, coordinates: [number, number]}[] = [];
+    this.routeLayer = leaflet.geoJson(routeJson, {
+      onEachFeature: (feature : any, layer : any) => {
+        if (feature.geometry.type != 'Point') return;
+
+        let name = feature.properties['label'] as string;
+        let coords = feature.geometry.coordinates;
+        waypoints.push({name: name, coordinates: [coords[1], coords[0]]});
+      },
+      style: {
+        color: 'blue'
+      }
+    });
+
+    this.routeLayer.addTo(this.map);
+
+
+    this.routeLayer.eachLayer((layer) => {
+      if(layer instanceof leaflet.Marker) {
+        layer.removeFrom(this.map);
+      }
+    });
+
+    let start = waypoints[0];
+
+    this.map.setView(start.coordinates, 13);
+
+    for(let waypoint of waypoints)
+    {
+      let marker = leaflet.marker(waypoint.coordinates, {icon: this.markerIcon});
+      marker.bindPopup(waypoint.name);
+
+      marker.addTo(this.routeLayer);
+    }
+  }
 }
