@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {MapComponent} from "./component/map/map.component";
 import {RideRequestCreationComponent} from "./component/ride-request-creation/ride-request-creation.component";
 
 @Component({

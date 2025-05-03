@@ -1,6 +1,6 @@
 import {AfterViewInit, Component, Input} from '@angular/core';
 import * as leaflet from 'leaflet';
-import {Layer} from "leaflet";
+import {Feature, Point} from 'geojson';
 
 @Component({
   selector: 'app-map',
@@ -52,11 +52,12 @@ export class MapComponent implements AfterViewInit{
   {
     let waypoints : {name: string, coordinates: [number, number]}[] = [];
     this.routeLayer = leaflet.geoJson(routeJson, {
-      onEachFeature: (feature : any, layer : any) => {
+      onEachFeature: (feature : Feature, layer : any) => {
         if (feature.geometry.type != 'Point') return;
 
-        let name = feature.properties['label'] as string;
-        let coords = feature.geometry.coordinates;
+        let name = feature.properties != null && feature.properties['label'] != undefined ?
+          feature.properties['label'] as string : '';
+        let coords = (feature.geometry as Point).coordinates;
         waypoints.push({name: name, coordinates: [coords[1], coords[0]]});
       },
       style: {
@@ -80,7 +81,7 @@ export class MapComponent implements AfterViewInit{
     for(let waypoint of waypoints)
     {
       let marker = leaflet.marker(waypoint.coordinates, {icon: this.markerIcon});
-      marker.bindPopup(waypoint.name);
+      if(waypoint.name != '') marker.bindPopup(waypoint.name);
 
       marker.addTo(this.routeLayer);
     }
