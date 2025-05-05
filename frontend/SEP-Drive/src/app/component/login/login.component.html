@@ -1,1 +1,43 @@
-<p>login works!</p>
+<div class="login-wrapper">
+  <div class="login-frame">
+    <h1>Login bei SEP-Drive</h1>
+    <br>
+    <form #loginForm="ngForm" (ngSubmit)="login()">
+      <div class="form-group">
+        <input [(ngModel)]="username"
+               name="username"
+               id="username"
+               placeholder="Benutzername"
+               class="input-group"
+               required>
+      </div>
+
+      <div class="form-group-1">
+        <input [(ngModel)]="password"
+               type="password"
+               name="password"
+               id="password"
+               placeholder="Passwort"
+               class="input-group"
+               required>
+      </div>
+
+      <div class="form-group">
+        <button type="submit" [disabled]="!loginForm.valid">Login</button>
+      </div>
+
+      <div *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+    </form>
+
+    <div class="form-group">
+      <button
+        style="background: none; border: none; color: blue; cursor: pointer"
+        (click)="registration()">Noch keinen Account?
+      </button>
+    </div>
+
+  </div>
+</div>
