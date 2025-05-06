@@ -1,4 +1,4 @@
-<body>
+<!-- <body>
   <div class="user-profiles-container">
     <div class="user-profile" *ngFor="let user of users">
       <div class="user-profile-info-container">
@@ -31,34 +31,24 @@
       </div>
     </div>
   </div>
-</body>
-<!-- <body>
-<div class="profile-container">
-
-  <div class="profile-card">
-    <h2>anna_b</h2>
-    <p class="role">Rolle: Kunde</p>
-    <img src="https://via.placeholder.com/100" alt="Profilbild Kunde">
-    <p>Vorname: Anna</p>
-    <p>Nachname: Becker</p>
-    <p>E-Mail: anna.bAexample.com</p>
-    <p>Geburtsdatum: 12.08.1985</p>
-    <div class="rating">⭐⭐⭐⭐✰</div>
-    <p>Gesamtzahl der Fahrten: 123</p>
-  </div>
-
-  <div class="profile-card">
-    <h2>peter_m</h2>
-    <p class="role">Rolle: Fahrer</p>
-    <img src="https://via.placeholder.com/100" alt="Profilbild Fahrer">
-    <p>Vorname: Peter</p>
-    <p>Nachname: Müller</p>
-    <p>E-Mail: peter.mAexample.com</p>
-    <p>Geburtsdatum: 25.03.1978</p>
-    <p>Auto-Klasse: Medium</p>
-    <div class="rating">⭐⭐⭐⭐✰</div>
-    <p>Gesamtzahl der Fahrten: 456</p>
-  </div>
-
-</div>
 </body> -->
+
+<body>
+  <div class="profile-container">
+
+    <!-- Profil -->
+    <div class="profile-container-card" *ngFor="let user of users">
+      <h2 class="profile-username" [textContent]="user.username">anna_b</h2>
+      <p class="profile-role">Rolle: Kunde</p>
+      <ul class="profile-info-list">
+        <li><span class="profile-info-label">Vorname:</span><span class="profile-info-value" [textContent]="user.firstName"></span></li>
+        <li><span class="profile-info-label">Nachname:</span><span class="profile-info-value" [textContent]="user.lastName"></span></li>
+        <li><span class="profile-info-label">E-Mail:</span><span class="profile-info-value" [textContent]="user.email"></span></li>
+        <li><span class="profile-info-label">Geburtsdatum:</span><span class="profile-info-value" [textContent]="getDateAsString(user.birthDate)"></span></li>
+        <li><span class="profile-info-label">Rating:</span><span class="profile-info-value" [textContent]="user.rating">⭐⭐⭐⭐✰</span></li>
+        <li><span class="profile-info-label">Fahrten:</span><span class="profile-info-value" [textContent]="user.totalRides"></span></li>
+      </ul>
+
+    </div>
+  </div>
+</body>
