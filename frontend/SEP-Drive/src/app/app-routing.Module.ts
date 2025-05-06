@@ -1,8 +1,9 @@
-import { Routes } from '@angular/router';
-import { LoginComponent } from './component/login/login.component';
+import {RouterModule, Routes} from "@angular/router";
+import {LoginComponent} from "./component/login/login.component";
 import {RegistrationComponent} from "./component/registration/registration.component";
 import {RideRequestCreationComponent} from "./component/ride-request-creation/ride-request-creation.component";
 import {UserprofilesComponent} from "./component/userprofiles/userprofiles.component";
+import {NgModule} from "@angular/core";
 
 export const routes: Routes = [
   {path: '', component: LoginComponent },  // Startseite = LoginComponent
@@ -10,3 +11,10 @@ export const routes: Routes = [
   {path: 'ride-request-creation', component: RideRequestCreationComponent},
   {path: 'user-profiles', component: UserprofilesComponent}
 ];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {
+}

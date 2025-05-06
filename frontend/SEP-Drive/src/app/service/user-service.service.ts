@@ -18,7 +18,7 @@ export class UserServiceService {
       firstName: "Max",
       lastName: "Mustermann",
       username: "maxmuster",
-      email: "musterœgmail.com",
+      email: "muster@gmail.com",
       birthDate: new Date(Date.now()),
       rating: 4,
       totalRides: 7
@@ -27,12 +27,13 @@ export class UserServiceService {
       firstName: "Erika",
       lastName: "Mustermann",
       username: "erikamuster",
-      email: "erikamusterœgmail.com",
+      email: "erikamuster@gmail.com",
       birthDate: new Date(Date.now()),
       rating: 5,
       totalRides: 5
     }));
 
     return of(users);
+
   }
 }

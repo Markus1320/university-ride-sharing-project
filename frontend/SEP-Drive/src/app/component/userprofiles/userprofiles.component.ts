@@ -1,14 +1,10 @@
 import {Component, OnInit} from '@angular/core';
 import {UserServiceService} from "../../service/user-service.service";
 import {User} from "../../model/User";
-import {NgForOf} from "@angular/common";
 
 @Component({
   selector: 'app-userprofiles',
-  standalone: true,
-  imports: [
-    NgForOf
-  ],
+  standalone: false,
   templateUrl: './userprofiles.component.html',
   styleUrl: './userprofiles.component.css'
 })

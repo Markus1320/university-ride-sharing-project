@@ -1,81 +1,70 @@
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f8f8f8;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f3f4f6;
   margin: 0;
-  padding: 20px;
-}
-
-.user-profile {
-  border-style: solid;
-  border-width: 1px;
-  border-radius: 20px;
-  padding: 20px;
-  margin-right: 10px;
-  background-color: aqua;
-
-}
-
-.user-profiles-container {
+  padding: 40px 20px;
   display: flex;
-  flex-direction: row;
-
-}
-
-.user-profile-text {
-  margin: 0;
-  padding: 0;
-}
-
-.user-profile-info-container {
-  display: flex;
-  flex-direction: row;
-
-}
-
-.user-profile-info-label {
-  margin-right: 10px;
-}
-
-/*
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f8f8f8;
-  margin: 0;
-  padding: 20px;
+  justify-content: center;
 }
 
 .profile-container {
   display: flex;
-  gap: 20px;
-  justify-content: center;
   flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
 }
 
-.profile-card {
-  background-color: white;
+.profile-container-card {
+  background: #fff;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  padding: 20px;
-  width: 280px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  padding: 24px;
   text-align: center;
 }
 
-.profile-card img {
-  border-radius: 50%;
+.profile-pic {
   width: 100px;
   height: 100px;
+  border-radius: 50%;
   object-fit: cover;
-  margin: 10px 0;
+  margin-bottom: 12px;
 }
 
-.role {
-  color: #666;
-  font-size: 0.9em;
-  margin-bottom: 10px;
+.profile-username {
+  margin: 8px 0 4px;
+  font-size: 1.4em;
+  color: #333;
 }
 
-.rating {
-  font-size: 1.2em;
-  color: #f5a623;
-  margin: 8px 0;
-} */
+.profile-role {
+  margin: 0 0 16px;
+  font-size: 0.95em;
+  color: #888;
+}
+
+.profile-info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.profile-info-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 0.95em;
+  color: #444;
+}
+
+
+.profile-info-label {
+  flex-basis: 130px; /* fester Abstand für alle Labels */
+  font-weight: bold;
+  text-align: left;
+}
+
+.profile-info-value {
+  flex: 1;
+  text-align: left;
+}

@@ -4,8 +4,7 @@ import {Feature, Point} from 'geojson';
 
 @Component({
   selector: 'app-map',
-  standalone: true,
-  imports: [],
+  standalone: false,
   templateUrl: './map.component.html',
   styleUrl: './map.component.css'
 })

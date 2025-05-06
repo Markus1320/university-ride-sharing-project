@@ -14,7 +14,7 @@ public class RegisterUserService {
 	private UserRepository userRepo;
 
 	public User registerUser(RegisterUserDto userData) {
-		User newUser = new User(userData.getUsername(), userData.getEmail(), userData.getPassword());
+		User newUser = new User(userData.username(), userData.email(), userData.password());
 		userRepo.save(newUser);
 		return newUser;
 	}
