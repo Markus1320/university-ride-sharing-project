@@ -1,8 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {MapComponent} from "../map/map.component";
 import {RouteServiceService} from "../../service/route-service.service";
-import {CommonModule} from "@angular/common";
-import {FormsModule} from "@angular/forms";
 import {Address} from "../../model/Address";
 
 enum PointSelectionOption
@@ -21,8 +18,7 @@ class PointOfInterest
 
 @Component({
   selector: 'app-ride-request-creation',
-  standalone: true,
-  imports: [MapComponent, CommonModule, FormsModule],
+  standalone: false,
   templateUrl: './ride-request-creation.component.html',
   styleUrl: './ride-request-creation.component.css'
 })
