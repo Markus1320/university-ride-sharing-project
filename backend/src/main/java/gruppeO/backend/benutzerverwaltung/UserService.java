@@ -16,6 +16,9 @@ public class UserService {
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
+    public List<User> getUsersByEmail(String email) {
+        return userRepository.findAllByEmail(email);
+    }
 
     public User createUser(User user) {
         return userRepository.save(user);

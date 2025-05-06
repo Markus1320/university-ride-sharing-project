@@ -18,6 +18,10 @@ public class UserController {
     public List<User> getUsers() {
         return userService.getAllUsers();
     }
+    @GetMapping("/email/{email}")
+    public List<User> getUsersByEmail(@PathVariable String email) {
+        return userService.getUsersByEmail(email);
+    }
 
     @PostMapping
     public User createUser(@RequestBody User user) {

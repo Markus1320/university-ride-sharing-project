@@ -5,14 +5,23 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
+import java.time.LocalDateTime;
+
 @Entity
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
+
     private String username;
+    @Column(unique = true)
     private String email;
     private String password;
+    // Für Zwei-Faktor-Authentifizierung
+    private String otpCode;
+    private LocalDateTime otpExpiry;
+    private boolean otpVerified;
     private String firstName;
     private String lastName;
     @Enumerated(EnumType.STRING)
@@ -73,6 +82,30 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getOtpCode() {
+        return otpCode;
+    }
+
+    public void setOtpCode(String otpCode) {
+        this.otpCode = otpCode;
+    }
+
+    public LocalDateTime getOtpExpiry() {
+        return otpExpiry;
+    }
+
+    public void setOtpExpiry(LocalDateTime otpExpiry) {
+        this.otpExpiry = otpExpiry;
+    }
+
+    public boolean isOtpVerified() {
+        return otpVerified;
+    }
+
+    public void setOtpVerified(boolean otpVerified) {
+        this.otpVerified = otpVerified;
     }
 
     public String getFirstName() { return firstName; }
