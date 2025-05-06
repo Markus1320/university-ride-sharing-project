@@ -15,22 +15,22 @@ export class UserServiceService {
   public getUsers() : Observable<User[]> {
     let users: User[] = [];
     users.push(Object.assign(new User(),{
-      firstname: "Max",
-      lastname: "Mustermann",
+      firstName: "Max",
+      lastName: "Mustermann",
       username: "maxmuster",
       email: "musterœgmail.com",
-      birthdate: new Date(Date.now()),
-      ratingsum: 13,
-      ratingcount: 3
+      birthDate: new Date(Date.now()),
+      rating: 4,
+      totalRides: 7
     }),
     Object.assign(new User(), {
-      firstname: "Erika",
-      lastname: "Mustermann",
+      firstName: "Erika",
+      lastName: "Mustermann",
       username: "erikamuster",
       email: "erikamusterœgmail.com",
-      birthdate: new Date(Date.now()),
-      ratingsum: 15,
-      ratingcount: 3
+      birthDate: new Date(Date.now()),
+      rating: 5,
+      totalRides: 5
     }));
 
     return of(users);

@@ -1,28 +1,64 @@
-<div class="user-profiles-container">
-  <div class="user-profile" *ngFor="let user of users">
-    <div class="user-profile-info-container">
-      <label class="user-profile-info-label">Vorname:</label>
-      <p class="user-profile-text" [textContent]="user.firstname"></p>
-    </div>
-    <div class="user-profile-info-container">
-      <label class="user-profile-info-label">Nachname:</label>
-      <p class="user-profile-text" [textContent]="user.lastname"></p>
-    </div>
-    <div class="user-profile-info-container">
-      <label class="user-profile-info-label">Benutzername:</label>
-      <p class="user-profile-text" [textContent]="user.username"></p>
-    </div>
-    <div class="user-profile-info-container">
-      <label class="user-profile-info-label">Email:</label>
-      <p class="user-profile-text" [textContent]="user.email"></p>
-    </div>
-    <div class="user-profile-info-container">
-      <label class="user-profile-info-label">Geburtsdatum:</label>
-      <p class="user-profile-text" [textContent]="getDateAsString(user.birthdate)"></p>
-    </div>
-    <div class="user-profile-info-container">
-      <label class="user-profile-info-label">Bewertung:</label>
-      <p class="user-profile-text" [textContent]="user.getRating()"></p>
+<body>
+  <div class="user-profiles-container">
+    <div class="user-profile" *ngFor="let user of users">
+      <div class="user-profile-info-container">
+        <label class="user-profile-info-label">Vorname:</label>
+        <p class="user-profile-text" [textContent]="user.firstName"></p>
+      </div>
+      <div class="user-profile-info-container">
+        <label class="user-profile-info-label">Nachname:</label>
+        <p class="user-profile-text" [textContent]="user.lastName"></p>
+      </div>
+      <div class="user-profile-info-container">
+        <label class="user-profile-info-label">Benutzername:</label>
+        <p class="user-profile-text" [textContent]="user.username"></p>
+      </div>
+      <div class="user-profile-info-container">
+        <label class="user-profile-info-label">Email:</label>
+        <p class="user-profile-text" [textContent]="user.email"></p>
+      </div>
+      <div class="user-profile-info-container">
+        <label class="user-profile-info-label">Geburtsdatum:</label>
+        <p class="user-profile-text" [textContent]="getDateAsString(user.birthDate)"></p>
+      </div>
+      <div class="user-profile-info-container">
+        <label class="user-profile-info-label">Bewertung:</label>
+        <p class="user-profile-text" [textContent]="user.rating"></p>
+      </div>
+      <div class="user-profile-info-container">
+        <label class="user-profile-info-label">Gesamtanzahl:</label>
+        <p class="user-profile-text" [textContent]="user.totalRides"></p>
+      </div>
     </div>
   </div>
+</body>
+<!-- <body>
+<div class="profile-container">
+
+  <div class="profile-card">
+    <h2>anna_b</h2>
+    <p class="role">Rolle: Kunde</p>
+    <img src="https://via.placeholder.com/100" alt="Profilbild Kunde">
+    <p>Vorname: Anna</p>
+    <p>Nachname: Becker</p>
+    <p>E-Mail: anna.bAexample.com</p>
+    <p>Geburtsdatum: 12.08.1985</p>
+    <div class="rating">⭐⭐⭐⭐✰</div>
+    <p>Gesamtzahl der Fahrten: 123</p>
+  </div>
+
+  <div class="profile-card">
+    <h2>peter_m</h2>
+    <p class="role">Rolle: Fahrer</p>
+    <img src="https://via.placeholder.com/100" alt="Profilbild Fahrer">
+    <p>Vorname: Peter</p>
+    <p>Nachname: Müller</p>
+    <p>E-Mail: peter.mAexample.com</p>
+    <p>Geburtsdatum: 25.03.1978</p>
+    <p>Auto-Klasse: Medium</p>
+    <div class="rating">⭐⭐⭐⭐✰</div>
+    <p>Gesamtzahl der Fahrten: 456</p>
+  </div>
+
 </div>
+</body> -->

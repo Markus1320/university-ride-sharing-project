@@ -1,14 +1,22 @@
 export class User {
 
-  public firstname: string = "";
-  public lastname: string = "";
+  public id: number = 0;
+  public firstName: string = "";
+  public lastName: string = "";
   public username: string = "";
   public email: string = "";
-  public birthdate: Date = new Date();
-  public ratingsum: number = 0;
-  public ratingcount: number = 0;
+  public password: string = "";
+  public birthDate: Date = new Date();
+  public profilePictureURL: string = "";
+  public rating: number = 0;
+  public totalRides: number = 0;
 
-  public getRating() : number {
-    return this.ratingsum / this.ratingcount;
-  }
+  public otpCode: string = "";
+  public otpExpiry: Date = new Date();
+  public otpVerified: boolean = false;
+  public role: UserRole = UserRole.CUSTOMER;
+}
+
+export enum UserRole {
+  CUSTOMER= "Kunde", DRIVER = "Fahrer"
 }
