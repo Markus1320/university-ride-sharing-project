@@ -1,9 +1,38 @@
 import { Injectable } from '@angular/core';
+import {HttpClient} from "@angular/common/http";
+import {Observable, of} from "rxjs";
+import {User} from "../model/User";
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserServiceService {
 
-  constructor() { }
+  constructor(private http: HttpClient) {
+
+  }
+
+  public getUsers() : Observable<User[]> {
+    let users: User[] = [];
+    users.push(Object.assign(new User(),{
+      firstName: "Max",
+      lastName: "Mustermann",
+      username: "maxmuster",
+      email: "musterœgmail.com",
+      birthDate: new Date(Date.now()),
+      rating: 4,
+      totalRides: 7
+    }),
+    Object.assign(new User(), {
+      firstName: "Erika",
+      lastName: "Mustermann",
+      username: "erikamuster",
+      email: "erikamusterœgmail.com",
+      birthDate: new Date(Date.now()),
+      rating: 5,
+      totalRides: 5
+    }));
+
+    return of(users);
+  }
 }
