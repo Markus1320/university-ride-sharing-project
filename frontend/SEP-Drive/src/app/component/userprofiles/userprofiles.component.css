@@ -1,0 +1,30 @@
+.user-profile {
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 20px;
+  padding: 20px;
+  margin-right: 10px;
+  background-color: aqua;
+
+}
+
+.user-profiles-container {
+  display: flex;
+  flex-direction: row;
+
+}
+
+.user-profile-text {
+  margin: 0;
+  padding: 0;
+}
+
+.user-profile-info-container {
+  display: flex;
+  flex-direction: row;
+
+}
+
+.user-profile-info-label {
+  margin-right: 10px;
+}

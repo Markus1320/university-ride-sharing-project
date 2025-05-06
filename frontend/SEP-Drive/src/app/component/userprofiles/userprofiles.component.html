@@ -1,1 +1,28 @@
-<p>userprofiles works!</p>
+<div class="user-profiles-container">
+  <div class="user-profile" *ngFor="let user of users">
+    <div class="user-profile-info-container">
+      <label class="user-profile-info-label">Vorname:</label>
+      <p class="user-profile-text" [textContent]="user.firstname"></p>
+    </div>
+    <div class="user-profile-info-container">
+      <label class="user-profile-info-label">Nachname:</label>
+      <p class="user-profile-text" [textContent]="user.lastname"></p>
+    </div>
+    <div class="user-profile-info-container">
+      <label class="user-profile-info-label">Benutzername:</label>
+      <p class="user-profile-text" [textContent]="user.username"></p>
+    </div>
+    <div class="user-profile-info-container">
+      <label class="user-profile-info-label">Email:</label>
+      <p class="user-profile-text" [textContent]="user.email"></p>
+    </div>
+    <div class="user-profile-info-container">
+      <label class="user-profile-info-label">Geburtsdatum:</label>
+      <p class="user-profile-text" [textContent]="getDateAsString(user.birthdate)"></p>
+    </div>
+    <div class="user-profile-info-container">
+      <label class="user-profile-info-label">Bewertung:</label>
+      <p class="user-profile-text" [textContent]="user.getRating()"></p>
+    </div>
+  </div>
+</div>
