@@ -1,7 +1,6 @@
 package gruppeO.backend.benutzerverwaltung.userprofile;
 
 import gruppeO.backend.benutzerverwaltung.Role;
-import gruppeO.backend.benutzerverwaltung.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
