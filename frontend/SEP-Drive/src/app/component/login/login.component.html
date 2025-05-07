@@ -24,10 +24,11 @@
 
       <div class="form-group">
         <button type="submit" [disabled]="!loginForm.valid">Login</button>
-      </div>
 
-      <div *ngIf="errorMessage">
-        {{ errorMessage }}
+        <div *ngIf="errorMessage" class="text-danger">
+          {{ errorMessage }}
+        </div>
+
       </div>
 
     </form>

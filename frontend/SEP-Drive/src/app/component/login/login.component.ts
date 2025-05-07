@@ -11,7 +11,7 @@ export class LoginComponent {
 
   constructor(private router: Router) {}
 
-  errorMessage: string = '';
+  errorMessage = '';
 
   username='';
   password='';
@@ -21,11 +21,10 @@ export class LoginComponent {
 
   login() {
     if(this.username == this.valid_username && this.password == this.valid_password){
-      this.router.navigate(['ride-request-creation'])
+      this.router.navigate(['two-factor-authentication'])
     }
     else {
       this.errorMessage = 'Benutzername oder Passwort ist falsch'
-      alert("Benutzername oder Passwort ist falsch")
     }
   }
 

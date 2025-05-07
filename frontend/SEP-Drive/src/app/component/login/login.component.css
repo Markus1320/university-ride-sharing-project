@@ -41,5 +41,6 @@ button, input {
 
 .text-danger {
   color: red;
+  margin-bottom: 25px;
 }
 
