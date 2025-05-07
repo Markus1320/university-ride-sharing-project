@@ -30,7 +30,7 @@ public class User {
     private String profilePictureURL;
     private double rating;
     private int totalRides;
-
+    private double totalRatings;
 
     public User() {}
 
@@ -40,7 +40,7 @@ public class User {
         this.password = password;
     }
 
-    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureURL, double rating, int totalRides) {
+    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureURL, double rating, int totalRides, double totalRatings) {
         this.username = username;
         this.email = email;
         this.firstName = firstName;
@@ -50,6 +50,7 @@ public class User {
         this.profilePictureURL = profilePictureURL;
         this.rating = rating;
         this.totalRides = totalRides;
+        this.totalRatings = totalRatings;
     }
 
     public Long getId() {
@@ -137,4 +138,8 @@ public class User {
     public void setTotalRides(int totalRides) {
         this.totalRides = totalRides;
     }
+
+    public double getTotalRatings() { return totalRatings; }
+
+    public void setTotalRatings(double totalRatings) { this.totalRatings = totalRatings; }
 }
