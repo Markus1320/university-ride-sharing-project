@@ -30,11 +30,11 @@ public class InitDatabaseTestData {
 
             if (userservice.getUserByUsername("erikamuster").isEmpty())
                 repo.save(new User("erikamuster", "erikamuster@gmail.com", "Erika", "Mustermann", null, LocalDate.now(),
-                        null, 0, 0));
+                        null, 0, 0, 0));
             if (userservice.getUserByUsername("maxmuster").isEmpty())
                 repo.save(new User("maxmuster", "maxmuster@gmail.com", "Max", "Mustermann", null, LocalDate.now(), null,
                         0,
-                        0));
+                        0, 0));
         };
     }
 }
