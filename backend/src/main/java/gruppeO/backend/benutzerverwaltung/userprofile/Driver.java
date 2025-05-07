@@ -11,6 +11,8 @@ public class Driver extends User {
     @Enumerated(EnumType.STRING)
     private CarClass carClass;
 
+    public Driver() {}
+
     public CarClass getCarClass() {
         return carClass;
     }
