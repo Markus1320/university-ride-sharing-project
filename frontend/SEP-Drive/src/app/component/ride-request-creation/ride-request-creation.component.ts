@@ -1,11 +1,12 @@
 import {Component, OnInit} from '@angular/core';
 import {RouteServiceService} from "../../service/route-service.service";
 import {Address} from "../../model/Address";
+import {CarClass} from "../../model/CarClass";
 
 enum PointSelectionOption
 {
   currentPosition =  'Aktueller Standort',
-  address = 'Addresse',
+  address = 'Adresse',
   poi = 'Point of Interest',
   coordinates = 'Koordinaten'
 }
@@ -37,6 +38,8 @@ export class RideRequestCreationComponent implements OnInit{
 
   startCoordinates : [number, number] = [0, 0];
   endCoordinates : [number, number] = [0, 0];
+
+  carClass : CarClass = CarClass.Small;
 
   hasValidStart : boolean = false;
   hasValidEnd : boolean = false;
@@ -216,9 +219,15 @@ export class RideRequestCreationComponent implements OnInit{
     return Array.from(this.pois.keys());
   }
 
+  getCarClasses()
+  {
+    return Object.values(CarClass);
+  }
+
   onCreateButtonClicked()
   {
     console.log("Start Coordinates: " + this.startCoordinates[0] + ", " + this.startCoordinates[1]);
     console.log("End Coordinates: " + this.endCoordinates[0] + ", " + this.endCoordinates[1]);
+    console.log("Car Class: " + this.carClass);
   }
 }

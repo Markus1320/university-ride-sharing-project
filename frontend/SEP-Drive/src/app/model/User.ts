@@ -1,3 +1,5 @@
+import {UserRole} from "./UserRole";
+
 export class User {
 
   public id: number = 0;
@@ -17,6 +19,4 @@ export class User {
   public role: UserRole = UserRole.CUSTOMER;
 }
 
-export enum UserRole {
-  CUSTOMER= "Kunde", DRIVER = "Fahrer"
-}
+

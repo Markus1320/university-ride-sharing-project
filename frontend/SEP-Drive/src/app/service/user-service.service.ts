@@ -13,7 +13,8 @@ export class UserServiceService {
   }
 
   public getUsers() : Observable<User[]> {
-    let users: User[] = [];
+    return this.http.get<User[]>("http://localhost:8080/api/users");
+    /*let users: User[] = [];
     users.push(Object.assign(new User(),{
       firstName: "Max",
       lastName: "Mustermann",
@@ -34,6 +35,6 @@ export class UserServiceService {
     }));
 
     return of(users);
-
+*/
   }
 }

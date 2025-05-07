@@ -24,7 +24,7 @@ export class UserprofilesComponent implements OnInit {
   }
 
   getDateAsString(date: Date) : string {
-    return date.toLocaleDateString();
+    return new Date(date).toLocaleDateString();
   }
 
 }

@@ -1,16 +1,16 @@
 export class Address
 {
-  public plz : number = 0;
+  public plz : string = '';
   public city : string = '';
   public street : string = '';
-  public houseNumber : number = 0;
+  public houseNumber : string = '';
 
   public isValid() : boolean
   {
-    return this.plz.toString().length == 5 &&
+    return this.plz.length == 5 &&
       this.city != '' &&
       this.street != '' &&
-      this.houseNumber > 0;
+      this.houseNumber != '';
   }
 
   toString() : string

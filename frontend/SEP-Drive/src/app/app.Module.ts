@@ -14,6 +14,7 @@ import {RouteServiceService} from "./service/route-service.service";
 import {TwoFactorAuthenticationComponent} from "./component/two-factor-authentication/two-factor-authentication.component";
 import {CommonModule} from "@angular/common";
 import {AppRoutingModule} from "./app-routing.Module";
+import {AddressInputComponent} from "./component/address-input/address-input.component";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -22,7 +23,8 @@ import {AppRoutingModule} from "./app-routing.Module";
     UserprofilesComponent,
     MapComponent,
     RideRequestCreationComponent,
-    TwoFactorAuthenticationComponent
+    TwoFactorAuthenticationComponent,
+    AddressInputComponent
   ],
   bootstrap: [AppComponent],
   imports: [AppRoutingModule, BrowserModule,
