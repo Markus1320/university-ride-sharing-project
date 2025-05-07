@@ -12,20 +12,29 @@ import java.time.LocalDate;
 public class InitDatabaseTestData {
 
     private final PasswordEncoder passwordEncoder;
+    private final UserService userservice;
 
-    public InitDatabaseTestData(PasswordEncoder passwordEncoder) {
+    public InitDatabaseTestData(PasswordEncoder passwordEncoder, UserService userservice) {
         this.passwordEncoder = passwordEncoder;
+        this.userservice = userservice;
     }
 
     @Bean
     CommandLineRunner initDatabase(UserRepository repo) {
         return args -> {
-            repo.save(new User("Max", "max.sepdrive@gmail.com", passwordEncoder.encode("1234")));
-            repo.save(new User("Anna", "anna@example.com", passwordEncoder.encode("1234")));
-            repo.save(new User("erikamuster", "erikamuster@gmail.com", "Erika", "Mustermann", null, LocalDate.now(),
-                    null, 0, 0));
-            repo.save(new User("maxmuster", "maxmuster@gmail.com", "Max", "Mustermann", null, LocalDate.now(), null, 0,
-                    0));
+            if (userservice.getUserByUsername("Max").isEmpty())
+                repo.save(new User("Max", "max.sepdrive@gmail.com", passwordEncoder.encode("1234")));
+
+            if (userservice.getUserByUsername("Anna").isEmpty())
+                repo.save(new User("Anna", "anna@example.com", passwordEncoder.encode("1234")));
+
+            if (userservice.getUserByUsername("erikamuster").isEmpty())
+                repo.save(new User("erikamuster", "erikamuster@gmail.com", "Erika", "Mustermann", null, LocalDate.now(),
+                        null, 0, 0));
+            if (userservice.getUserByUsername("maxmuster").isEmpty())
+                repo.save(new User("maxmuster", "maxmuster@gmail.com", "Max", "Mustermann", null, LocalDate.now(), null,
+                        0,
+                        0));
         };
     }
 }
