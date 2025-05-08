@@ -1,19 +1,25 @@
 <div class="authentication-wrapper">
+
   <div class="authentication-frame">
+
     <h1>Zwei-Faktor-Authentifizierung</h1>
+
     <br>
+
     <form #authenticationForm="ngForm" (ngSubmit)="authenticate()">
+
       <div class="form-group">
+
         <input [(ngModel)]="authentication_code"
                name="username"
                id="username"
                placeholder="Sicherheitscode"
                class="input-group"
                required>
-      </div>
 
-      <div class="form-group">
-        <button type="submit" [disabled]="!authenticationForm.valid">Überprüfen</button>
+        <button
+          type="submit" [disabled]="!authenticationForm.valid">Überprüfen
+        </button>
 
         <div *ngIf="errorMessage" class="text-danger">
           {{ errorMessage }}
@@ -24,11 +30,15 @@
     </form>
 
     <div class="form-group">
+
       <button
         style="background: none; border: none; color: blue; cursor: pointer"
         (click)="resend()">E-Mail erneut senden?
       </button>
+
     </div>
 
+
   </div>
+
 </div>

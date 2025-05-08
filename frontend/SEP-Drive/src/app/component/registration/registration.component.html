@@ -1,1 +1,81 @@
-<p>registration works!</p>
+<div class="registration-wrapper">
+
+  <div class="registration-frame">
+
+    <h1>Registrierung bei SEP-Drive</h1>
+
+    <br>
+
+    <form #RegistrationForm="ngForm" (ngSubmit)="registrate()">
+
+      <div class="form-group">
+
+        <input [(ngModel)]="user.username"
+               name="username"
+               id="username"
+               placeholder="Benutzername"
+               class="input-group"
+               required>
+
+        <input [(ngModel)]="user.firstName"
+               name="firstname"
+               id="firstname"
+               placeholder="Vorname"
+               required>
+
+        <input [(ngModel)]="user.lastName"
+               name="lastname"
+               id="lastname"
+               placeholder="Nachname"
+               required>
+
+        <input #email="ngModel" [(ngModel)]="user.email"
+               name="email"
+               id="email"
+               placeholder="E-Mail-Adresse"
+               type="email"
+               email
+               required>
+        <div *ngIf="email.touched && email.invalid" class="text-danger">
+          Bitte gib eine gültige E-Mail-Adresse ein
+        </div>
+
+        <input [(ngModel)]="user.password"
+               name="password"
+               id="password"
+               placeholder="Passwort"
+               type="password"
+               required>
+
+        <label for="birthdate">Geburtsdatum:</label>
+        <input [(ngModel)]="user.birthDate"
+               name="birthdate"
+               id="birthdate"
+               type="date"
+               max="2024-12-31"
+               min="1900-01-01"
+               required>
+
+        <label for="role">Rolle auswählen:</label>
+        <select [(ngModel)]="user.role" name="role" id="role" required>
+          <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+        </select>
+
+        <label for="profilepicture">Profilbild (optional):</label>
+        <input name="profilepicture"
+               id="profilepicture"
+               type="file"
+               accept="image/*"
+               (change)="fileselect($event)">
+
+        <button
+          type="submit" [disabled]="!RegistrationForm.valid">Registrieren
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

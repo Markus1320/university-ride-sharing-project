@@ -1,0 +1,51 @@
+.registration-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh
+}
+
+.registration-frame {
+  display: flex;
+  min-height: 500px;
+  width: 450px;
+  flex-direction: column;
+  align-items: center;
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 5px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 5px;
+}
+
+input, label {
+  height: 30px;
+  width: 350px;
+  font-family: 'Arial', sans-serif;
+  font-size: large;
+}
+
+button {
+  height: 35px;
+  width: 150px;
+}
+
+select {
+  height: 35px;
+  width: 355px;
+}
+
+input, button, select{
+  font-size: large;
+  margin-bottom: 25px;
+}
+
+.text-danger {
+  color: red;
+  margin-bottom: 25px;
+}

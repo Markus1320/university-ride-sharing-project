@@ -23,20 +23,20 @@
   border-radius: 5px;
 }
 
-.input-group {
+input {
   height: 30px;
   width: 250px;
-  margin-bottom: 25px;
+
 }
 
 button {
   height: 35px;
   width: 150px;
-  margin-bottom: 25px;
 }
 
 button, input {
   font-size: large;
+  margin-bottom: 25px;
 }
 
 .text-danger {
