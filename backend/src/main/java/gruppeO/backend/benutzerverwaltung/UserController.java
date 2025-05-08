@@ -2,7 +2,9 @@ package gruppeO.backend.benutzerverwaltung;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/users")
@@ -56,4 +58,12 @@ public class UserController {
     public User createUser(@RequestBody User user) {
         return userService.createUser(user);
     }
+
+    @GetMapping("/me")
+    public Optional<User> getCurrentUser(Principal principal) {
+        if (principal == null) {
+            return null;
+        }
+        return userService.getUserByUsername(principal.getName());
+    } 
 }

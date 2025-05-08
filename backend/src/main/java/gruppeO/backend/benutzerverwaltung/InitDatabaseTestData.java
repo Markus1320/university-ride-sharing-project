@@ -23,10 +23,14 @@ public class InitDatabaseTestData {
     CommandLineRunner initDatabase(UserRepository repo) {
         return args -> {
             if (userservice.getUserByUsername("Max").isEmpty())
-                repo.save(new User("Max", "max.sepdrive@gmail.com", passwordEncoder.encode("1234")));
+                repo.save(new User("Max", "max.sepdrive@gmail.com", passwordEncoder.encode("1234"), true));
 
             if (userservice.getUserByUsername("Anna").isEmpty())
-                repo.save(new User("Anna", "anna@example.com", passwordEncoder.encode("1234")));
+                repo.save(new User("Anna", "anna@example.com", passwordEncoder.encode("apfel"), true));
+
+            if (userservice.getUserByUsername("Jack").isEmpty())
+                repo.save(new User("Jack", "jack@example.com", passwordEncoder.encode("traube"), false));
+
 
             if (userservice.getUserByUsername("erikamuster").isEmpty())
                 repo.save(new User("erikamuster", "erikamuster@gmail.com", "Erika", "Mustermann", null, LocalDate.now(),

@@ -34,10 +34,11 @@ public class User {
 
     public User() {}
 
-    public User(String username, String email, String password) {
+    public User(String username, String email, String password, boolean otpVerified) {
         this.username = username;
         this.email = email;
         this.password = password;
+        this.otpVerified = otpVerified;
     }
 
     public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureURL, double rating, int totalRides, double totalRatings) {

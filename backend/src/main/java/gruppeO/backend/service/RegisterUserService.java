@@ -1,6 +1,6 @@
 package gruppeO.backend.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import gruppeO.backend.benutzerverwaltung.User;
@@ -10,11 +10,16 @@ import gruppeO.backend.dto.RegisterUserDto;
 @Service
 public class RegisterUserService {
 
-	@Autowired
-	private UserRepository userRepo;
+    private final PasswordEncoder passwordEncoder;
+    private final UserRepository userRepo;
+
+    public RegisterUserService(PasswordEncoder passwordEncoder, UserRepository userRepo) {
+        this.passwordEncoder = passwordEncoder;
+        this.userRepo = userRepo;
+    }
 
 	public User registerUser(RegisterUserDto userData) {
-		User newUser = new User(userData.username(), userData.email(), userData.password());
+		User newUser = new User(userData.username(), userData.email(), passwordEncoder.encode(userData.password()), true);
 		userRepo.save(newUser);
 		return newUser;
 	}
