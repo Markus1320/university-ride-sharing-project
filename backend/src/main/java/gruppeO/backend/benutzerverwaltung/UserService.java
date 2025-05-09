@@ -26,6 +26,10 @@ public class UserService {
         return userRepository.findByUsername(username);
     }
 
+    public Optional<User> getUserById(long userId) {
+        return userRepository.findById(userId);
+    }
+
     public User createUser(User user) {
         return userRepository.save(user);
     }

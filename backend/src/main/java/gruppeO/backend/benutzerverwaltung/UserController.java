@@ -54,6 +54,11 @@ public class UserController {
         return userService.getUsersByEmail(email);
     }
 
+    @GetMapping("/{userId}")
+    public Optional<User> getUserById(@PathVariable long userId) {
+        return userService.getUserById(userId);
+    }
+
     @PostMapping
     public User createUser(@RequestBody User user) {
         return userService.createUser(user);
