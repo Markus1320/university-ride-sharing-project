@@ -4,6 +4,7 @@ import gruppeO.backend.benutzerverwaltung.Role;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class DriverService {
@@ -17,6 +18,10 @@ public class DriverService {
 
     public List<Driver> getDriversByUsername(String username) {
         return driverRepository.findAllByUsername(username);
+    }
+
+    public Optional<Driver> getDriverByUsername(String username) {
+        return driverRepository.findByUsername(username);
     }
 
     public Driver saveDriver(Driver driver) {

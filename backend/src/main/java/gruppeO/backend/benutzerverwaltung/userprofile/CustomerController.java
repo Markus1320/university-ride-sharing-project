@@ -1,12 +1,16 @@
 package gruppeO.backend.benutzerverwaltung.userprofile;
 
 import gruppeO.backend.benutzerverwaltung.Role;
+import gruppeO.backend.benutzerverwaltung.User;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
-@RequestMapping("/customers")
+@RequestMapping("/api/customers")
 @CrossOrigin(origins = "http://localhost:4200")
 public class CustomerController {
 
@@ -29,7 +33,19 @@ public class CustomerController {
     }
 
 
+    @GetMapping("/profile/{username}")
+    public ResponseEntity<?> getCustomerProfile(@PathVariable String username) {
+        Optional<Customer> optionalCustomer = customerService.getCustomerByUsername(username);
 
+        if (optionalCustomer.isPresent()) {
+            Customer customer = optionalCustomer.get();
+            CustomerProfileDTO dto = new CustomerProfileDTO(customer);
+            return ResponseEntity.ok(dto);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("Customer with username '" + username + "' not found.");
+        }
+    }
 
 
 }

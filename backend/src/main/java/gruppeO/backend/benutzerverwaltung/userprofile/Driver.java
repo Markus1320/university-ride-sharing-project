@@ -17,5 +17,5 @@ public class Driver extends User {
         return carClass;
     }
 
-    public void setCarClass(CarClass carClass) {}
+    public void setCarClass(CarClass carClass) {this.carClass = carClass;}
 }
