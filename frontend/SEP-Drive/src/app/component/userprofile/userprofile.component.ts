@@ -1,0 +1,28 @@
+import { Component, OnInit} from '@angular/core';
+import {ActivatedRoute, Router} from "@angular/router";
+import {User} from "../../model/User";
+import {UserServiceService} from "../../service/user-service.service";
+
+@Component({
+  selector: 'app-userprofile',
+  standalone: false,
+  templateUrl: './userprofile.component.html',
+  styleUrl: './userprofile.component.css'
+})
+export class UserprofileComponent implements OnInit {
+
+  id: number = 0;
+  user : User = new User();
+
+  constructor(private router: ActivatedRoute, private userService : UserServiceService) {
+  }
+
+  ngOnInit() {
+    this.router.params.subscribe(params => {
+      this.id = params['id'];
+      this.user = this.userService.getUser(this.id);
+    });
+  }
+
+
+}

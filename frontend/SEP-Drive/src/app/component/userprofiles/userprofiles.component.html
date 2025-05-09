@@ -33,7 +33,7 @@
   </div>
 </body> -->
 
-<body>
+<body xmlns="http://www.w3.org/1999/html">
 
   <div class="search-box">
     <input type="text" [(ngModel)]="searchText" (change)="onSearchTextChanged()" placeholder="Benutzername suchen...">
@@ -43,7 +43,7 @@
 
     <!-- Profil -->
     <div class="profile-container-card" *ngFor="let user of users">
-      <h2 class="profile-username" [textContent]="user.username">anna_b</h2>
+      <button (click)="onUserNameClicked(user.id)" class="profile-username" [textContent]="user.username"></button>
       <p class="profile-role">Rolle: Kunde</p>
       <ul class="profile-info-list">
         <li><span class="profile-info-label">Vorname:</span><span class="profile-info-value" [textContent]="user.firstName"></span></li>

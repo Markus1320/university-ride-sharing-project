@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {Observable, of} from "rxjs";
 import {User} from "../model/User";
+import {UserRole} from "../model/UserRole";
 
 @Injectable({
   providedIn: 'root'
@@ -12,8 +13,20 @@ export class UserServiceService {
 
   }
 
+  public getUser(id : number){
+    return Object.assign(new User(),{
+      firstName: "Max",
+      lastName: "Mustermann",
+      username: "maxmuster",
+      email: "muster@gmail.com",
+      birthDate: new Date(Date.now()),
+      rating: 4,
+      totalRides: 7
+    })
+  }
+
   public getUsers() : Observable<User[]> {
-    return this.http.get<User[]>("http://localhost:8080/api/users");
+    return this.http.get<User[]>("http://localhost:8080/api/users/all");
     /*let users: User[] = [];
     users.push(Object.assign(new User(),{
       firstName: "Max",

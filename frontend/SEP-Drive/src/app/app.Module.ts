@@ -15,6 +15,7 @@ import {TwoFactorAuthenticationComponent} from "./component/two-factor-authentic
 import {CommonModule} from "@angular/common";
 import {AppRoutingModule} from "./app-routing.Module";
 import {AddressInputComponent} from "./component/address-input/address-input.component";
+import {UserprofileComponent} from "./component/userprofile/userprofile.component";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -24,7 +25,8 @@ import {AddressInputComponent} from "./component/address-input/address-input.com
     MapComponent,
     RideRequestCreationComponent,
     TwoFactorAuthenticationComponent,
-    AddressInputComponent
+    AddressInputComponent,
+    UserprofileComponent
   ],
   bootstrap: [AppComponent],
   imports: [AppRoutingModule, BrowserModule,
