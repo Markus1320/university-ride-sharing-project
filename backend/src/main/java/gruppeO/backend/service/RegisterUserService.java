@@ -19,7 +19,15 @@ public class RegisterUserService {
     }
 
 	public User registerUser(RegisterUserDto userData) {
-		User newUser = new User(userData.username(), userData.email(), passwordEncoder.encode(userData.password()), true);
+		User newUser = new User(userData.username(), 
+					userData.email(), 
+					passwordEncoder.encode(userData.password()),
+					userData.firstName(),
+					userData.lastName(),
+					userData.birthDate(),
+					userData.userRole(),
+					userData.profilePictureFile(),
+					true);
 		userRepo.save(newUser);
 		return newUser;
 	}
