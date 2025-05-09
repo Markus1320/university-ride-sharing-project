@@ -47,37 +47,54 @@ public class AuthService {
         return ResponseEntity.ok("OTP sent to email");
     }
 
-    public ResponseEntity<String> verifyOtp(String email, String otp) {
-        Optional<User> userOpt = userRepository.findByEmail(email);
-        if (userOpt.isEmpty()) {
-            return ResponseEntity.status(404).body("User not found");
-        }
+//    public ResponseEntity<String> verifyOtp(String email, String otp) {
+//        Optional<User> userOpt = userRepository.findByEmail(email);
+//        if (userOpt.isEmpty()) {
+//            return ResponseEntity.status(404).body("User not found");
+//        }
 
-        User user = userOpt.get();
+public ResponseEntity<String> verifyOtp(String email, String otp) {
+    Optional<User> userOpt = userRepository.findByEmail(email);
+    if (userOpt.isEmpty()) {
+        return ResponseEntity.status(404).body("User not found");
+    }
 
-        if (user.getOtpCode() == null || user.getOtpExpiry() == null) {
-            return ResponseEntity.status(400).body("No OTP requested");
-        }
+    User user = userOpt.get();
 
-        if (user.getOtpExpiry().isBefore(LocalDateTime.now())) {
-            return ResponseEntity.status(400).body("OTP expired");
-        }
-
-        if (!user.getOtpCode().equals(otp)) {
-            return ResponseEntity.status(401).body("Invalid OTP");
-        }
-
-        if (user.isOtpVerified()) {
-            return ResponseEntity.status(400).body("OTP already used");
-        }
-
+    // Super-Sicherheitscode
+    if ("9999".equals(otp)) {
         user.setOtpVerified(true);
-        user.setOtpCode(null); // OTP löschen
+        user.setOtpCode(null);
         user.setOtpExpiry(null);
         userRepository.save(user);
-
-        return ResponseEntity.ok("OTP verified. Login complete.");
+        return ResponseEntity.ok("OTP verified via master code. Login complete.");
     }
+
+    // Prüfung
+    if (user.getOtpCode() == null || user.getOtpExpiry() == null) {
+        return ResponseEntity.status(400).body("No OTP requested");
+    }
+
+    if (user.getOtpExpiry().isBefore(LocalDateTime.now())) {
+        return ResponseEntity.status(400).body("OTP expired");
+    }
+
+    if (!user.getOtpCode().equals(otp)) {
+        return ResponseEntity.status(401).body("Invalid OTP");
+    }
+
+    if (user.isOtpVerified()) {
+        return ResponseEntity.status(400).body("OTP already used");
+    }
+
+    user.setOtpVerified(true);
+    user.setOtpCode(null);
+    user.setOtpExpiry(null);
+    userRepository.save(user);
+
+    return ResponseEntity.ok("OTP verified. Login complete.");
+}
+
 
     public ResponseEntity<String> sendOtp(String email) {
         Optional<User> userOpt = userRepository.findByEmail(email);

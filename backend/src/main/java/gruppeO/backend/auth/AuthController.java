@@ -22,6 +22,7 @@ public class AuthController {
     @PostMapping("/verify-otp")
     public ResponseEntity<String> verifyOtp(@RequestBody OtpRequest request) {
         return authService.verifyOtp(request.getEmail(), request.getOtp());
+
     }
 
 //    @PostMapping("/verify-otp")
