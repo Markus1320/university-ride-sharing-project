@@ -23,22 +23,22 @@ public class InitDatabaseTestData {
     CommandLineRunner initDatabase(UserRepository repo) {
         return args -> {
             if (userservice.getUserByUsername("Max").isEmpty())
-                repo.save(new User("Max", "max.sepdrive@gmail.com", passwordEncoder.encode("1234"), true));
+                repo.save(new User("Max", "max.sepdrive@gmail.com", passwordEncoder.encode("1234"), "Max", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true));
 
             if (userservice.getUserByUsername("Anna").isEmpty())
-                repo.save(new User("Anna", "anna@example.com", passwordEncoder.encode("apfel"), true));
+                repo.save(new User("Anna", "Anna@example.com", passwordEncoder.encode("apfel"), "Anna", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true));
 
             if (userservice.getUserByUsername("Jack").isEmpty())
-                repo.save(new User("Jack", "jack@example.com", passwordEncoder.encode("traube"), false));
+                repo.save(new User("Jack", "jack@example.com", passwordEncoder.encode("traube"), "Jack", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true));
 
-
-            if (userservice.getUserByUsername("erikamuster").isEmpty())
-                repo.save(new User("erikamuster", "erikamuster@gmail.com", "Erika", "Mustermann", null, LocalDate.now(),
-                        null, 0, 0, 0));
-            if (userservice.getUserByUsername("maxmuster").isEmpty())
-                repo.save(new User("maxmuster", "maxmuster@gmail.com", "Max", "Mustermann", null, LocalDate.now(), null,
-                        0,
-                        0, 0));
+            //
+            // if (userservice.getUserByUsername("erikamuster").isEmpty())
+            //     repo.save(new User("erikamuster", "erikamuster@gmail.com", "Erika", "Mustermann", null, LocalDate.now(),
+            //             null, 0, 0, 0));
+            // if (userservice.getUserByUsername("maxmuster").isEmpty())
+            //     repo.save(new User("maxmuster", "maxmuster@gmail.com", "Max", "Mustermann", null, LocalDate.now(), null,
+            //             0,
+            //             0, 0));
         };
     }
 }
