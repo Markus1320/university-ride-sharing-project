@@ -4,12 +4,15 @@ import gruppeO.backend.benutzerverwaltung.User;
 import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/RideRequest")
+@CrossOrigin(origins = "http://localhost:4200")
+//@RequestMapping("/api/auth/RideRequest")
 public class RideRequestController {
     private final RideRequestService rideRequestService;
 
@@ -18,47 +21,64 @@ public class RideRequestController {
     }
 
     //Anfrage
-    @PutMapping(path = "/create")
-    public ResponseEntity<String> createRideRequest(@RequestBody RideRequest rideRequest, User user) {
+
+    @PostMapping ("/create")
+    public ResponseEntity<String> createRideRequest(@RequestBody RideRequestDTO rideRequest,@AuthenticationPrincipal User user){
+
+       // @AuthenticationPrincipal
         try {
-            this.rideRequestService.createRideRequest(rideRequest, user);
+        User testUser=new User();
+        testUser.setUsername("testuser");
+                testUser.setId(1L);
+
+
+
+        this.rideRequestService.createRideRequest(rideRequest, testUser);
             return new ResponseEntity<String>("Ihre Fahranfrage wurde erfolgreich erstellt!", HttpStatus.OK);
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<String>(e.getMessage(), HttpStatus.BAD_REQUEST);
-        } catch (Exception e) {
-            return new ResponseEntity<>("Ihre Anfrage war fehlerhaft oder unvollständig. Bitte versuchen Sie es erneut", HttpStatus.BAD_REQUEST);
+        } //catch (Exception e) {
+           // return new ResponseEntity<>("Ihre Anfrage war fehlerhaft oder unvollständig. Bitte versuchen Sie es erneut", HttpStatus.BAD_REQUEST);
+       // }
+     catch (Exception e) {//neu
+        e.printStackTrace();
+        return new ResponseEntity<>("Fehler: " + e.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+}
+
+    @GetMapping("/active")
+    public ResponseEntity<String> getActiveRideRequest(@AuthenticationPrincipal User user){
+
+
+        {
+           /* User testUser=new User();
+            testUser.setUsername("testuser");
+            testUser.setId(1L);*/
+            Optional<RideRequest> result= rideRequestService.activeRideRequest(user);
+
+            if (result.isPresent()) {
+                return new ResponseEntity<>("Sie haben eine aktive Fahranfrage", HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>("Sie haben keine aktive Fahranfrage", HttpStatus.OK);
+            }
         }
     }
 
-    @GetMapping("/active")
-    public ResponseEntity<String> getActiveRideRequest(User user){
-       Optional<RideRequest> result= rideRequestService.activeRideRequest(user);
-       if(result.isPresent()){
-           return new ResponseEntity<>("Sie haben eine aktive Fahranfrage", HttpStatus.OK);
-       }else {
-           return  new ResponseEntity<>("Sie haben keine aktive Fahranfrage", HttpStatus.OK);
-       }
-        }
+     @DeleteMapping("/delete")
+    public ResponseEntity<String> deleteRideRequest(@AuthenticationPrincipal User user){
 
-
-     @PutMapping("/delete")
-    public ResponseEntity<String> deleteRideRequest(User user){
         try{
+            /*User testUser=new User();
+            testUser.setUsername("testuser");
+            testUser.setId(1L);*/
             this.rideRequestService.deleteRideRequest(user);
+            //this.rideRequestService.deleteRideRequest(testUser);
             return new ResponseEntity<>("Ihre Fahranfrage wurde erfolgreich gelöscht",HttpStatus.OK);
         }
         catch(Exception e){
-            return new ResponseEntity<>("leider ist ein Fehler aufgetret", HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>("Keine aktive Fahranfrage vorhanden", HttpStatus.OK);
         }
      }
-
-
-
-
-
-
-
-
-
 
 }

@@ -26,7 +26,7 @@ public class RideRequest {
     //aktiv
     private boolean active;
 
-    @OneToOne
+    @ManyToOne
     private User user;
 
     //kostruktor

@@ -32,6 +32,15 @@ export class UserServiceService {
       birthDate: new Date(Date.now()),
       rating: 5,
       totalRides: 5
+    }),
+    Object.assign(new User(), {
+      firstName: "Markus",
+      lastName: "Tohn",
+      username: "markustohn123",
+      email: "markus.tohn@gmail.com",
+      birthDate: new Date(Date.now()),
+      rating: 3,
+      totalRides: 10
     }));
 
     return of(users);

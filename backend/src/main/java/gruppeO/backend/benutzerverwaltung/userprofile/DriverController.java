@@ -1,12 +1,15 @@
 package gruppeO.backend.benutzerverwaltung.userprofile;
 
 import gruppeO.backend.benutzerverwaltung.Role;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
-@RequestMapping("/drivers")
+@RequestMapping("/api/drivers")
 @CrossOrigin(origins = "http://localhost:4200")
 public class DriverController {
     private DriverService driverService;
@@ -26,5 +29,20 @@ public class DriverController {
         driver.setRole(Role.DRIVER);
         return driverService.saveDriver(driver);
     }
+
+    @GetMapping("/profile/{username}")
+    public ResponseEntity<?> getDriverProfile(@PathVariable String username) {
+        Optional<Driver> optionalDriver = driverService.getDriverByUsername(username);
+
+        if (optionalDriver.isPresent()) {
+            Driver driver = optionalDriver.get();
+            DriverProfileDTO dto = new DriverProfileDTO(driver);
+            return ResponseEntity.ok(dto);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("Driver with username '" + username + "' not found.");
+        }
+    }
+
 
 }

@@ -4,6 +4,7 @@ import gruppeO.backend.benutzerverwaltung.Role;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CustomerService {
@@ -16,6 +17,10 @@ public class CustomerService {
 
     public List<Customer> getCustomersByUsername(String username) {
         return customerRepository.findAllByUsername(username);
+    }
+
+    public Optional<Customer> getCustomerByUsername(String username) {
+        return customerRepository.findByUsername(username);
     }
 
     public Customer saveCustomer(Customer customer) {

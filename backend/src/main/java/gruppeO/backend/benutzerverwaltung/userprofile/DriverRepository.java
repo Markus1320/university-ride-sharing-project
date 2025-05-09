@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface DriverRepository extends JpaRepository<Driver, String> {
+public interface DriverRepository extends JpaRepository<Driver, Long> {
 
     Optional<Driver> findByUsername(String username);
     List<Driver> findAllByUsername(String ussername);

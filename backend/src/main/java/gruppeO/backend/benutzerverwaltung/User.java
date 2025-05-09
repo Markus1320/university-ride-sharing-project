@@ -31,13 +31,20 @@ public class User {
     private double rating;
     private int totalRides;
     private double totalRatings;
+    // Als Base64 encodiert
+    private String profilePictureFile;
 
     public User() {}
 
-    public User(String username, String email, String password, boolean otpVerified) {
+    public User(String username, String email, String password, String firstName, String lastName, LocalDate birthDate, Role role,String profilePictureFile, boolean otpVerified) {
         this.username = username;
         this.email = email;
         this.password = password;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.birthDate = birthDate;
+        this.role = role;
+        this.profilePictureFile = profilePictureFile;
         this.otpVerified = otpVerified;
     }
 
