@@ -28,7 +28,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/register").permitAll()
-                        .requestMatchers("/api/users", "/api/users/all").permitAll()
+                        .requestMatchers("/api/users", "/api/users/all", "/api/users/{userId}").permitAll()
                         .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults());
 
