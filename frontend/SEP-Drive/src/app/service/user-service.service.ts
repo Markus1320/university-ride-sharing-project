@@ -46,4 +46,12 @@ export class UserServiceService {
     return of(users);
 */
   }
+
+  public login(email: string, password: string) {
+    const body = { email, password };
+    console.log(body)
+    return this.http.post("http://localhost:8080/api/auth/login", body, {
+      responseType: 'text'
+    });
+  }
 }
