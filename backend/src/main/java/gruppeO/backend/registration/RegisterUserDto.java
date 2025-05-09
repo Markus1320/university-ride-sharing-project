@@ -1,4 +1,4 @@
-package gruppeO.backend.dto;
+package gruppeO.backend.registration;
 
 import java.time.LocalDate;
 

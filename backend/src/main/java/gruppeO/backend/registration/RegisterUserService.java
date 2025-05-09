@@ -1,11 +1,10 @@
-package gruppeO.backend.service;
+package gruppeO.backend.registration;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
-import gruppeO.backend.dto.RegisterUserDto;
 
 @Service
 public class RegisterUserService {

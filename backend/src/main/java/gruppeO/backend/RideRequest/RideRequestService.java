@@ -14,7 +14,11 @@ public class RideRequestService {
     }
 
     public void createRideRequest(RideRequestDTO rideRequest, User user) {
+
         Optional<RideRequest> exists = this.repository.findByUserAndActive(user.getId());
+        if (rideRequest.getUserId() != user.getId()) {
+            throw new IllegalArgumentException("Sie dürfen keine Fahranfrage für einen anderen User erstellen");
+        }
         //prüfen ob bereits eine Fahranfrage exixtiert
         if (exists.isPresent()) {
             throw new IllegalArgumentException("Sie haben bereits eine aktive Fahranfrage");
