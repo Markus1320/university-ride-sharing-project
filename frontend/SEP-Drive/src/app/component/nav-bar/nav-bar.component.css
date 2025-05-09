@@ -1,0 +1,36 @@
+.nav-bar{
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 10px 20px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  margin-bottom: 20px;
+
+  background-color: #f1f2f3;
+
+  box-shadow: dimgray 0 0 5px;
+}
+
+.nav-bar-button {
+  text-decoration: none;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 5px;
+  color: black;
+  padding: 5px;
+
+  background-color: white;
+}
+
+.nav-bar-button:hover{
+  background-color: whitesmoke;
+}
+
+.nav-bar-button:active{
+  background-color: lightgray;
+}
+
+.nav-bar-gap{
+  flex-grow: 1;
+}

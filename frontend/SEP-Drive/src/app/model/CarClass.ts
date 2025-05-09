@@ -1,6 +1,6 @@
 export enum CarClass
 {
-  Small = 'Klein',
-  Medium = 'Mittel',
-  Deluxe = 'Deluxe'
+  SMALL = 'Klein',
+  MEDIUM = 'Mittel',
+  DELUXE = 'Deluxe'
 }
