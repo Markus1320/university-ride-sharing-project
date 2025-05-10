@@ -10,15 +10,12 @@ import {UserServiceService} from "../../service/user-service.service";
 })
 export class LoginComponent {
 
-  constructor(private router: Router, private userservice: UserServiceService) {}
+  constructor(public router: Router, private userservice: UserServiceService) {}
 
   errorMessage = '';
 
   username='';
   password='';
-
-  valid_username='admin';
-  valid_password='1234';
 
   login() {
     this.userservice.login(this.username, this.password).subscribe({
