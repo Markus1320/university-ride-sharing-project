@@ -14,6 +14,8 @@ export class UserServiceService {
   }
 
   public getUser(id : number){
+    return this.http.get("http://localhost:8080/api/users/" + id);
+    /*
     return Object.assign(new User(),{
       firstName: "Max",
       lastName: "Mustermann",
@@ -22,7 +24,8 @@ export class UserServiceService {
       birthDate: new Date(Date.now()),
       rating: 4,
       totalRides: 7
-    })
+    });
+     */
   }
 
   public getUsers() : Observable<User[]> {

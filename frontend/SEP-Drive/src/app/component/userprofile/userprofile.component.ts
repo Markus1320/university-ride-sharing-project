@@ -20,7 +20,7 @@ export class UserprofileComponent implements OnInit {
   ngOnInit() {
     this.router.params.subscribe(params => {
       this.id = params['id'];
-      this.user = this.userService.getUser(this.id);
+      //this.userService.getUser(this.id);
     });
   }
 
