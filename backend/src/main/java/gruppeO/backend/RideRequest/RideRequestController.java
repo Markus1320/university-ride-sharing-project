@@ -29,15 +29,12 @@ public class RideRequestController {
 
     @PostMapping ("/create")
     public ResponseEntity<String> createRideRequest(@RequestBody RideRequestDTO rideRequest,Principal principal){
-
-       // @AuthenticationPrincipal
+       Optional <User>userOpt  = userservice.getUserByUsername(principal.getName());
+       if(userOpt.isEmpty()){
+           return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
+       }
+       User user= userOpt.get();
         try {
-        // User testUser=new User();
-        // testUser.setUsername("testuser");
-        //         testUser.setId(1L);
-        //
-        //
-        User user  = userservice.getUserByUsername(principal.getName()).get();
         this.rideRequestService.createRideRequest(rideRequest, user);
             return new ResponseEntity<String>("Ihre Fahranfrage wurde erfolgreich erstellt!", HttpStatus.OK);
         } catch (IllegalArgumentException e) {
@@ -55,12 +52,8 @@ public class RideRequestController {
     @GetMapping("/active")
     public ResponseEntity<String> getActiveRideRequest(Principal principal){
 
-
         {
-           /* User testUser=new User();
-            testUser.setUsername("testuser");
-            testUser.setId(1L);*/
-            User user  = userservice.getUserByUsername(principal.getName()).get();
+            User user= userservice.getUserByUsername(principal.getName()).get();
             Optional<RideRequest> result= rideRequestService.activeRideRequest(user);
 
             if (result.isPresent()) {
@@ -72,14 +65,12 @@ public class RideRequestController {
     }
 
      @DeleteMapping("/delete")
-    public ResponseEntity<String> deleteRideRequest(@AuthenticationPrincipal User user){
+    public ResponseEntity<String> deleteRideRequest(Principal principal){
 
         try{
-            /*User testUser=new User();
-            testUser.setUsername("testuser");
-            testUser.setId(1L);*/
+            User user = userservice.getUserByUsername(principal.getName()).get();
             this.rideRequestService.deleteRideRequest(user);
-            //this.rideRequestService.deleteRideRequest(testUser);
+
             return new ResponseEntity<>("Ihre Fahranfrage wurde erfolgreich gelöscht",HttpStatus.OK);
         }
         catch(Exception e){

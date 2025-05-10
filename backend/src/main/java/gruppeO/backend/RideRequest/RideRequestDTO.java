@@ -5,7 +5,7 @@ import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 public class RideRequestDTO {
     private double [] start= new double[2];
     private double [] end= new double[2];
-    private long userId;
+
     private CarClass carClass;
 
     public double[] getStart() {
@@ -32,11 +32,11 @@ public class RideRequestDTO {
         this.carClass = carClass;
     }
 
-    public long getUserId() {
-        return userId;
-    }
+  //  public long getUserId() {
+  //      return userId;
+   // }
 
-    public void setUserId(long userId) {
-        this.userId = userId;
-    }
+    //public void setUserId(long userId) {
+      //  this.userId = userId;
+    //}
 }

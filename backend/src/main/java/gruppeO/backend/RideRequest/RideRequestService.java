@@ -1,5 +1,6 @@
 package gruppeO.backend.RideRequest;
 
+import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import org.springframework.stereotype.Service;
 
@@ -16,8 +17,9 @@ public class RideRequestService {
     public void createRideRequest(RideRequestDTO rideRequest, User user) {
 
         Optional<RideRequest> exists = this.repository.findByUserAndActive(user.getId());
-        if (rideRequest.getUserId() != user.getId()) {
-            throw new IllegalArgumentException("Sie dürfen keine Fahranfrage für einen anderen User erstellen");
+        //Rolle überprüfen
+        if(user.getRole()== Role.DRIVER){
+         throw new IllegalArgumentException("Fahrer dürfen keine Fahranfrage stellen")  ;
         }
         //prüfen ob bereits eine Fahranfrage exixtiert
         if (exists.isPresent()) {
@@ -25,8 +27,6 @@ public class RideRequestService {
         }
         //Fahranfrage erstellen
         RideRequest newRideRequest = new RideRequest();
-
-
         newRideRequest.setStartLat(rideRequest.getStart()[0]);
         newRideRequest.setStartLng(rideRequest.getStart()[1]);
         newRideRequest.setEndLat(rideRequest.getEnd()[0]);
@@ -70,7 +70,6 @@ public class RideRequestService {
             if (exists.isPresent()) {
                 System.out.println("Aktive Anfrage gefunden, wird deaktiviert.");//neu
                 RideRequest deleteRideRequest = exists.get();
-                //deleteRideRequest.setActive(false);
                 this.repository.delete(deleteRideRequest);
             } else {//neu
                 System.out.println("Keine aktive Anfrage gefunden.");//neu
@@ -82,7 +81,6 @@ public class RideRequestService {
         public Optional<RideRequest> activeRideRequest (User user){
             return repository.findByUserAndActive(user.getId());
         }
-
 
 
 }
