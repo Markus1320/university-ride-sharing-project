@@ -43,6 +43,11 @@ button, input {
   margin-bottom: 25px;
 }
 
+.text-approval {
+  color: green;
+  margin-bottom: 25px;
+}
+
 h1 {
   text-align: center;
 }

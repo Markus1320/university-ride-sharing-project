@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { UserServiceService} from "../../service/user-service.service";
 
 @Component({
   selector: 'app-two-factor-authentication',
@@ -9,25 +10,25 @@ import { Router } from '@angular/router';
 })
 export class TwoFactorAuthenticationComponent {
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private userservice: UserServiceService) {}
 
-  authentication_code = ''
-
-  valid_authentication_code = '1234'
-
-  errorMessage = ''
+  user_email = sessionStorage.getItem('user_email') || ''
+  authentication_code = '';
+  errorMessage = '';
+  successMessage = '';
 
   authenticate() {
-    if (this.authentication_code == this.valid_authentication_code) {
-      this.router.navigate(['ride-request-creation'])
-    }
-    else {
-      this.errorMessage = 'Sicherheitscode ungültig'
-    }
+    this.userservice.authenticate(this.user_email, this.authentication_code).subscribe({
+      next: () => {this.router.navigate(['ride-request-creation'])},
+      error: () => {this.errorMessage = 'Überprüfungscode ungültig'; this.successMessage = ''}
+    })
   }
 
   resend() {
-    console.log('E-Mail erneut senden angefordert')
+    this.userservice.resend(this.user_email).subscribe({
+      next: () => {this.successMessage = 'E-Mail erneut gesendet'; this.errorMessage = ''},
+      error: () => {this.errorMessage = 'E-Mail erneut senden fehlgeschlagen'; this.successMessage = ''}
+    })
   }
 
 
