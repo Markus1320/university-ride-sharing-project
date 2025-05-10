@@ -10,19 +10,16 @@ import {UserServiceService} from "../../service/user-service.service";
 })
 export class LoginComponent {
 
-  constructor(private router: Router, private userservice: UserServiceService) {}
+  constructor(public router: Router, private userservice: UserServiceService) {}
 
   errorMessage = '';
 
-  username='';
+  email_address='';
   password='';
 
-  valid_username='admin';
-  valid_password='1234';
-
   login() {
-    this.userservice.login(this.username, this.password).subscribe({
-      next: () => {this.router.navigate(['two-factor-authentication'])},
+    this.userservice.login(this.email_address, this.password).subscribe({
+      next: () => {sessionStorage.setItem('user_email', this.email_address); this.router.navigate(['two-factor-authentication'])},
 
       error: ()  => {this.errorMessage = "Fehler beim Login"}
     });

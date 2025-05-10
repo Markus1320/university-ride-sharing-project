@@ -1,5 +1,16 @@
 # Gruppe O
 
+## Usage Docker
+Stelle sicher, dass der docker daemon läuft und sonst keine unsere dev server laufen.
+Im Projektverzeichnis:
+```bash
+
+docker compose down
+docker compose build
+docker compose up
+
+#Öffne http://localhost:4200 im Browser.
+```
 ## Usage Backend
 
 Benötigt:

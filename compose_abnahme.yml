@@ -1,0 +1,28 @@
+services:
+  mysql:
+    container_name: 'backend-mysql'
+    image: 'mysql@sha256:2247f6d47a59e5fa30a27ddc2e183a3e6b05bc045e3d12f8d429532647f61358'
+    environment:
+      - 'MYSQL_DATABASE=sepdrive'
+      - 'MYSQL_PASSWORD=secret'
+      - 'MYSQL_ROOT_PASSWORD=H6760-O95!vendetta'
+      - 'MYSQL_USER=myuser'
+    ports:
+      - '3306:3306'
+    restart: on-failure
+  backend:
+    container_name: 'backend-springboot'
+    image: 'gruppe-o-backend'
+    environment:
+      - 'SPRING_PROFILES_ACTIVE=docker'
+    ports:
+      - '8080:8080'
+    command:
+      bash -c "until nc -z backend-mysql 3306; do echo waiting for mysql; sleep 5; done; java -jar backend-0.0.1-SNAPSHOT.jar"
+    restart: on-failure
+  frontend:
+    container_name: 'frontend-angular'
+    image: 'gruppe-o-frontend'
+    ports:
+      - '4200:80'
+    restart: on-failure

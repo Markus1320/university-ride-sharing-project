@@ -65,8 +65,22 @@ export class UserServiceService {
 
   public login(email: string, password: string) {
     const body = { email, password };
-    console.log(body)
     return this.http.post("http://localhost:8080/api/auth/login", body, {
+      responseType: 'text'
+    });
+  }
+
+  public authenticate(email: string, otp: string) {
+    const body = {email, otp}
+    return this.http.post("http://localhost:8080/api/auth/verify-otp", body, {
+      responseType: 'text'
+    });
+  }
+
+  public resend(email: string){
+    const body = {email}
+    console.log(body)
+    return this.http.post("http://localhost:8080/api/auth/send-otp", body, {
       responseType: 'text'
     });
   }
