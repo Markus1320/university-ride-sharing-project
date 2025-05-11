@@ -32,11 +32,5 @@ public class RideRequestDTO {
         this.carClass = carClass;
     }
 
-  //  public long getUserId() {
-  //      return userId;
-   // }
 
-    //public void setUserId(long userId) {
-      //  this.userId = userId;
-    //}
 }

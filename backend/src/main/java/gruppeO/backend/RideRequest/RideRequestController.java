@@ -1,14 +1,9 @@
 package gruppeO.backend.RideRequest;
-
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserService;
-
-import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
 import java.security.Principal;
 import java.util.Optional;
 
@@ -34,7 +29,11 @@ public class RideRequestController {
            return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
        }
        User user= userOpt.get();
+
         try {
+            if(rideRequest.getStart().length<2||rideRequest.getEnd().length<2) {
+                throw new IllegalArgumentException("Bitte zwei gültige Korrdinaten eingeben.");
+            }
         this.rideRequestService.createRideRequest(rideRequest, user);
             return new ResponseEntity<String>("Ihre Fahranfrage wurde erfolgreich erstellt!", HttpStatus.OK);
         } catch (IllegalArgumentException e) {
