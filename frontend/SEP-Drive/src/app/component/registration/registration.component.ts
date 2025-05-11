@@ -43,10 +43,10 @@ export class RegistrationComponent {
       lastName: this.user.lastName,
       birthDate: birthDateFormatted,
       userRole: this.user.role,
-      profilePictureFile: null
+      profilePictureFile: this.user.profilePictureFile
     }).subscribe({
       next: () => {this.router.navigate([''])},
-      error: () => {this.errorMessage = "Fehler beim Registrieren"}
+      error: error => {this.errorMessage = error.error }
     })
   }
 

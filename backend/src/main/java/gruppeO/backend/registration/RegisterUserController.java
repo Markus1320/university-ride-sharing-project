@@ -19,7 +19,11 @@ public class RegisterUserController {
 
 	@PostMapping
 	public ResponseEntity<String> registerUser(@RequestBody RegisterUserDto userData) {
-		registerUserService.registerUser(userData);
-		return ResponseEntity.ok(String.format("User %s registered succesfully", userData.username()));
+		try {
+			String registeredUsername = registerUserService.registerUser(userData);
+			return ResponseEntity.ok(registeredUsername + "wurde erfolgreich registriert!");
+		} catch (Exception e) {
+			return ResponseEntity.badRequest().body(e.getMessage());
+		}
 	}
 }

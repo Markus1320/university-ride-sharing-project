@@ -32,6 +32,7 @@ public class User {
     private int totalRides;
     private double totalRatings;
     // Als Base64 encodiert
+    @Lob
     private String profilePictureFile;
 
     public User() {}
