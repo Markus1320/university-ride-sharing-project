@@ -150,4 +150,13 @@ public class User {
     public double getTotalRatings() { return totalRatings; }
 
     public void setTotalRatings(double totalRatings) { this.totalRatings = totalRatings; }
+
+    public void setProfilePictureFile(String profilePictureFile) {
+        this.profilePictureFile = profilePictureFile;
+    }
+
+    public String getProfilePictureFile() {
+        return profilePictureFile;
+    }
+
 }

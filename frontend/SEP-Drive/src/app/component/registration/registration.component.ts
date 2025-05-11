@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from "@angular/router";
 import { User } from "../../model/User"
 import { UserRole } from "../../model/UserRole"
+import { UserServiceService} from "../../service/user-service.service";
 
 @Component({
   selector: 'app-registration',
@@ -14,7 +15,7 @@ export class RegistrationComponent {
   user: User = new User()
   roles = Object.values(UserRole)
 
-  constructor(private router : Router) {}
+  constructor(private router : Router, private userservice: UserServiceService) {}
 
   errorMessage= '';
   successMessage = '';
@@ -22,13 +23,31 @@ export class RegistrationComponent {
   fileselect(event: Event) {
     const input = event.target as HTMLInputElement;
     if(input.files) {
-      this.user.profilePictureFile = input.files[0];
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.user.profilePictureFile = (reader.result as string).split(',')[1];
+      }
+      reader.readAsDataURL(file);
     }
   }
 
   registrate() {
-    console.log(this.user)
-    this.router.navigate([''])
+    const birthDateFormatted = new Date(this.user.birthDate).toISOString().split('T')[0];
+
+    this.userservice.register({
+      username: this.user.username,
+      email: this.user.email,
+      password: this.user.password,
+      firstName: this.user.firstName,
+      lastName: this.user.lastName,
+      birthDate: birthDateFormatted,
+      userRole: this.user.role,
+      profilePictureFile: null
+    }).subscribe({
+      next: () => {this.router.navigate([''])},
+      error: () => {this.errorMessage = "Fehler beim Registrieren"}
+    })
   }
 
 }

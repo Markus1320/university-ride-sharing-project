@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {HttpClient} from "@angular/common/http";
+import {HttpClient, HttpParams} from "@angular/common/http";
 import {Observable, of} from "rxjs";
 import {User} from "../model/User";
 import {UserRole} from "../model/UserRole";
@@ -78,10 +78,24 @@ export class UserServiceService {
   }
 
   public resend(email: string){
-    const body = {email}
-    console.log(body)
+    const body = new HttpParams().set('email', email);
     return this.http.post("http://localhost:8080/api/auth/send-otp", body, {
       responseType: 'text'
     });
+  }
+
+  public register(userData: {
+    username: string;
+    email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    birthDate: string;
+    userRole: string;
+    profilePictureFile: string | null;
+  }){
+    return this.http.post("http://localhost:8080/api/register", userData, {
+      responseType: 'text'
+    })
   }
 }

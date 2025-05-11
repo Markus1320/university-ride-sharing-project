@@ -11,7 +11,8 @@ public record RegisterUserDto(
 		String password, 
 		String firstName,
 		String lastName,
-		LocalDate birthDate,
+		// LocalDate birthDate,
+		String birthDate,
 		String profilePictureFile,
-		Role userRole) {	
+		String userRole) {	
 }
