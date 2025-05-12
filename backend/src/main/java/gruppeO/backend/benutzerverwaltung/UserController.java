@@ -1,5 +1,6 @@
 package gruppeO.backend.benutzerverwaltung;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -35,6 +36,12 @@ public class UserController {
             this.rating = rating;
             this.totalRides = totalRides;
         }
+    }
+
+    //Zum Aufrufen von Benutzerprofilen
+    @GetMapping("/pprofile/{username}")
+    public ResponseEntity<UserDTO> getUserProfileByUsername(@PathVariable String username) {
+        return ResponseEntity.ok(userService.getUserProfileByUsername(username));
     }
 
     @GetMapping("/all")

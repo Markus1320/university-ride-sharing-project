@@ -8,6 +8,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
+//Vererbungsstrategie: Getrennte Klassen mit Fremdschlüsselbeziehung verbunden
+@Inheritance(strategy = InheritanceType.JOINED)
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,7 +38,7 @@ public class User {
 
     public User() {}
 
-    public User(String username, String email, String password, String firstName, String lastName, LocalDate birthDate, Role role,String profilePictureFile, boolean otpVerified) {
+    public User(String username, String email, String password, String firstName, String lastName, LocalDate birthDate, Role role, String profilePictureFile, boolean otpVerified) {
         this.username = username;
         this.email = email;
         this.password = password;
@@ -48,17 +50,20 @@ public class User {
         this.otpVerified = otpVerified;
     }
 
-    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureURL, double rating, int totalRides, double totalRatings) {
+    //Konstruktor mit allen Attributen
+    public User(String username, String email, String password, String firstName, String lastName, LocalDate birthDate, Role role, double rating, int totalRides, double totalRatings, String profilePictureFile, boolean otpVerified) {
         this.username = username;
         this.email = email;
+        this.password = password;
         this.firstName = firstName;
         this.lastName = lastName;
-        this.role = role;
         this.birthDate = birthDate;
-        this.profilePictureURL = profilePictureURL;
+        this.role = role;
         this.rating = rating;
         this.totalRides = totalRides;
         this.totalRatings = totalRatings;
+        this.profilePictureFile = profilePictureFile;
+        this.otpVerified = otpVerified;
     }
 
     public Long getId() {
@@ -150,4 +155,8 @@ public class User {
     public double getTotalRatings() { return totalRatings; }
 
     public void setTotalRatings(double totalRatings) { this.totalRatings = totalRatings; }
+
+    public String getProfilePictureFile() { return profilePictureFile; }
+
+    public void setProfilePictureFile(String profilePictureFile) { this.profilePictureFile = profilePictureFile; }
 }

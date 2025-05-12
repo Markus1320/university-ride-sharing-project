@@ -1,30 +1,31 @@
 package gruppeO.backend.benutzerverwaltung.userprofile;
 
-import gruppeO.backend.benutzerverwaltung.Role;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
-
+//Service Klasse (Business Layer)
 @Service
 public class CustomerService {
 
-    public final CustomerRepository customerRepository;
+    //Verbindung zur CustomerRepository
+    private final CustomerRepository customerRepository;
 
     public CustomerService(CustomerRepository customerRepository) {this.customerRepository = customerRepository;}
 
-    public List<Customer> getAllCustomers() { return customerRepository.findAll(); }
-
-    public List<Customer> getCustomersByUsername(String username) {
-        return customerRepository.findAllByUsername(username);
+    //erstellt ein neues CustomerProfileDTO-Objekt (new CustomerProfileDTO()),
+    //kopiert dann ausgewählte Felder aus dem Customer-Objekt,
+    //und gibt das DTO zurück.
+    public CustomerProfileDTO toDTO(Customer customer) {
+        CustomerProfileDTO dto = new CustomerProfileDTO(customer);
+        dto.setUsername(customer.getUsername());
+        dto.setRole(customer.getRole());
+        dto.setFirstName(customer.getFirstName());
+        dto.setLastName(customer.getLastName());
+        dto.setEmail(customer.getEmail());
+        dto.setBirthDate(customer.getBirthDate());
+        dto.setProfilePictureURL(customer.getProfilePictureURL());
+        dto.setRating(customer.getRating());
+        dto.setTotalRides(customer.getTotalRides());
+        return dto;
     }
 
-    public Optional<Customer> getCustomerByUsername(String username) {
-        return customerRepository.findByUsername(username);
-    }
-
-    public Customer saveCustomer(Customer customer) {
-        customer.setRole(Role.CUSTOMER);
-        return customerRepository.save(customer);
-    }
 }
