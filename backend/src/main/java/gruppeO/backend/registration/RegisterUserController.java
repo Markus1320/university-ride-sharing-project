@@ -1,4 +1,4 @@
-package gruppeO.backend.controller;
+package gruppeO.backend.registration;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -8,12 +8,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import gruppeO.backend.dto.RegisterUserDto;
-import gruppeO.backend.service.RegisterUserService;
 
 @RestController
 @RequestMapping("/api/register")
-@CrossOrigin(origins = "localhost:4200")
+@CrossOrigin(origins = "http://localhost:4200")
 public class RegisterUserController {
 
 	@Autowired
@@ -21,7 +19,11 @@ public class RegisterUserController {
 
 	@PostMapping
 	public ResponseEntity<String> registerUser(@RequestBody RegisterUserDto userData) {
-		registerUserService.registerUser(userData);
-		return ResponseEntity.ok(String.format("User %s registered succesfully", userData.username()));
+		try {
+			String registeredUsername = registerUserService.registerUser(userData);
+			return ResponseEntity.ok(registeredUsername + "wurde erfolgreich registriert!");
+		} catch (Exception e) {
+			return ResponseEntity.badRequest().body(e.getMessage());
+		}
 	}
 }

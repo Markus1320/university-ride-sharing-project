@@ -1,6 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {UserServiceService} from "../../service/user-service.service";
 import {User} from "../../model/User";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-userprofiles',
@@ -15,7 +16,7 @@ export class UserprofilesComponent implements OnInit {
   users: User[] = [];
   searchText: string = "";
 
-  constructor(private userService : UserServiceService) {
+  constructor(private userService : UserServiceService, private router: Router) {
 
   }
 
@@ -25,6 +26,11 @@ export class UserprofilesComponent implements OnInit {
       this.allUsers = value;
       console.log(this.users);
     });
+  }
+
+  onUserNameClicked(id: number) {
+    console.log("clicked");
+    this.router.navigate(['/userprofile', id]);
   }
 
   onSearchTextChanged() {

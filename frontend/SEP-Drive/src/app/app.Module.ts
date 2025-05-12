@@ -15,6 +15,9 @@ import {TwoFactorAuthenticationComponent} from "./component/two-factor-authentic
 import {CommonModule} from "@angular/common";
 import {AppRoutingModule} from "./app-routing.Module";
 import {AddressInputComponent} from "./component/address-input/address-input.component";
+import {RideRequestServiceService} from "./service/ride-request-service.service";
+import {UserprofileComponent} from "./component/userprofile/userprofile.component";
+import {NavBarComponent} from "./component/nav-bar/nav-bar.component";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -24,11 +27,18 @@ import {AddressInputComponent} from "./component/address-input/address-input.com
     MapComponent,
     RideRequestCreationComponent,
     TwoFactorAuthenticationComponent,
-    AddressInputComponent
+    AddressInputComponent,
+    UserprofileComponent,
+    NavBarComponent
   ],
   bootstrap: [AppComponent],
   imports: [AppRoutingModule, BrowserModule,
     FormsModule, CommonModule],
-  providers: [{provide: UserServiceService}, {provide: RouteServiceService}, provideHttpClient(withInterceptorsFromDi())] })
+  providers: [
+    {provide: UserServiceService},
+    {provide: RouteServiceService},
+    {provide: RideRequestServiceService},
+    provideHttpClient(withInterceptorsFromDi())
+  ]})
 export class AppModule {
 }

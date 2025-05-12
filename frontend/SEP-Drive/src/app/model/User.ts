@@ -10,7 +10,7 @@ export class User {
   public password: string = "";
   public birthDate: Date = new Date();
   public profilePictureURL: string = "";
-  public profilePictureFile: File | null = null;
+  public profilePictureFile: string | null = null;
   public rating: number = 0;
   public totalRides: number = 0;
 

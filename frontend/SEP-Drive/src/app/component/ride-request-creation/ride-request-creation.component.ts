@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {RouteServiceService} from "../../service/route-service.service";
 import {Address} from "../../model/Address";
 import {CarClass} from "../../model/CarClass";
+import {RideRequestServiceService} from "../../service/ride-request-service.service";
 
 enum PointSelectionOption
 {
@@ -39,7 +40,7 @@ export class RideRequestCreationComponent implements OnInit{
   startCoordinates : [number, number] = [0, 0];
   endCoordinates : [number, number] = [0, 0];
 
-  carClass : CarClass = CarClass.Small;
+  carClass : CarClass = CarClass.SMALL;
 
   hasValidStart : boolean = false;
   hasValidEnd : boolean = false;
@@ -47,7 +48,8 @@ export class RideRequestCreationComponent implements OnInit{
 
   protected readonly PointSelectionOption = PointSelectionOption;
 
-  constructor(private routeService : RouteServiceService) {
+  constructor(private routeService : RouteServiceService,
+              private rideRequestService: RideRequestServiceService) {
   }
 
   ngOnInit() {
@@ -229,5 +231,7 @@ export class RideRequestCreationComponent implements OnInit{
     console.log("Start Coordinates: " + this.startCoordinates[0] + ", " + this.startCoordinates[1]);
     console.log("End Coordinates: " + this.endCoordinates[0] + ", " + this.endCoordinates[1]);
     console.log("Car Class: " + this.carClass);
+
+    this.rideRequestService.createRideRequest(1, this.startCoordinates, this.endCoordinates, this.carClass);
   }
 }

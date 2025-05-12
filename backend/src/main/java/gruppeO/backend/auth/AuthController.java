@@ -15,9 +15,8 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestParam String email,
-                                        @RequestParam String password) {
-        return authService.login(email, password);
+    public ResponseEntity<String> login(@RequestBody LoginRequest request) {
+        return authService.login(request.getEmail(), request.getPassword());
     }
 
     @PostMapping("/verify-otp")

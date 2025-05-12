@@ -21,13 +21,17 @@
           type="submit" [disabled]="!authenticationForm.valid">Überprüfen
         </button>
 
-        <div *ngIf="errorMessage" class="text-danger">
-          {{ errorMessage }}
-        </div>
-
       </div>
 
     </form>
+
+    <div *ngIf="errorMessage" class="text-danger">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="text-approval">
+      {{ successMessage }}
+    </div>
 
     <div class="form-group">
 
@@ -37,7 +41,6 @@
       </button>
 
     </div>
-
 
   </div>
 

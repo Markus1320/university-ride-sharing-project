@@ -31,4 +31,6 @@ public class RideRequestDTO {
     public void setCarClass(CarClass carClass) {
         this.carClass = carClass;
     }
+
+
 }

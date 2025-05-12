@@ -1,6 +1,5 @@
-package gruppeO.backend.dto;
+package gruppeO.backend.registration;
 
-import java.time.LocalDate;
 
 import gruppeO.backend.benutzerverwaltung.Role;
 
@@ -11,7 +10,7 @@ public record RegisterUserDto(
 		String password, 
 		String firstName,
 		String lastName,
-		LocalDate birthDate,
+		String birthDate,
 		String profilePictureFile,
-		Role userRole) {	
+		String userRole) {	
 }

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import {Router} from "@angular/router";
+import {UserServiceService} from "../../service/user-service.service";
 
 @Component({
   selector: 'app-login',
@@ -9,23 +10,19 @@ import {Router} from "@angular/router";
 })
 export class LoginComponent {
 
-  constructor(private router: Router) {}
+  constructor(public router: Router, private userservice: UserServiceService) {}
 
   errorMessage = '';
 
-  username='';
+  email_address='';
   password='';
 
-  valid_username='admin';
-  valid_password='1234';
-
   login() {
-    if(this.username == this.valid_username && this.password == this.valid_password){
-      this.router.navigate(['two-factor-authentication'])
-    }
-    else {
-      this.errorMessage = 'Benutzername oder Passwort ist falsch'
-    }
+    this.userservice.login(this.email_address, this.password).subscribe({
+      next: () => {sessionStorage.setItem('user_email', this.email_address); this.router.navigate(['two-factor-authentication'])},
+
+      error: ()  => {this.errorMessage = "Fehler beim Login"}
+    });
   }
 
   registration() {
