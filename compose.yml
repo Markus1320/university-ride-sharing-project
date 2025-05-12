@@ -7,16 +7,17 @@ services:
       - 'MYSQL_PASSWORD=secret'
       - 'MYSQL_ROOT_PASSWORD=H6760-O95!vendetta'
       - 'MYSQL_USER=myuser'
-    ports:
-      - '3306:3306'
     restart: on-failure
+    networks:
+      - backend
   backend:
     container_name: 'backend-springboot'
     build: ./backend
     environment:
       - 'SPRING_PROFILES_ACTIVE=docker'
-    ports:
-      - '8080:8080'
+    networks:
+      - backend
+      - frontend
     command:
       bash -c "until nc -z backend-mysql 3306; do echo waiting for mysql; sleep 5; done; java -jar backend-0.0.1-SNAPSHOT.jar"
     restart: on-failure
@@ -25,4 +26,12 @@ services:
     build: ./frontend/SEP-Drive
     ports:
       - '4200:80'
+    networks:
+      - frontend
     restart: on-failure
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge

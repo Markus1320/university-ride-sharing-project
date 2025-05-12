@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import {HttpClient, HttpHeaders} from "@angular/common/http";
 import {CarClass} from "../model/CarClass";
+import {backendUrl} from "../../environments/environment"
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +17,7 @@ export class RideRequestServiceService {
     });
 
 
-    this.http.post("http://localhost:8080/api/RideRequest/create", {
+    this.http.post(backendUrl + "/api/RideRequest/create", {
       userId: id,
       start: start,
       end: end,
@@ -26,6 +27,6 @@ export class RideRequestServiceService {
 
   getActive(id : number)
   {
-    this.http.get("http://localhost:8080/api/RideRequest/active").subscribe((value) => console.log('Test'))
+    this.http.get(backendUrl + "/api/RideRequest/active").subscribe((value) => console.log('Test'))
   }
 }

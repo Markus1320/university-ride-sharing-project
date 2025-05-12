@@ -12,3 +12,5 @@
 *.launch
 .settings/
 *.sublime-workspace
+
+gruppe-o-docker-images.tar
