@@ -3,5 +3,8 @@
   <a class="nav-bar-button" routerLink="user-profiles">Benutzer</a>
   <div class="nav-bar-gap"></div>
   <!-- Später muss der aktuell eingeloggte User abgefragt werden -->
-  <a class="nav-bar-button" routerLink="userprofile/1">Max</a>
+  <a *ngIf="user != null" class="nav-bar-button" [routerLink]="'userprofile/' + user.id" [textContent]="user?.username"></a>
+  <button *ngIf="user != null" (click)="onLogoutButtonClicked()"
+    class="nav-bar-button">Ausloggen</button>
+  <a *ngIf="user == null" routerLink="/" class="nav-bar-button">Anmelden</a>
 </nav>

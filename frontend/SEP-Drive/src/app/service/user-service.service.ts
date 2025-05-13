@@ -108,11 +108,19 @@ export class UserServiceService {
     })
   }
 
+  public logout(){
+    return this.http.post(backendUrl + '/api/auth/logout', {});
+  }
+
   parseUser(userJSON : any) : User
   {
     let user : User = Object.assign(new User(), userJSON);
     user.role = userJSON.role.toString() == 'CUSTOMER' ? UserRole.CUSTOMER : UserRole.DRIVER;
-    user.profilePictureURL = "assets/ProfilePictureDummy.png"
+    user.profilePictureURL = "assets/ProfilePictureDummy.png";
+
+    if(userJSON.userId){
+      user.id = userJSON.userId;
+    }
 
     if(user.role == UserRole.DRIVER) {
       user.carClass =
