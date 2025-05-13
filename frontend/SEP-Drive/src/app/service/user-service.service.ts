@@ -64,15 +64,15 @@ export class UserServiceService {
 */
   }
 
-  public login(email: string, password: string) {
-    const body = { email, password };
+  public login(username: string, password: string) {
+    const body = { username, password };
     return this.http.post(backendUrl + "/api/auth/login", body, {
       responseType: 'text'
     });
   }
 
-  public authenticate(email: string, otp: string) {
-    const body = {email, otp}
+  public authenticate(username: string, otp: string) {
+    const body = {username, otp}
     return this.http.post(backendUrl + "/api/auth/verify-otp", body, {
       responseType: 'text'
     });

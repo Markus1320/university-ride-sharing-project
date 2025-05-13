@@ -72,7 +72,7 @@
               "buildTarget": "SEP-Drive:build:production"
             },
             "development": {
-              "buildTarget": "SEP-Drive:build:development"
+              "buildTarget": "SEP-Drive:build:production"
             }
           },
           "defaultConfiguration": "development"

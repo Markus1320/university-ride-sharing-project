@@ -18,7 +18,6 @@ export class RegistrationComponent {
   constructor(private router : Router, private userservice: UserServiceService) {}
 
   errorMessage= '';
-  successMessage = '';
 
   fileselect(event: Event) {
     const input = event.target as HTMLInputElement;
