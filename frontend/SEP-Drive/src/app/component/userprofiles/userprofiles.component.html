@@ -8,7 +8,7 @@
 
     <!-- Profil -->
     <div class="profile-container-card" *ngFor="let user of users">
-      <button (click)="onUserNameClicked(user.id)" class="profile-username" [textContent]="user.username"></button>
+      <a class="profile-username" [routerLink]="'../userprofile/' + user.id" [textContent]="user.username"></a>
       <p class="profile-role">Rolle: {{ user.role.toString() }}</p>
       <ul class="profile-info-list">
         <li><span class="profile-info-label">Vorname:</span><span class="profile-info-value" [textContent]="user.firstName"></span></li>
