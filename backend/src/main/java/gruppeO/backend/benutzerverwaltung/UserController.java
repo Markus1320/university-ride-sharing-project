@@ -45,9 +45,14 @@ public class UserController {
     }
 
     @GetMapping("/all")
-    public List<User> getAllUsers() {
-        return userService.getAllUsers();
+    public List<UserDTO> getAllUserProfiles() {
+        return userService.getAllUserProfiles();
     }
+
+    //@GetMapping("/all")
+    //public List<User> getAllUsers() {
+    //    return userService.getAllUsers();
+    //}
 
     @GetMapping
     public List<SimpleUser> getUsers() {

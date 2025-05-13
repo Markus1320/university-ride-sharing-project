@@ -7,8 +7,10 @@ import gruppeO.backend.benutzerverwaltung.userprofile.DriverService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 //Service Klasse (Business Layer)
 @Service
@@ -58,6 +60,16 @@ public class UserService {
 //        } else {
 //            return toDTO(user);
 //        }
+    }
+
+    public List<UserDTO> getAllUserProfiles() {
+        List<User> users = userRepository.findAll();
+        List<UserDTO> userDTOs = new ArrayList<>();
+
+        for (User user : users) {
+            userDTOs.add(toDTO(user));
+        }
+        return userDTOs;
     }
 
     //erstellt ein neues UserDTO-Objekt (new UserDTO()),
