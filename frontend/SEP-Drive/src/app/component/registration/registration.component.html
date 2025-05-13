@@ -21,13 +21,13 @@
                name="firstname"
                id="firstname"
                placeholder="Vorname"
-               >
+               required>
 
         <input [(ngModel)]="user.lastName"
                name="lastname"
                id="lastname"
                placeholder="Nachname"
-               >
+               required>
 
         <input #email="ngModel" [(ngModel)]="user.email"
                name="email"
@@ -54,7 +54,7 @@
                type="date"
                max="2024-12-31"
                min="1900-01-01"
-               >
+               required>
 
         <label for="role">Rolle auswählen:</label>
         <select [(ngModel)]="user.role" name="role" id="role" required>

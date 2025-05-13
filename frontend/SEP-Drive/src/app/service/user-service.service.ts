@@ -78,8 +78,8 @@ export class UserServiceService {
     });
   }
 
-  public resend(email: string){
-    const body = new HttpParams().set('email', email);
+  public resend(username: string){
+    const body = new HttpParams().set('username', username);
     return this.http.post(backendUrl + "/api/auth/send-otp", body, {
       responseType: 'text'
     });
