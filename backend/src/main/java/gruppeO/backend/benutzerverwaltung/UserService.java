@@ -39,12 +39,17 @@ public class UserService {
         return userRepository.findByUsername(username);
     }
 
-    public Optional<User> getUserById(long userId) {
-        return userRepository.findById(userId);
-    }
+    //public Optional<User> getUserById(long userId) {
+    //     return userRepository.findById(userId);
+    //}
 
     public User createUser(User user) {
         return userRepository.save(user);
+    }
+
+    public UserDTO getUserByID(long userId) {
+        Optional<User> user = userRepository.findById(userId);
+        return toDTO(user.get());
     }
 
     //Um profile aufzurufen, leitet weiter an Customer oder Driver je nachdem

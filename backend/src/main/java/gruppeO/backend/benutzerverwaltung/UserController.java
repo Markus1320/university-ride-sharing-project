@@ -49,6 +49,7 @@ public class UserController {
         return userService.getAllUserProfiles();
     }
 
+
     //@GetMapping("/all")
     //public List<User> getAllUsers() {
     //    return userService.getAllUsers();
@@ -67,8 +68,9 @@ public class UserController {
     }
 
     @GetMapping("/{userId}")
-    public Optional<User> getUserById(@PathVariable long userId) {
-        return userService.getUserById(userId);
+    public ResponseEntity<UserDTO> getUserById(@PathVariable long userId) {
+        UserDTO userDTO = userService.getUserByID(userId);
+        return ResponseEntity.ok(userDTO);
     }
 
     @PostMapping
