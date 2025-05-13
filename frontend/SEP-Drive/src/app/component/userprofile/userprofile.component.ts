@@ -20,9 +20,14 @@ export class UserprofileComponent implements OnInit {
   ngOnInit() {
     this.router.params.subscribe(params => {
       this.id = params['id'];
-      //this.userService.getUser(this.id);
+      this.userService.getUser(this.id).subscribe((value: User) => {
+        this.user = value;
+      });
     });
   }
 
+  getDateAsString(date: Date) : string {
+    return new Date(date).toLocaleDateString();
+  }
 
 }

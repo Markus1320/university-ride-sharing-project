@@ -14,8 +14,8 @@ export class UserServiceService {
 
   }
 
-  public getUser(id : number){
-    return this.http.get(backendUrl + "/api/users/" + id);
+  public getUser(id : number) : Observable<User>{
+    return this.http.get<User>(backendUrl + "/api/users/" + id);
     /*
     return Object.assign(new User(),{
       firstName: "Max",

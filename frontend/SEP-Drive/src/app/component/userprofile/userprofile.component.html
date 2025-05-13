@@ -1,2 +1,23 @@
-<p>userprofile works!</p>
-<a [textContent]="user.username"></a>
+<div class="profile-wrapper" *ngIf="user">
+  <div class="profile-card">
+    <img src="https://via.placeholder.com/120" alt="Profilbild" class="profile-image" />
+
+    <h2 class="profile-username">{{ user.username }}</h2>
+    <p class="profile-role">Rolle: {{ user.role }}</p>
+
+    <ul class="profile-info-list">
+      <li><span class="label">Vorname:</span> <span class="value">{{ user.firstName }}</span></li>
+      <li><span class="label">Nachname:</span> <span class="value">{{ user.lastName }}</span></li>
+      <li><span class="label">E-Mail:</span> <span class="value">{{ user.email }}</span></li>
+      <li><span class="label">Geburtsdatum:</span> <span class="value">{{ getDateAsString(user.birthDate) }}</span></li>
+
+      <!--
+      <li *ngIf="user.role === 'Fahrer'">
+        <span class="label">Auto-Klasse:</span> <span class="value">{{ user.carClass }}</span>
+      </li> -->
+
+      <li><span class="label">Rating:</span> <span class="value">{{ user.rating }}</span></li>
+      <li><span class="label">Fahrten:</span> <span class="value">{{ user.totalRides }}</span></li>
+    </ul>
+  </div>
+</div>
