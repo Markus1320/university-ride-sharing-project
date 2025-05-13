@@ -1,7 +1,10 @@
 package gruppeO.backend.auth;
 
+import gruppeO.backend.benutzerverwaltung.User;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.security.Principal;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -13,10 +16,19 @@ public class AuthController {
     public AuthController(AuthService authService) {
         this.authService = authService;
     }
+
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody LoginRequest request) {
+    public ResponseEntity<User> login(@RequestBody LoginRequest request) {
         return authService.login(request.getUsername(), request.getPassword());
     }
+
+
+    @PostMapping("/logout")
+    public ResponseEntity<String> logout(Principal principal) {
+        return authService.logout(principal);
+    }
+
+
 
 //    @PostMapping("/login")
 //    public ResponseEntity<String> login(@RequestBody LoginRequest request) {

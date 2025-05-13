@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.stereotype.Service;
 
+import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -23,16 +24,17 @@ public class AuthService {
         this.otpUtil = otpUtil;
     }
 
-    public ResponseEntity<String> login(String username, String password) {
+    public ResponseEntity<User> login(String username, String password) {
         Optional<User> userOpt = userRepository.findByUsername(username);
         if (userOpt.isEmpty()) {
-            return ResponseEntity.status(404).body("User not found");
+            //null wegen long als rückgabetyp
+            return ResponseEntity.status(404).body(null);
         }
 
         User user = userOpt.get();
 
         if (!BCrypt.checkpw(password, user.getPassword())) {
-            return ResponseEntity.status(401).body("Incorrect password");
+            return ResponseEntity.status(401).body(null);
        }
 
         // Passwort ist korrekt → OTP generieren und per E-Mail senden
@@ -43,9 +45,26 @@ public class AuthService {
         userRepository.save(user);
 
         emailService.sendOtpEmail(user.getEmail(), otp);
-
-        return ResponseEntity.ok("OTP sent to email");
+        //User wird nach dem login übergeben
+        return ResponseEntity.ok(user);
     }
+    public ResponseEntity<String> logout(Principal principal) {
+        if (principal == null) {
+            return ResponseEntity.status(401).body("No user is currently logged in.");
+        }
+
+        String username = principal.getName();
+        Optional<User> userOpt = userRepository.findByUsername(username);
+
+        if (userOpt.isPresent()) {
+            User user = userOpt.get();
+            user.setOtpVerified(false);
+            userRepository.save(user);
+        }
+
+        return ResponseEntity.ok("User '" + username + "' has been logged out. OTP verification reset.");
+    }
+
 
 //    public ResponseEntity<String> verifyOtp(String email, String otp) {
 //        Optional<User> userOpt = userRepository.findByEmail(email);

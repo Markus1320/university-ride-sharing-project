@@ -22,7 +22,7 @@ public class EmailService {
 
             helper.setTo(to);
             helper.setSubject("Dein SEP-Login-Code (OTP)");
-            helper.setText("<p>Dein Einmal-Code lautet: <strong>" + otp + "</strong></p>\n<p>Gültig für 5 Minuten.</p>", true);
+            helper.setText("<p>Dein Einmal-Code lautet: <strong>" + otp + "</strong></p>\n<p>Gültig für 15 Minuten.</p>", true);
 
             mailSender.send(message);
         } catch (MessagingException e) {
