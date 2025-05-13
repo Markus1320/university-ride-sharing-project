@@ -37,10 +37,10 @@ public class AuthService {
             return ResponseEntity.status(401).body(null);
        }
 
-        // Passwort ist korrekt → OTP generieren und per E-Mail senden
+        // Passwort ist korrekt - OTP generieren und per E-Mail senden
         String otp = otpUtil.generateOtp();
         user.setOtpCode(otp);
-        user.setOtpExpiry(LocalDateTime.now().plusMinutes(5));
+        user.setOtpExpiry(LocalDateTime.now().plusMinutes(15));
         user.setOtpVerified(false);
         userRepository.save(user);
 
@@ -50,7 +50,7 @@ public class AuthService {
     }
     public ResponseEntity<String> logout(Principal principal) {
         if (principal == null) {
-            return ResponseEntity.status(401).body("No user is currently logged in.");
+            return ResponseEntity.status(401).body("Zurzeit ist kein Nutzer eingeloggt.");
         }
 
         String username = principal.getName();
@@ -62,7 +62,7 @@ public class AuthService {
             userRepository.save(user);
         }
 
-        return ResponseEntity.ok("User '" + username + "' has been logged out. OTP verification reset.");
+        return ResponseEntity.ok("Benutzer '" + username + "' wurde ausgeloggt. OTP-Verifizierung wurde zurückgesetzt.");
     }
 
 
@@ -75,7 +75,7 @@ public class AuthService {
 public ResponseEntity<String> verifyOtp(String username, String otp) {
     Optional<User> userOpt = userRepository.findByUsername(username);
     if (userOpt.isEmpty()) {
-        return ResponseEntity.status(404).body("User not found");
+        return ResponseEntity.status(404).body("Benutzer wurde nicht gefunden");
     }
 
     User user = userOpt.get();
@@ -86,24 +86,24 @@ public ResponseEntity<String> verifyOtp(String username, String otp) {
         user.setOtpCode(null);
         user.setOtpExpiry(null);
         userRepository.save(user);
-        return ResponseEntity.ok("OTP verified via master code. Login complete.");
+        return ResponseEntity.ok("OTP über Supercode verifiziert. Login erfolgreich.");
     }
 
     // Prüfung
     if (user.getOtpCode() == null || user.getOtpExpiry() == null) {
-        return ResponseEntity.status(400).body("No OTP requested");
+        return ResponseEntity.status(400).body("Es wurde kein OTP angefordert");
     }
 
     if (user.getOtpExpiry().isBefore(LocalDateTime.now())) {
-        return ResponseEntity.status(400).body("OTP expired");
+        return ResponseEntity.status(400).body("OTP abgelaufen.");
     }
 
     if (!user.getOtpCode().equals(otp)) {
-        return ResponseEntity.status(401).body("Invalid OTP");
+        return ResponseEntity.status(401).body("OTP ist ungültig.");
     }
 
     if (user.isOtpVerified()) {
-        return ResponseEntity.status(400).body("OTP already used");
+        return ResponseEntity.status(400).body("OTP wurde bereits verwendet.");
     }
 
     user.setOtpVerified(true);
@@ -111,14 +111,14 @@ public ResponseEntity<String> verifyOtp(String username, String otp) {
     user.setOtpExpiry(null);
     userRepository.save(user);
 
-    return ResponseEntity.ok("OTP verified. Login complete.");
+    return ResponseEntity.ok("OTP erfolgreich verifiziert. Login abgeschlossen.");
 }
 
 
     public ResponseEntity<String> sendOtp(String username) {
         Optional<User> userOpt = userRepository.findByUsername(username);
         if (userOpt.isEmpty()) {
-            return ResponseEntity.status(404).body("User not found");
+            return ResponseEntity.status(404).body("Benutzer wurde nicht gefunden.");
         }
 
         User user = userOpt.get();
@@ -130,6 +130,6 @@ public ResponseEntity<String> verifyOtp(String username, String otp) {
 
         emailService.sendOtpEmail(user.getEmail(), otp);
 
-        return ResponseEntity.ok("OTP sent again to email");
+        return ResponseEntity.ok("OTP wurde erneut per E-Mail versendet.");
     }
 }
