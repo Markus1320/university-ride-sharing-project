@@ -22,7 +22,7 @@ public class DriverService {
         dto.setLastName(driver.getLastName());
         dto.setEmail(driver.getEmail());
         dto.setBirthDate(driver.getBirthDate());
-        dto.setProfilePictureURL(driver.getProfilePictureURL());
+        dto.setProfilePictureFile(driver.getProfilePictureFile());
         dto.setRating(driver.getRating());
         dto.setTotalRides(driver.getTotalRides());
         dto.setCarClass(driver.getCarClass());

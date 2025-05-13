@@ -48,13 +48,14 @@ public class User {
         this.otpVerified = otpVerified;
     }
 
-    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, double rating, int totalRides, double totalRatings) {
+    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureFile, double rating, int totalRides, double totalRatings) {
         this.username = username;
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
         this.role = role;
         this.birthDate = birthDate;
+        this.profilePictureFile = profilePictureFile;
         this.rating = rating;
         this.totalRides = totalRides;
         this.totalRatings = totalRatings;

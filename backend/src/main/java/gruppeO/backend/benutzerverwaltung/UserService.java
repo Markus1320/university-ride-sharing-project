@@ -69,7 +69,7 @@ public class UserService {
         dto.setLastName(user.getLastName());
         dto.setEmail(user.getEmail());
         dto.setBirthDate(user.getBirthDate());
-        dto.setProfilePictureURL(user.getProfilePictureURL());
+        dto.setProfilePictureFile(user.getProfilePictureFile());
         dto.setRating(user.getRating());
         dto.setTotalRides(user.getTotalRides());
         return dto;

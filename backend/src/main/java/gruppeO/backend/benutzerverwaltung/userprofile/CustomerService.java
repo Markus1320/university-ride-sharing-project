@@ -22,7 +22,7 @@ public class CustomerService {
         dto.setLastName(customer.getLastName());
         dto.setEmail(customer.getEmail());
         dto.setBirthDate(customer.getBirthDate());
-        dto.setProfilePictureURL(customer.getProfilePictureURL());
+        dto.setProfilePictureFile(customer.getProfilePictureFile());
         dto.setRating(customer.getRating());
         dto.setTotalRides(customer.getTotalRides());
         return dto;

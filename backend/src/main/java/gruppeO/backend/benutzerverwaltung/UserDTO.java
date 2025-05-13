@@ -12,7 +12,7 @@ public class UserDTO {
     private String lastName;
     private String email;
     private LocalDate birthDate;
-    private String profilePictureURL;
+    private String profilePictureFile;
     private double rating;
     private int totalRides;
 
@@ -27,7 +27,7 @@ public class UserDTO {
         this.lastName = user.getLastName();
         this.email = user.getEmail();
         this.birthDate = user.getBirthDate();
-        this.profilePictureURL = user.getProfilePictureURL();
+        this.profilePictureFile = user.getProfilePictureFile();
         this.rating = user.getRating();
         this.totalRides = user.getTotalRides();
     }
@@ -82,12 +82,12 @@ public class UserDTO {
         this.birthDate = birthDate;
     }
 
-    public String getProfilePictureURL() {
-        return profilePictureURL;
+    public String getProfilePictureFile() {
+        return profilePictureFile;
     }
 
-    public void setProfilePictureURL(String profilePictureURL) {
-        this.profilePictureURL = profilePictureURL;
+    public void setProfilePictureFile(String profilePictureURL) {
+        this.profilePictureFile = profilePictureFile;
     }
 
     public double getRating() {
