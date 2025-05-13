@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from "@angular/common/http";
-import {Observable, of} from "rxjs";
+import {map, Observable} from "rxjs";
 import {User} from "../model/User";
 import {UserRole} from "../model/UserRole";
 import {backendUrl} from "../../environments/environment"
@@ -15,7 +15,9 @@ export class UserServiceService {
   }
 
   public getUser(id : number) : Observable<User>{
-    return this.http.get<User>(backendUrl + "/api/users/" + id);
+    return this.http.get(backendUrl + "/api/users/" + id).pipe(map((userJSON : any) => {
+        return this.parseUser(userJSON);
+      }));
     /*
     return Object.assign(new User(),{
       firstName: "Max",
@@ -30,7 +32,14 @@ export class UserServiceService {
   }
 
   public getUsers() : Observable<User[]> {
-    return this.http.get<User[]>(backendUrl + "/api/users/all");
+    return this.http.get<User[]>(backendUrl + "/api/users/all").pipe(map((usersJSON : any) => {
+      let users : User[] = [];
+      Object.assign(users, usersJSON);
+      for(let i = 0; i < users.length; i++){
+        users[i] = this.parseUser(users[i]);
+      }
+      return users;
+    }));
     /*let users: User[] = [];
     users.push(Object.assign(new User(),{
       firstName: "Max",
@@ -98,5 +107,12 @@ export class UserServiceService {
     return this.http.post(backendUrl + "/api/register", userData, {
       responseType: 'text'
     })
+  }
+
+  parseUser(userJSON : any) : User
+  {
+    let user : User = Object.assign(new User(), userJSON);
+    user.role = userJSON.role.toString() == 'CUSTOMER' ? UserRole.CUSTOMER : UserRole.DRIVER;
+    return user;
   }
 }
