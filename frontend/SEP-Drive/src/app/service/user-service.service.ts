@@ -74,11 +74,9 @@ export class UserServiceService {
 */
   }
 
-  public login(username: string, password: string) {
+  public login(username: string, password: string): Observable<User> {
     const body = { username, password };
-    return this.http.post(backendUrl + "/api/auth/login", body, {
-      responseType: 'text'
-    });
+    return this.http.post<User>(backendUrl + "/api/auth/login", body);
   }
 
   public authenticate(username: string, otp: string) {

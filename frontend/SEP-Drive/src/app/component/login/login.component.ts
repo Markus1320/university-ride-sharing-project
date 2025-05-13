@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import {Router} from "@angular/router";
 import {UserServiceService} from "../../service/user-service.service";
+import {User} from "../../model/User";
 
 @Component({
   selector: 'app-login',
@@ -19,9 +20,17 @@ export class LoginComponent {
 
   login() {
     this.userservice.login(this.username, this.password).subscribe({
-      next: () => {sessionStorage.setItem('username', this.username); sessionStorage.setItem('password', this.password);  this.router.navigate(['two-factor-authentication'])},
+      next: (user: User) => {
+        sessionStorage.setItem('username', this.username);
+        sessionStorage.setItem('password', this.password);
+        sessionStorage.setItem('id', user.id.toString())
+        this.router.navigate(['two-factor-authentication'])
+      },
 
-      error: ()  => {this.errorMessage = "Fehler beim Login"}
+      error: (err) => {
+        console.error("Fehler beim Login:", err);
+        this.errorMessage = "Fehler beim Login";
+      }
     });
   }
 
