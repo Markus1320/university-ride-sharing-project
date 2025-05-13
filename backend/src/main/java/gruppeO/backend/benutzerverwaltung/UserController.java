@@ -39,7 +39,7 @@ public class UserController {
     }
 
     //Zum Aufrufen von Benutzerprofilen
-    @GetMapping("/pprofile/{username}")
+    @GetMapping("/profile/{username}")
     public ResponseEntity<UserDTO> getUserProfileByUsername(@PathVariable String username) {
         return ResponseEntity.ok(userService.getUserProfileByUsername(username));
     }

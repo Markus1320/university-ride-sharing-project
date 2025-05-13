@@ -1,5 +1,7 @@
 package gruppeO.backend.benutzerverwaltung;
 
+import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
+
 import java.time.LocalDate;
 
 //DTO, Data Transfer Objects: Zur datenübergabe zwischen Schichten
@@ -15,6 +17,7 @@ public class UserDTO {
     private String profilePictureFile;
     private double rating;
     private int totalRides;
+    private CarClass carClass;
 
     //Leerer Konstruktor für toDTO Methode
     public UserDTO() {}
@@ -30,6 +33,7 @@ public class UserDTO {
         this.profilePictureFile = user.getProfilePictureFile();
         this.rating = user.getRating();
         this.totalRides = user.getTotalRides();
+        this.carClass = user.getCarClass();
     }
 
     //Getter und Setter
@@ -105,5 +109,9 @@ public class UserDTO {
     public void setTotalRides(int totalRides) {
         this.totalRides = totalRides;
     }
+
+    public CarClass getCarClass() { return carClass; }
+
+    public void setCarClass(CarClass carClass) { this.carClass = carClass; }
 
 }

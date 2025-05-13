@@ -1,6 +1,7 @@
 
 package gruppeO.backend.benutzerverwaltung;
 
+import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -30,6 +31,11 @@ public class InitDatabaseTestData {
 
             if (userservice.getUserByUsername("Jack").isEmpty())
                 repo.save(new User("Jack", "jack@example.com", passwordEncoder.encode("traube"), "Jack", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true));
+
+
+            if (userservice.getUserByUsername("Sarah").isEmpty())
+                repo.save(new User("sarah", "sarah@example.com", "Sarah", "Mustermann", Role.DRIVER, LocalDate.now(), "", 3.0, 5, 4.3, CarClass.DELUXE));
+
 
             //
             // if (userservice.getUserByUsername("erikamuster").isEmpty())

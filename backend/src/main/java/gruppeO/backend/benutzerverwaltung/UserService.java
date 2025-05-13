@@ -49,13 +49,15 @@ public class UserService {
     public UserDTO getUserProfileByUsername(String username) {
         User user = userRepository.findByUsername(username).orElseThrow(() -> new RuntimeException("User not found"));
 
-        if (user instanceof Customer) {
-            return customerService.toDTO((Customer) user);
-        } else if (user instanceof Driver) {
-            return driverService.toDTO((Driver) user);
-        } else {
-            return toDTO(user);
-        }
+        return new UserDTO(user);
+
+//        if (user instanceof Customer) {
+//            return customerService.toDTO((Customer) user);
+//        } else if (user instanceof Driver) {
+//            return driverService.toDTO((Driver) user);
+//        } else {
+//            return toDTO(user);
+//        }
     }
 
     //erstellt ein neues UserDTO-Objekt (new UserDTO()),
@@ -72,6 +74,7 @@ public class UserService {
         dto.setProfilePictureFile(user.getProfilePictureFile());
         dto.setRating(user.getRating());
         dto.setTotalRides(user.getTotalRides());
+        dto.setCarClass(user.getCarClass());
         return dto;
     }
 
