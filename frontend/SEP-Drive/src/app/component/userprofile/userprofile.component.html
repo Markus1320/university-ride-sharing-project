@@ -3,7 +3,7 @@
     <img [src]="user.profilePictureURL"  alt="Profilbild" class="profile-image" />
 
     <h2 class="profile-username">{{ user.username }}</h2>
-    <p class="profile-role">Rolle: {{ user.role }}</p>
+    <p class="profile-role">Rolle: {{ user.role.toString()}}</p>
 
     <ul class="profile-info-list">
       <li><span class="label">Vorname:</span> <span class="value">{{ user.firstName }}</span></li>

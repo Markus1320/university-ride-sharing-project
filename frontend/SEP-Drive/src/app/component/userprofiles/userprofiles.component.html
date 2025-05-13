@@ -1,38 +1,3 @@
-<!-- <body>
-  <div class="user-profiles-container">
-    <div class="user-profile" *ngFor="let user of users">
-      <div class="user-profile-info-container">
-        <label class="user-profile-info-label">Vorname:</label>
-        <p class="user-profile-text" [textContent]="user.firstName"></p>
-      </div>
-      <div class="user-profile-info-container">
-        <label class="user-profile-info-label">Nachname:</label>
-        <p class="user-profile-text" [textContent]="user.lastName"></p>
-      </div>
-      <div class="user-profile-info-container">
-        <label class="user-profile-info-label">Benutzername:</label>
-        <p class="user-profile-text" [textContent]="user.username"></p>
-      </div>
-      <div class="user-profile-info-container">
-        <label class="user-profile-info-label">Email:</label>
-        <p class="user-profile-text" [textContent]="user.email"></p>
-      </div>
-      <div class="user-profile-info-container">
-        <label class="user-profile-info-label">Geburtsdatum:</label>
-        <p class="user-profile-text" [textContent]="getDateAsString(user.birthDate)"></p>
-      </div>
-      <div class="user-profile-info-container">
-        <label class="user-profile-info-label">Bewertung:</label>
-        <p class="user-profile-text" [textContent]="user.rating"></p>
-      </div>
-      <div class="user-profile-info-container">
-        <label class="user-profile-info-label">Gesamtanzahl:</label>
-        <p class="user-profile-text" [textContent]="user.totalRides"></p>
-      </div>
-    </div>
-  </div>
-</body> -->
-
 <body xmlns="http://www.w3.org/1999/html">
 
   <div class="search-box">
@@ -44,7 +9,7 @@
     <!-- Profil -->
     <div class="profile-container-card" *ngFor="let user of users">
       <button (click)="onUserNameClicked(user.id)" class="profile-username" [textContent]="user.username"></button>
-      <p class="profile-role">Rolle: Kunde</p>
+      <p class="profile-role">Rolle: {{ user.role.toString() }}</p>
       <ul class="profile-info-list">
         <li><span class="profile-info-label">Vorname:</span><span class="profile-info-value" [textContent]="user.firstName"></span></li>
         <li><span class="profile-info-label">Nachname:</span><span class="profile-info-value" [textContent]="user.lastName"></span></li>
