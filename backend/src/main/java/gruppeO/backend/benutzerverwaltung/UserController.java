@@ -39,15 +39,21 @@ public class UserController {
     }
 
     //Zum Aufrufen von Benutzerprofilen
-    @GetMapping("/pprofile/{username}")
+    @GetMapping("/profile/{username}")
     public ResponseEntity<UserDTO> getUserProfileByUsername(@PathVariable String username) {
         return ResponseEntity.ok(userService.getUserProfileByUsername(username));
     }
 
     @GetMapping("/all")
-    public List<User> getAllUsers() {
-        return userService.getAllUsers();
+    public List<UserDTO> getAllUserProfiles() {
+        return userService.getAllUserProfiles();
     }
+
+
+    //@GetMapping("/all")
+    //public List<User> getAllUsers() {
+    //    return userService.getAllUsers();
+    //}
 
     @GetMapping
     public List<SimpleUser> getUsers() {
@@ -62,8 +68,9 @@ public class UserController {
     }
 
     @GetMapping("/{userId}")
-    public Optional<User> getUserById(@PathVariable long userId) {
-        return userService.getUserById(userId);
+    public ResponseEntity<UserDTO> getUserById(@PathVariable long userId) {
+        UserDTO userDTO = userService.getUserByID(userId);
+        return ResponseEntity.ok(userDTO);
     }
 
     @PostMapping

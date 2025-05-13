@@ -1,6 +1,7 @@
 package gruppeO.backend.benutzerverwaltung;
 
 
+import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -29,6 +30,7 @@ public class User {
     private LocalDate birthDate;
     private double rating;
     private int totalRides;
+    private CarClass carClass;
     private double totalRatings;
     // Als Base64 encodiert
     @Lob
@@ -48,7 +50,7 @@ public class User {
         this.otpVerified = otpVerified;
     }
 
-    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureFile, double rating, int totalRides, double totalRatings) {
+    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureFile, double rating, int totalRides, double totalRatings, CarClass carClass) {
         this.username = username;
         this.email = email;
         this.firstName = firstName;
@@ -59,6 +61,7 @@ public class User {
         this.rating = rating;
         this.totalRides = totalRides;
         this.totalRatings = totalRatings;
+        this.carClass = carClass;
     }
 
     public Long getId() {
@@ -154,5 +157,9 @@ public class User {
     public String getProfilePictureFile() {
         return profilePictureFile;
     }
+
+    public CarClass getCarClass() { return carClass; }
+
+    public void setCarClass(CarClass carClass) { this.carClass = carClass; }
 
 }

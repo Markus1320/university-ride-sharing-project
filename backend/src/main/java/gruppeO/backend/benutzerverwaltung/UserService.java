@@ -7,8 +7,10 @@ import gruppeO.backend.benutzerverwaltung.userprofile.DriverService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 //Service Klasse (Business Layer)
 @Service
@@ -37,25 +39,42 @@ public class UserService {
         return userRepository.findByUsername(username);
     }
 
-    public Optional<User> getUserById(long userId) {
-        return userRepository.findById(userId);
-    }
+    //public Optional<User> getUserById(long userId) {
+    //     return userRepository.findById(userId);
+    //}
 
     public User createUser(User user) {
         return userRepository.save(user);
+    }
+
+    public UserDTO getUserByID(long userId) {
+        Optional<User> user = userRepository.findById(userId);
+        return toDTO(user.get());
     }
 
     //Um profile aufzurufen, leitet weiter an Customer oder Driver je nachdem
     public UserDTO getUserProfileByUsername(String username) {
         User user = userRepository.findByUsername(username).orElseThrow(() -> new RuntimeException("User not found"));
 
-        if (user instanceof Customer) {
-            return customerService.toDTO((Customer) user);
-        } else if (user instanceof Driver) {
-            return driverService.toDTO((Driver) user);
-        } else {
-            return toDTO(user);
+        return new UserDTO(user);
+
+//        if (user instanceof Customer) {
+//            return customerService.toDTO((Customer) user);
+//        } else if (user instanceof Driver) {
+//            return driverService.toDTO((Driver) user);
+//        } else {
+//            return toDTO(user);
+//        }
+    }
+
+    public List<UserDTO> getAllUserProfiles() {
+        List<User> users = userRepository.findAll();
+        List<UserDTO> userDTOs = new ArrayList<>();
+
+        for (User user : users) {
+            userDTOs.add(toDTO(user));
         }
+        return userDTOs;
     }
 
     //erstellt ein neues UserDTO-Objekt (new UserDTO()),
@@ -72,6 +91,7 @@ public class UserService {
         dto.setProfilePictureFile(user.getProfilePictureFile());
         dto.setRating(user.getRating());
         dto.setTotalRides(user.getTotalRides());
+        dto.setCarClass(user.getCarClass());
         return dto;
     }
 
