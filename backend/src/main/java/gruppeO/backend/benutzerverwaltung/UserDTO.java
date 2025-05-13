@@ -8,6 +8,7 @@ import java.time.LocalDate;
 public class UserDTO {
 
     //Attribute die übergeben werden sollen
+    private Long userId;
     private String username;
     private Role role;
     private String firstName;
@@ -90,7 +91,7 @@ public class UserDTO {
         return profilePictureFile;
     }
 
-    public void setProfilePictureFile(String profilePictureURL) {
+    public void setProfilePictureFile(String profilePictureFile) {
         this.profilePictureFile = profilePictureFile;
     }
 
@@ -113,5 +114,13 @@ public class UserDTO {
     public CarClass getCarClass() { return carClass; }
 
     public void setCarClass(CarClass carClass) { this.carClass = carClass; }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
 
 }
