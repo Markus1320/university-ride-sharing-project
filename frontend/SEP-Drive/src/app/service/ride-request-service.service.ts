@@ -18,7 +18,6 @@ export class RideRequestServiceService {
 
 
     this.http.post(backendUrl + "/api/RideRequest/create", {
-      userId: id,
       start: start,
       end: end,
       carClass: carClass
