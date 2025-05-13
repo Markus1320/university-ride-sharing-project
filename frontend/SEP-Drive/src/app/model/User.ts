@@ -1,4 +1,5 @@
 import {UserRole} from "./UserRole";
+import {CarClass} from "./CarClass";
 
 export class User {
 
@@ -18,6 +19,8 @@ export class User {
   public otpExpiry: Date = new Date();
   public otpVerified: boolean = false;
   public role: UserRole = UserRole.CUSTOMER;
+
+  public carClass : CarClass = CarClass.SMALL;
 }
 
 

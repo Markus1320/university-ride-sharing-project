@@ -4,6 +4,7 @@ import {map, Observable} from "rxjs";
 import {User} from "../model/User";
 import {UserRole} from "../model/UserRole";
 import {backendUrl} from "../../environments/environment"
+import {CarClass} from "../model/CarClass";
 
 @Injectable({
   providedIn: 'root'
@@ -114,6 +115,14 @@ export class UserServiceService {
     let user : User = Object.assign(new User(), userJSON);
     user.role = userJSON.role.toString() == 'CUSTOMER' ? UserRole.CUSTOMER : UserRole.DRIVER;
     user.profilePictureURL = "assets/ProfilePictureDummy.png"
+
+    if(user.role == UserRole.DRIVER) {
+      user.carClass =
+        userJSON.carClass.toString() == "SMALL" ? CarClass.SMALL :
+          userJSON.carClass.toString() == "MEDIUM" ? CarClass.MEDIUM :
+            CarClass.DELUXE;
+    }
+
     return user;
   }
 }
