@@ -23,8 +23,8 @@ public class AuthService {
         this.otpUtil = otpUtil;
     }
 
-    public ResponseEntity<String> login(String email, String password) {
-        Optional<User> userOpt = userRepository.findByEmail(email);
+    public ResponseEntity<String> login(String username, String password) {
+        Optional<User> userOpt = userRepository.findByUsername(username);
         if (userOpt.isEmpty()) {
             return ResponseEntity.status(404).body("User not found");
         }
@@ -53,8 +53,8 @@ public class AuthService {
 //            return ResponseEntity.status(404).body("User not found");
 //        }
 
-public ResponseEntity<String> verifyOtp(String email, String otp) {
-    Optional<User> userOpt = userRepository.findByEmail(email);
+public ResponseEntity<String> verifyOtp(String username, String otp) {
+    Optional<User> userOpt = userRepository.findByUsername(username);
     if (userOpt.isEmpty()) {
         return ResponseEntity.status(404).body("User not found");
     }
@@ -96,8 +96,8 @@ public ResponseEntity<String> verifyOtp(String email, String otp) {
 }
 
 
-    public ResponseEntity<String> sendOtp(String email) {
-        Optional<User> userOpt = userRepository.findByEmail(email);
+    public ResponseEntity<String> sendOtp(String username) {
+        Optional<User> userOpt = userRepository.findByUsername(username);
         if (userOpt.isEmpty()) {
             return ResponseEntity.status(404).body("User not found");
         }
@@ -105,7 +105,7 @@ public ResponseEntity<String> verifyOtp(String email, String otp) {
         User user = userOpt.get();
         String otp = otpUtil.generateOtp();
         user.setOtpCode(otp);
-        user.setOtpExpiry(LocalDateTime.now().plusMinutes(5));
+        user.setOtpExpiry(LocalDateTime.now().plusMinutes(15));
         user.setOtpVerified(false);
         userRepository.save(user);
 

@@ -13,15 +13,19 @@ public class AuthController {
     public AuthController(AuthService authService) {
         this.authService = authService;
     }
-
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody LoginRequest request) {
-        return authService.login(request.getEmail(), request.getPassword());
+        return authService.login(request.getUsername(), request.getPassword());
     }
+
+//    @PostMapping("/login")
+//    public ResponseEntity<String> login(@RequestBody LoginRequest request) {
+//        return authService.login(request.getEmail(), request.getPassword());
+//    }
 
     @PostMapping("/verify-otp")
     public ResponseEntity<String> verifyOtp(@RequestBody OtpRequest request) {
-        return authService.verifyOtp(request.getEmail(), request.getOtp());
+        return authService.verifyOtp(request.getUsername(), request.getOtp());
 
     }
 
@@ -32,7 +36,7 @@ public class AuthController {
 //    }
 
     @PostMapping("/send-otp")
-    public ResponseEntity<String> sendOtp(@RequestParam String email) {
-        return authService.sendOtp(email);
+    public ResponseEntity<String> sendOtp(@RequestParam String username) {
+        return authService.sendOtp(username);
     }
 }
