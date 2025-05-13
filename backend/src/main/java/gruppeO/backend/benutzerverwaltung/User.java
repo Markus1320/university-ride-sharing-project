@@ -27,7 +27,6 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
     private LocalDate birthDate;
-    private String profilePictureURL;
     private double rating;
     private int totalRides;
     private double totalRatings;
@@ -49,14 +48,13 @@ public class User {
         this.otpVerified = otpVerified;
     }
 
-    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureURL, double rating, int totalRides, double totalRatings) {
+    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, double rating, int totalRides, double totalRatings) {
         this.username = username;
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
         this.role = role;
         this.birthDate = birthDate;
-        this.profilePictureURL = profilePictureURL;
         this.rating = rating;
         this.totalRides = totalRides;
         this.totalRatings = totalRatings;
@@ -133,10 +131,6 @@ public class User {
     public LocalDate getBirthDate() { return birthDate; }
 
     public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
-
-    public String getProfilePictureURL() { return profilePictureURL; }
-
-    public void setProfilePictureURL(String profilePictureURL) { this.profilePictureURL = profilePictureURL; }
 
     public double getRating() { return rating; }
 
