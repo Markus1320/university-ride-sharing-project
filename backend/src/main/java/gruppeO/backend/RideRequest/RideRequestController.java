@@ -49,16 +49,24 @@ public class RideRequestController {
 }
 
     @GetMapping("/active")
-    public ResponseEntity<String> getActiveRideRequest(Principal principal){
+    public ResponseEntity<RideRequestDTO> getActiveRideRequest(Principal principal){
 
         {
             User user= userservice.getUserByUsername(principal.getName()).get();
             Optional<RideRequest> result= rideRequestService.activeRideRequest(user);
 
             if (result.isPresent()) {
-                return new ResponseEntity<>("Sie haben eine aktive Fahranfrage", HttpStatus.OK);
+                RideRequest rideRequest = result.get();
+
+                RideRequestDTO rideRequestDTO = new RideRequestDTO(
+                        new double[]{rideRequest.getStartLat(),rideRequest.getStartLng()},
+                        new double []{rideRequest.getEndLat(), rideRequest.getEndLng()},rideRequest.isActive(),
+                        rideRequest.getCarClass()
+                );
+
+                return new ResponseEntity<>(rideRequestDTO,HttpStatus.OK);
             } else {
-                return new ResponseEntity<>("Sie haben keine aktive Fahranfrage", HttpStatus.OK);
+                return new ResponseEntity<>(HttpStatus.NO_CONTENT);
             }
         }
     }

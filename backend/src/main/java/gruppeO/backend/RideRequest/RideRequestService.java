@@ -46,8 +46,8 @@ public class RideRequestService {
     public void proveRideRequest(RideRequest rideRequest) {
         //start und Ziel sollten nicht übereinstimmen
         if (rideRequest.getStartLng() == rideRequest.getEndLng() && rideRequest.getStartLat() == rideRequest.getEndLat()) {
-            throw new IllegalArgumentException("Start und Ziel sollten nicht gleich sein");
-        }
+           throw new IllegalArgumentException("Start und Ziel sollten nicht gleich sein");
+       }
         // gültiger Wert für Start
             if (rideRequest.getStartLng() == 0 || rideRequest.getStartLat() == 0) {
                 throw new IllegalArgumentException("Bitte start eingeben");
@@ -71,8 +71,7 @@ public class RideRequestService {
                 System.out.println("Aktive Anfrage gefunden, wird deaktiviert.");//neu
                 RideRequest deleteRideRequest = exists.get();
                 this.repository.delete(deleteRideRequest);
-            } else {//neu
-                System.out.println("Keine aktive Anfrage gefunden.");//neu
+            } else {
                 throw new IllegalStateException("Keine aktive Fahranfrage vorhanden.");//neu
             }
         }
