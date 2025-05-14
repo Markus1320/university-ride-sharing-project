@@ -17,9 +17,9 @@ export class RideRequestServiceService {
     let header = getAuthenticationHeader(username, password);
     header.set("Content-Type", "application/json");
     const body = {
-      start: start,
-      end: end,
-      carClass: this.carClassToString(carClass)
+      startDTO: start,
+      endDTO: end,
+      carClassDTO: this.carClassToString(carClass)
     };
 
     return this.http.post(backendUrl + "/api/RideRequest/create", body, {headers: header, responseType: "text"});
@@ -27,19 +27,19 @@ export class RideRequestServiceService {
 
   getActive(username : string, password : string) : Observable<RideRequest> {
     const header = getAuthenticationHeader(username, password);
-
+    /*
     return of(Object.assign(new RideRequest(), {
       isActive: true,
       start: [6.811710525158183, 51.10011920431872],
       end: [7.015565, 51.450936],
       carClass: CarClass.MEDIUM
-    }));
-    /*
+    }));*/
+
     return this.http.get(backendUrl + "/api/RideRequest/active",
       {headers: header, responseType: "json"})
       .pipe(map((json) => {
       return this.parseRideRequest(json);
-    }));*/
+    }));
   }
 
   deleteActive(username : string , password : string) : Observable<any>{
@@ -56,12 +56,15 @@ export class RideRequestServiceService {
 
   parseRideRequest(rideRequestJSON : any) : RideRequest{
     let rideRequest = new RideRequest();
-    console.log(rideRequestJSON);
 
-    Object.assign(rideRequest, rideRequestJSON);
+    if(rideRequestJSON == null) return rideRequest;
+
+    rideRequest.start = rideRequestJSON.startDTO;
+    rideRequest.end = rideRequestJSON.endDTO;
+    rideRequest.isActive = rideRequestJSON.active;
 
     if(!rideRequest.isActive) return rideRequest;
-    const carClassString = rideRequestJSON.carClass.toString();
+    const carClassString = rideRequestJSON.carClassDTO.toString();
     rideRequest.carClass = carClassString == "SMALL" ?
       CarClass.SMALL :
       carClassString == "MEDIUM" ? CarClass.MEDIUM :

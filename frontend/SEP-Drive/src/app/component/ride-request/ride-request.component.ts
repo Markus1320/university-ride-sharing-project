@@ -34,17 +34,20 @@ export class RideRequestComponent implements OnInit{
       return;
     }
 
-    this.rideRequestService.getActive(username, password).subscribe((rideRequest) => {
-      console.log(rideRequest);
-      if(rideRequest.isActive) {
-        this.hasActive = true;
-        this.rideRequest = rideRequest;
-        this.onRouteChanged(new RouteChangedEvent(this.rideRequest.start, this.rideRequest.end));
-      }
-      else {
-        this.hasActive = false;
-        this.routeService.getTestRoute().subscribe((route) => this.currentRoute = route);
-      }
+    this.rideRequestService.getActive(username, password).subscribe({
+      next: (rideRequest) => {
+        console.log(rideRequest);
+        if(rideRequest.isActive) {
+          this.hasActive = true;
+          this.rideRequest = rideRequest;
+          this.onRouteChanged(new RouteChangedEvent(this.rideRequest.start, this.rideRequest.end));
+        }
+        else {
+          this.hasActive = false;
+          this.routeService.getTestRoute().subscribe((route) => this.currentRoute = route);
+        }
+      },
+      error: (error : HttpErrorResponse) => console.log(error.status)
     });
   }
 
