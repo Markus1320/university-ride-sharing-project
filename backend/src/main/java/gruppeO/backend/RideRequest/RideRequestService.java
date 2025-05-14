@@ -27,11 +27,11 @@ public class RideRequestService {
         }
         //Fahranfrage erstellen
         RideRequest newRideRequest = new RideRequest();
-        newRideRequest.setStartLat(rideRequest.getStart()[0]);
-        newRideRequest.setStartLng(rideRequest.getStart()[1]);
-        newRideRequest.setEndLat(rideRequest.getEnd()[0]);
-        newRideRequest.setEndLng(rideRequest.getEnd()[1]);
-        newRideRequest.setCarClass(rideRequest.getCarClass());
+        newRideRequest.setStartLat(rideRequest.getStartDTO()[0]);
+        newRideRequest.setStartLng(rideRequest.getStartDTO()[1]);
+        newRideRequest.setEndLat(rideRequest.getEndDTO()[0]);
+        newRideRequest.setEndLng(rideRequest.getEndDTO()[1]);
+        newRideRequest.setCarClass(rideRequest.getCarClassDTO());
         newRideRequest.setActive(true);
         newRideRequest.setUser(user);
 

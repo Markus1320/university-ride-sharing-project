@@ -10,7 +10,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/RideRequest")
 @CrossOrigin(origins = "http://localhost:4200")
-//@RequestMapping("/api/auth/RideRequest")
+
 public class RideRequestController {
     private final RideRequestService rideRequestService;
     private final UserService userservice;
@@ -31,7 +31,7 @@ public class RideRequestController {
        User user= userOpt.get();
 
         try {
-            if(rideRequest.getStart().length<2||rideRequest.getEnd().length<2) {
+            if(rideRequest.getStartDTO().length<2||rideRequest.getEndDTO().length<2) {
                 throw new IllegalArgumentException("Bitte zwei gültige Korrdinaten eingeben.");
             }
         this.rideRequestService.createRideRequest(rideRequest, user);

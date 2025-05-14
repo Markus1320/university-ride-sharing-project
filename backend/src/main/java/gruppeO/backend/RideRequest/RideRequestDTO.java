@@ -3,33 +3,33 @@ package gruppeO.backend.RideRequest;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 
 public class RideRequestDTO {
-    private double [] start= new double[2];
-    private double [] end= new double[2];
+    private double [] startDTO= new double[2];
+    private double [] endDTO= new double[2];
 
-    private CarClass carClass;
+    private CarClass carClassDTO;
 
-    public double[] getStart() {
-        return start;
+    public double[] getStartDTO() {
+        return startDTO;
     }
 
-    public void setStart(double[] start) {
-        this.start = start;
+    public void setStartDTO(double[] startDTO) {
+        this.startDTO = startDTO;
     }
 
-    public double[] getEnd() {
-        return end;
+    public double[] getEndDTO() {
+        return endDTO;
     }
 
-    public void setEnd(double[] end) {
-        this.end = end;
+    public void setEndDTO(double[] endDTO) {
+        this.endDTO = endDTO;
     }
 
-    public CarClass getCarClass() {
-        return carClass;
+    public CarClass getCarClassDTO() {
+        return carClassDTO;
     }
 
-    public void setCarClass(CarClass carClass) {
-        this.carClass = carClass;
+    public void setCarClassDTO(CarClass carClassDTO) {
+        this.carClassDTO = carClassDTO;
     }
 
 
