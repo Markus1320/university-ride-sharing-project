@@ -28,11 +28,24 @@ export class NavBarComponent implements OnInit{
   }
 
   onLogoutButtonClicked(){
-    this.userService.logout().subscribe(() => {
-      sessionStorage.removeItem('id');
-      sessionStorage.removeItem('username');
-      sessionStorage.removeItem('password');
+    const username = sessionStorage.getItem('username');
+    const password = sessionStorage.getItem('password');
+
+    if(username == undefined || password == undefined){
+      this.clearSessionStorage();
+      this.router.navigate(['']);
+      return;
+    }
+
+    this.userService.logout(username, password).subscribe(() => {
+      this.clearSessionStorage();
       this.router.navigate(['']);
     });
+  }
+
+  clearSessionStorage(){
+    sessionStorage.removeItem('id');
+    sessionStorage.removeItem('username');
+    sessionStorage.removeItem('password');
   }
 }

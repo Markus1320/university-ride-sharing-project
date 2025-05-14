@@ -5,6 +5,7 @@ import {User} from "../model/User";
 import {UserRole} from "../model/UserRole";
 import {backendUrl} from "../../environments/environment"
 import {CarClass} from "../model/CarClass";
+import {getAuthenticationHeader} from "./HeaderHelper";
 
 @Injectable({
   providedIn: 'root'
@@ -105,11 +106,13 @@ export class UserServiceService {
   }){
     return this.http.post(backendUrl + "/api/register", userData, {
       responseType: 'text'
-    })
+    });
   }
 
-  public logout(){
-    return this.http.post(backendUrl + '/api/auth/logout', {});
+  public logout(username : string, password : string){
+    return this.http.post(backendUrl + '/api/auth/logout', {}, {
+      headers: getAuthenticationHeader(username, password), responseType: "text"
+    });
   }
 
   parseUser(userJSON : any) : User
