@@ -115,7 +115,7 @@ public class UserDTO {
 
     public void setCarClass(CarClass carClass) { this.carClass = carClass; }
 
-    public Long id() {
+    public Long getId() {
         return id;
     }
 
