@@ -92,7 +92,7 @@ public class UserService {
         dto.setRating(user.getRating());
         dto.setTotalRides(user.getTotalRides());
         dto.setCarClass(user.getCarClass());
-        dto.setUserId(user.getId());
+        dto.setId(user.getId());
         return dto;
     }
 

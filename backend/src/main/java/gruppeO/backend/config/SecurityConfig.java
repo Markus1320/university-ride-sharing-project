@@ -27,6 +27,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/auth/logout").authenticated()
                         .requestMatchers("/api/register").permitAll()
                         .requestMatchers("/api/users", "/api/users/all", "/api/users/{userId}").permitAll()
                         .anyRequest().authenticated())

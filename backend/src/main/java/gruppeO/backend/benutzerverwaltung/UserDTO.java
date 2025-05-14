@@ -8,7 +8,7 @@ import java.time.LocalDate;
 public class UserDTO {
 
     //Attribute die übergeben werden sollen
-    private Long userId;
+    private Long id;
     private String username;
     private Role role;
     private String firstName;
@@ -115,12 +115,12 @@ public class UserDTO {
 
     public void setCarClass(CarClass carClass) { this.carClass = carClass; }
 
-    public Long getUserId() {
-        return userId;
+    public Long id() {
+        return id;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
 }
