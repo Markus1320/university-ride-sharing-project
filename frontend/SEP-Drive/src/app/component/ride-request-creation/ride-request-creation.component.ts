@@ -1,8 +1,11 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, Input, OnInit, output} from '@angular/core';
 import {RouteServiceService} from "../../service/route-service.service";
 import {Address} from "../../model/Address";
 import {CarClass} from "../../model/CarClass";
 import {RideRequestServiceService} from "../../service/ride-request-service.service";
+import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
+import {RideRequest} from "../../model/RideRequest";
+import {RouteChangedEvent} from "../../event/RouteChangedEvent";
 
 enum PointSelectionOption
 {
@@ -25,8 +28,6 @@ class PointOfInterest
   styleUrl: './ride-request-creation.component.css'
 })
 export class RideRequestCreationComponent implements OnInit{
-  currentRoute : any = null;
-
   currentStartSelectionOption : PointSelectionOption = PointSelectionOption.currentPosition;
   currentEndSelectionOption : PointSelectionOption = PointSelectionOption.address;
 
@@ -37,14 +38,15 @@ export class RideRequestCreationComponent implements OnInit{
   currentStartPoi : string = '';
   currentEndPoi : string = '';
 
-  startCoordinates : [number, number] = [0, 0];
-  endCoordinates : [number, number] = [0, 0];
-
-  carClass : CarClass = CarClass.SMALL;
+  rideRequest : RideRequest = new RideRequest();
 
   hasValidStart : boolean = false;
   hasValidEnd : boolean = false;
-  hasRoute : boolean = false;
+
+  @Input() hasRoute : boolean = false;
+  routeChanged = output<RouteChangedEvent>();
+
+  rideRequestCreated = output<void>();
 
   protected readonly PointSelectionOption = PointSelectionOption;
 
@@ -53,10 +55,6 @@ export class RideRequestCreationComponent implements OnInit{
   }
 
   ngOnInit() {
-    let res = this.routeService.getTestRoute();
-
-    res.subscribe((value) => this.currentRoute = value);
-
     this.routeService.getPOIs().subscribe((value) =>
     {
       if(value.features.length == 0) console.log('No POIs');
@@ -85,7 +83,7 @@ export class RideRequestCreationComponent implements OnInit{
       case PointSelectionOption.currentPosition:
       {
         navigator.geolocation.getCurrentPosition((position) => {
-          this.startCoordinates = [position.coords.longitude, position.coords.latitude];
+          this.rideRequest.start = [position.coords.longitude, position.coords.latitude];
           this.hasValidStart = true;
           this.checkRoute();
         }, () =>
@@ -111,7 +109,7 @@ export class RideRequestCreationComponent implements OnInit{
             return;
           }
 
-          this.startCoordinates = value.features[0].geometry.coordinates;
+          this.rideRequest.start = value.features[0].geometry.coordinates;
           this.hasValidStart = true;
           this.checkRoute();
         });
@@ -133,7 +131,7 @@ export class RideRequestCreationComponent implements OnInit{
           break;
         }
 
-        this.startCoordinates = poi.coordinates;
+        this.rideRequest.start = poi.coordinates;
         this.hasValidStart = true;
         this.checkRoute();
       }
@@ -160,7 +158,7 @@ export class RideRequestCreationComponent implements OnInit{
             return;
           }
 
-          this.endCoordinates = value.features[0].geometry.coordinates;
+          this.rideRequest.end = value.features[0].geometry.coordinates;
           this.hasValidEnd = true;
           this.checkRoute();
         });
@@ -182,7 +180,7 @@ export class RideRequestCreationComponent implements OnInit{
           break;
         }
 
-        this.endCoordinates = poi.coordinates;
+        this.rideRequest.end = poi.coordinates;
         this.hasValidEnd = true;
         this.checkRoute();
       }
@@ -197,12 +195,7 @@ export class RideRequestCreationComponent implements OnInit{
       return;
     }
 
-    this.routeService.getRoute(this.startCoordinates, this.endCoordinates)
-      .subscribe((route) =>
-      {
-        this.currentRoute = route;
-        this.hasRoute = true;
-      })
+    this.routeChanged.emit(new RouteChangedEvent(this.rideRequest.start, this.rideRequest.end));
   }
 
   getStartOptions()
@@ -228,10 +221,22 @@ export class RideRequestCreationComponent implements OnInit{
 
   onCreateButtonClicked()
   {
-    console.log("Start Coordinates: " + this.startCoordinates[0] + ", " + this.startCoordinates[1]);
-    console.log("End Coordinates: " + this.endCoordinates[0] + ", " + this.endCoordinates[1]);
-    console.log("Car Class: " + this.carClass);
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
 
-    this.rideRequestService.createRideRequest(1, this.startCoordinates, this.endCoordinates, this.carClass);
+    if(!username || !password) return;
+
+    console.log("Start Coordinates: " + this.rideRequest.start[0] + ", " + this.rideRequest.start[1]);
+    console.log("End Coordinates: " + this.rideRequest.end[0] + ", " + this.rideRequest.end[1]);
+    console.log("Car Class: " + this.rideRequest.carClass);
+
+    this.rideRequestService.createRideRequest(username, password, this.rideRequest.start, this.rideRequest.end, this.rideRequest.carClass)
+      .subscribe({
+        next: (value) => {
+          console.log(value);
+          this.rideRequestCreated.emit();
+        },
+        error: (value : HttpErrorResponse) => console.log(value.error)
+      });
   }
 }

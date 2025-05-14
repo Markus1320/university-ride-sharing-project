@@ -1,7 +1,10 @@
-import { Injectable } from '@angular/core';
-import {HttpClient, HttpHeaders} from "@angular/common/http";
+import {Injectable} from '@angular/core';
+import {HttpClient} from "@angular/common/http";
 import {CarClass} from "../model/CarClass";
 import {backendUrl} from "../../environments/environment"
+import {getAuthenticationHeader} from "./HeaderHelper";
+import {map, Observable, of} from "rxjs";
+import {RideRequest} from "../model/RideRequest";
 
 @Injectable({
   providedIn: 'root'
@@ -10,22 +13,59 @@ export class RideRequestServiceService {
 
   constructor(private http : HttpClient) { }
 
-  createRideRequest(id : number, start : [number, number], end : [number, number], carClass : CarClass)
-  {
-    let header = new HttpHeaders({
-      'Content-Type': 'application/json'
-    });
-
-
-    this.http.post(backendUrl + "/api/RideRequest/create", {
+  createRideRequest(username : string, password : string, start : [number, number], end : [number, number], carClass : CarClass) {
+    let header = getAuthenticationHeader(username, password);
+    header.set("Content-Type", "application/json");
+    const body = {
       start: start,
       end: end,
-      carClass: carClass
-    }, {headers: header}).subscribe(() => console.log('Test'));
+      carClass: this.carClassToString(carClass)
+    };
+
+    return this.http.post(backendUrl + "/api/RideRequest/create", body, {headers: header, responseType: "text"});
   }
 
-  getActive(id : number)
-  {
-    this.http.get(backendUrl + "/api/RideRequest/active").subscribe((value) => console.log('Test'))
+  getActive(username : string, password : string) : Observable<RideRequest> {
+    const header = getAuthenticationHeader(username, password);
+
+    return of(Object.assign(new RideRequest(), {
+      isActive: true,
+      start: [6.811710525158183, 51.10011920431872],
+      end: [7.015565, 51.450936],
+      carClass: CarClass.MEDIUM
+    }));
+    /*
+    return this.http.get(backendUrl + "/api/RideRequest/active",
+      {headers: header, responseType: "json"})
+      .pipe(map((json) => {
+      return this.parseRideRequest(json);
+    }));*/
+  }
+
+  deleteActive(username : string , password : string) : Observable<any>{
+    const header = getAuthenticationHeader(username, password);
+    return this.http.delete(backendUrl + "/api/RideRequest/delete", {headers: header, responseType: "text"});
+  }
+
+  carClassToString(carClass : CarClass){
+    return carClass == CarClass.SMALL ?
+      "SMALL" :
+      carClass == CarClass.MEDIUM ? "MEDIUM" :
+      "DELUXE";
+  }
+
+  parseRideRequest(rideRequestJSON : any) : RideRequest{
+    let rideRequest = new RideRequest();
+    console.log(rideRequestJSON);
+
+    Object.assign(rideRequest, rideRequestJSON);
+
+    if(!rideRequest.isActive) return rideRequest;
+    const carClassString = rideRequestJSON.carClass.toString();
+    rideRequest.carClass = carClassString == "SMALL" ?
+      CarClass.SMALL :
+      carClassString == "MEDIUM" ? CarClass.MEDIUM :
+      CarClass.DELUXE;
+    return rideRequest;
   }
 }

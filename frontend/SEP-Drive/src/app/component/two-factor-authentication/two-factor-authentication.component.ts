@@ -19,7 +19,7 @@ export class TwoFactorAuthenticationComponent {
 
   authenticate() {
     this.userservice.authenticate(this.username, this.authentication_code).subscribe({
-      next: () => {this.router.navigate(['ride-request-creation'])},
+      next: () => {this.router.navigate(['ride-request'])},
       error: () => {this.errorMessage = 'Überprüfungscode ungültig'; this.successMessage = ''}
     })
   }

@@ -1,67 +1,64 @@
 <div class="ride-request-creation-container">
-  <div class="ride-request-creation-settings-container">
-    <label>Start</label>
-    <select
-      class="ride-request-creation-input-field"
-      [(ngModel)]="currentStartSelectionOption"
-      (change)="checkStart()">
-      <option *ngFor="let option of getStartOptions()" [textContent]="option"></option>
-    </select>
+  <label>Start</label>
+  <select
+    class="ride-request-creation-input-field"
+    [(ngModel)]="currentStartSelectionOption"
+    (change)="checkStart()">
+    <option *ngFor="let option of getStartOptions()" [textContent]="option"></option>
+  </select>
 
-    <!-- Start - Adresse Input -->
-    <app-address-input *ngIf="currentStartSelectionOption == PointSelectionOption.address"
-                       class="ride-request-point-input"
-                       [address]="startAddress" (focusout)="checkStart()"/>
+  <!-- Start - Adresse Input -->
+  <app-address-input *ngIf="currentStartSelectionOption == PointSelectionOption.address"
+                     class="ride-request-point-input"
+                     [address]="startAddress" (focusout)="checkStart()"/>
 
-    <!-- Start - POI Input -->
-    <div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.poi">
-      <input class="ride-request-creation-input-field" (change)="checkStart()" [(ngModel)]="currentStartPoi"
-             list="ride-request-creation-start-poi-list"/>
-      <datalist id="ride-request-creation-start-poi-list">
-        <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
-      </datalist>
-    </div>
-
-    <!-- Start - Koordinaten Input -->
-    <div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.coordinates">
-      <input [(ngModel)]="startCoordinates[0]" type="number"/>
-      <input [(ngModel)]="startCoordinates[1]" type="number"/>
-    </div>
-
-    <label>Ende</label>
-    <select class="ride-request-creation-input-field" [(ngModel)]="currentEndSelectionOption"
-      (change)="checkEnd()">
-      <option *ngFor="let option of getEndOptions()" [textContent]="option"></option>
-    </select>
-
-    <!-- End - Addresse Input -->
-    <app-address-input *ngIf="currentEndSelectionOption == PointSelectionOption.address"
-                       class="ride-request-point-input"
-                       [address]="endAddress" (focusout)="checkEnd()"/>
-
-    <!-- End - POI Input -->
-    <div class="ride-request-point-input" *ngIf="currentEndSelectionOption == PointSelectionOption.poi">
-      <input class="ride-request-creation-input-field" (change)="checkEnd()" [(ngModel)]="currentEndPoi" list="ride-request-creation-end-poi-list"/>
-      <datalist id="ride-request-creation-end-poi-list">
-        <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
-      </datalist>
-    </div>
-
-    <!-- End - Koordinaten Input -->
-    <div class="ride-request-point-input" *ngIf="currentEndSelectionOption == PointSelectionOption.coordinates">
-      <input [(ngModel)]="endCoordinates[0]" type="number"/>
-      <input [(ngModel)]="endCoordinates[1]" type="number"/>
-    </div>
-
-    <label>Fahrzeugklasse</label>
-    <select class="ride-request-creation-input-field" [(ngModel)]="carClass">
-      <option *ngFor="let carClass of getCarClasses()" [textContent]="carClass"></option>
-    </select>
-
-    <button class="ride-request-creation-input-field" type="button" (click)="onCreateButtonClicked()" style="margin-top: 10px"
-      [disabled]="!hasRoute">
-      Fahranfrage erstellen</button>
+  <!-- Start - POI Input -->
+  <div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.poi">
+    <input class="ride-request-creation-input-field" (change)="checkStart()" [(ngModel)]="currentStartPoi"
+           list="ride-request-creation-start-poi-list"/>
+    <datalist id="ride-request-creation-start-poi-list">
+      <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
+    </datalist>
   </div>
-  <app-map class="ride-request-creation-map" [route]="currentRoute"/>
+
+  <!-- Start - Koordinaten Input -->
+  <div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.coordinates">
+    <input [(ngModel)]="rideRequest.start[0]" (focusout)="checkStart()" type="number"/>
+    <input [(ngModel)]="rideRequest.start[1]" (focusout)="checkStart()" type="number"/>
+  </div>
+
+  <label>Ende</label>
+  <select class="ride-request-creation-input-field" [(ngModel)]="currentEndSelectionOption"
+    (change)="checkEnd()">
+    <option *ngFor="let option of getEndOptions()" [textContent]="option"></option>
+  </select>
+
+  <!-- End - Addresse Input -->
+  <app-address-input *ngIf="currentEndSelectionOption == PointSelectionOption.address"
+                     class="ride-request-point-input"
+                     [address]="endAddress" (focusout)="checkEnd()"/>
+
+  <!-- End - POI Input -->
+  <div class="ride-request-point-input" *ngIf="currentEndSelectionOption == PointSelectionOption.poi">
+    <input class="ride-request-creation-input-field" (change)="checkEnd()" [(ngModel)]="currentEndPoi" list="ride-request-creation-end-poi-list"/>
+    <datalist id="ride-request-creation-end-poi-list">
+      <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
+    </datalist>
+  </div>
+
+  <!-- End - Koordinaten Input -->
+  <div class="ride-request-point-input" *ngIf="currentEndSelectionOption == PointSelectionOption.coordinates">
+    <input [(ngModel)]="rideRequest.end[0]" (focusout)="checkEnd()" type="number"/>
+    <input [(ngModel)]="rideRequest.end[1]" (focusout)="checkEnd()" type="number"/>
+  </div>
+
+  <label>Fahrzeugklasse</label>
+  <select class="ride-request-creation-input-field" [(ngModel)]="rideRequest.carClass">
+    <option *ngFor="let carClass of getCarClasses()" [textContent]="carClass"></option>
+  </select>
+
+  <button class="ride-request-creation-input-field" type="button" (click)="onCreateButtonClicked()" style="margin-top: 10px"
+    [disabled]="!hasRoute">
+    Fahranfrage erstellen</button>
 </div>
 

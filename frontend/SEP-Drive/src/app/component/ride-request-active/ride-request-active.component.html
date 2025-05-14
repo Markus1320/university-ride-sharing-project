@@ -1,0 +1,15 @@
+<div class="ride-request-active-info-container">
+  <label>Start</label>
+  <div class="ride-request-active-coord-container">
+    <p class="ride-request-active-info-field" [textContent]="rideRequest.start[0]"></p>
+    <p class="ride-request-active-info-field" [textContent]="rideRequest.start[1]"></p>
+  </div>
+  <label>End</label>
+  <div class="ride-request-active-coord-container">
+    <p class="ride-request-active-info-field" [textContent]="rideRequest.end[0]"></p>
+    <p class="ride-request-active-info-field" [textContent]="rideRequest.end[1]"></p>
+  </div>
+  <label>Fahrzeugklasse</label>
+  <p class="ride-request-active-info-field" [textContent]="rideRequest.carClass.toString()"></p>
+  <button (click)="onDeleteButtonClicked()" class="ride-request-active-info-field">Fahrtanfrage Löschen</button>
+</div>

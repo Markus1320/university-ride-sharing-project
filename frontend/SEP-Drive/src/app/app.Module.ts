@@ -18,6 +18,8 @@ import {AddressInputComponent} from "./component/address-input/address-input.com
 import {RideRequestServiceService} from "./service/ride-request-service.service";
 import {UserprofileComponent} from "./component/userprofile/userprofile.component";
 import {NavBarComponent} from "./component/nav-bar/nav-bar.component";
+import {RideRequestComponent} from "./component/ride-request/ride-request.component";
+import {RideRequestActiveComponent} from "./component/ride-request-active/ride-request-active.component";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -29,7 +31,9 @@ import {NavBarComponent} from "./component/nav-bar/nav-bar.component";
     TwoFactorAuthenticationComponent,
     AddressInputComponent,
     UserprofileComponent,
-    NavBarComponent
+    NavBarComponent,
+    RideRequestComponent,
+    RideRequestActiveComponent
   ],
   bootstrap: [AppComponent],
   imports: [AppRoutingModule, BrowserModule,
