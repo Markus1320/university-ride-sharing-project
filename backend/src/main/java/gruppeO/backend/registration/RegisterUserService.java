@@ -1,9 +1,11 @@
 package gruppeO.backend.registration;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.Optional;
 
+import org.apache.commons.validator.routines.EmailValidator;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -30,33 +32,27 @@ public class RegisterUserService {
 		if (foundUser.isPresent()) {
 		    throw new IllegalArgumentException("Der Username existiert bereits!");     
 		}
+		
+		EmailValidator emailValidator = EmailValidator.getInstance();
+		if (!emailValidator.isValid(userData.email())) {
+		    throw new IllegalArgumentException("Die E-Mail-Adresse ist nicht gültig!");     
+		}
 
 		foundUser = userRepo.findByEmail(userData.email());
 		if (foundUser.isPresent()) {
 		    throw new IllegalArgumentException("Die E-Mail-Adresse ist bereits registriert!");     
 		}
 		
-		if (userData.password() == null || userData.password().isEmpty()) {
-		    throw new IllegalArgumentException("Das Passwort darf nicht leer sein!");     
-		}	
-
-		if (userData.firstName() == null || userData.firstName().isEmpty()) {
-		    throw new IllegalArgumentException("Bitte geben Sie einen Vornamen an!");     
-		}	
-
-		if (userData.lastName() == null || userData.lastName().isEmpty()) {
-		    throw new IllegalArgumentException("Bitte geben Sie einen Nachnamen an!");     
-		}	
-
 		try {
 			newUser.setBirthDate(LocalDate.parse(userData.birthDate()));
 		} catch (DateTimeParseException e) {
 			throw new IllegalArgumentException("Geburstdatum ist im falschen Format!");
 		}
-    
-		if (userData.userRole() == null ) {
-		    throw new IllegalArgumentException("Keine Rolle angegeben!");
+
+		if (newUser.getBirthDate().equals(LocalDate.now())) {
+		    throw new IllegalArgumentException("Bitte geben Sie ihr Geburtsdatum an!");
 		}
+    
 		if (userData.userRole().equals("Kunde")) {
 		    newUser.setRole(Role.CUSTOMER);
 		}
@@ -73,6 +69,8 @@ public class RegisterUserService {
 		newUser.setFirstName(userData.firstName());
 		newUser.setLastName(userData.lastName());
 		newUser.setProfilePictureFile(userData.profilePictureFile());
+
+		newUser.setLastVerificationDate(LocalDateTime.MIN);
 		newUser.setOtpVerified(false);
 
 		userRepo.save(newUser);

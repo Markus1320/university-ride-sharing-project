@@ -68,7 +68,7 @@
                accept="image/*"
                (change)="fileselect($event)">
 
-        <div *ngIf="errorMessage" class="text-danger">
+        <div *ngIf="errorMessage" class="text-danger whitespace-pre-wrap">
           {{errorMessage}}
         </div>
 

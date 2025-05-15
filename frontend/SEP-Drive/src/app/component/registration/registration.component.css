@@ -49,3 +49,7 @@ input, button, select{
   color: red;
   margin-bottom: 25px;
 }
+
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}

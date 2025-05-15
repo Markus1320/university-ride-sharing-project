@@ -8,6 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.boot.CommandLineRunner;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Configuration
 public class InitDatabaseTestData {
@@ -24,13 +25,13 @@ public class InitDatabaseTestData {
     CommandLineRunner initDatabase(UserRepository repo) {
         return args -> {
             if (userservice.getUserByUsername("Max").isEmpty())
-                repo.save(new User("Max", "max.sepdrive@gmail.com", passwordEncoder.encode("1234"), "Max", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true));
+                repo.save(new User("Max", "max.sepdrive@gmail.com", passwordEncoder.encode("1234"), "Max", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true, LocalDateTime.now()));
 
             if (userservice.getUserByUsername("Anna").isEmpty())
-                repo.save(new User("Anna", "Anna@example.com", passwordEncoder.encode("apfel"), "Anna", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true));
+                repo.save(new User("Anna", "Anna@example.com", passwordEncoder.encode("apfel"), "Anna", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true, LocalDateTime.now()));
 
             if (userservice.getUserByUsername("Jack").isEmpty())
-                repo.save(new User("Jack", "jack@example.com", passwordEncoder.encode("traube"), "Jack", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true));
+                repo.save(new User("Jack", "jack@example.com", passwordEncoder.encode("traube"), "Jack", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true, LocalDateTime.now()));
 
 
             if (userservice.getUserByUsername("Sarah").isEmpty())

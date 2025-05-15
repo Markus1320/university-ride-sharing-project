@@ -23,6 +23,7 @@ public class User {
     private String otpCode;
     private LocalDateTime otpExpiry;
     private boolean otpVerified;
+    private LocalDateTime lastVerificationDate;
     private String firstName;
     private String lastName;
     @Enumerated(EnumType.STRING)
@@ -38,7 +39,7 @@ public class User {
 
     public User() {}
 
-    public User(String username, String email, String password, String firstName, String lastName, LocalDate birthDate, Role role,String profilePictureFile, boolean otpVerified) {
+    public User(String username, String email, String password, String firstName, String lastName, LocalDate birthDate, Role role,String profilePictureFile, boolean otpVerified, LocalDateTime lastVerificationDate) {
         this.username = username;
         this.email = email;
         this.password = password;
@@ -48,6 +49,7 @@ public class User {
         this.role = role;
         this.profilePictureFile = profilePictureFile;
         this.otpVerified = otpVerified;
+        this.lastVerificationDate = lastVerificationDate;
     }
 
     public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureFile, double rating, int totalRides, double totalRatings, CarClass carClass) {
@@ -161,5 +163,11 @@ public class User {
     public CarClass getCarClass() { return carClass; }
 
     public void setCarClass(CarClass carClass) { this.carClass = carClass; }
-
+    
+    public LocalDateTime getLastVerificationDate() {
+        return lastVerificationDate;
+    }
+    public void setLastVerificationDate(LocalDateTime lastVerificationDate) {
+        this.lastVerificationDate = lastVerificationDate;
+    }
 }
