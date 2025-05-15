@@ -24,6 +24,13 @@ export class RegistrationComponent {
     if(input.files && input.files.length > 0) {
       const file = input.files[0];
       const type = file.type
+
+      if (file.size > 500*1024) {
+        input.value = '';
+        alert("Die Datei ist zu groß. Bitte lade ein Bild unter 500 KB hoch")
+        return;
+      }
+
       const reader = new FileReader();
       reader.onload = () => {
         this.user.profilePictureFile = "data:" + type + ";base64," +  (reader.result as string).split(',')[1];
