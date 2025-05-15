@@ -14,17 +14,23 @@ export class LoginComponent {
   constructor(public router: Router, private userservice: UserServiceService) {}
 
   errorMessage = '';
+  successMessage = '';
 
   username='';
   password='';
+  userid = '';
+
+  loginsuccess = false;
+  authentication_code = '';
+
+  // Login
 
   login() {
     this.userservice.login(this.username, this.password).subscribe({
       next: (user: User) => {
-        sessionStorage.setItem('username', this.username);
-        sessionStorage.setItem('password', this.password);
-        sessionStorage.setItem('id', user.id.toString())
-        this.router.navigate(['two-factor-authentication'])
+        this.userid = user.id.toString();
+        this.errorMessage = '';
+        this.loginsuccess = true;
       },
 
       error: (err) => {
@@ -38,4 +44,23 @@ export class LoginComponent {
     this.router.navigate(['registration'])
   }
 
+  // Zwei-Faktor-Authentifizierung
+
+  authenticate() {
+    this.userservice.authenticate(this.username, this.authentication_code).subscribe({
+      next: () => {
+        sessionStorage.setItem('user', this.username);
+        sessionStorage.setItem('password', this.password);
+        sessionStorage.setItem('id', this.userid);
+        this.router.navigate(['ride-request'])},
+      error: () => {this.errorMessage = 'Überprüfungscode ungültig'; this.successMessage = ''}
+    })
+  }
+
+  resend() {
+    this.userservice.resend(this.username).subscribe({
+      next: () => {this.successMessage = 'E-Mail erneut gesendet'; this.errorMessage = ''},
+      error: () => {this.errorMessage = 'E-Mail erneut senden fehlgeschlagen'; this.successMessage = ''}
+    })
+  }
 }

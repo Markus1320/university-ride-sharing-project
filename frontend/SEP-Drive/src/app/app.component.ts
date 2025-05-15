@@ -12,7 +12,7 @@ export class AppComponent {
 
   constructor (private router: Router) {}
 
-  excludedRoutes = ['/', '/two-factor-authentication', '/registration'];
+  excludedRoutes = ['/', '/registration'];
 
   shouldShowNavbar(): boolean {
     return !this.excludedRoutes.includes(this.router.url);

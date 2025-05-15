@@ -1,6 +1,6 @@
 <div class="login-wrapper">
 
-  <div class="login-frame">
+  <div *ngIf="!loginsuccess" class="login-frame">
 
     <h1>Login bei SEP-Drive</h1>
 
@@ -41,6 +41,50 @@
       style="background: none; border: none; color: blue; cursor: pointer"
       (click)="registration()">Noch keinen Account?
     </button>
+
+  </div>
+
+  <div *ngIf="loginsuccess" class="login-frame">
+
+    <h1>Zwei-Faktor-Authentifizierung</h1>
+
+    <br>
+
+    <form #authenticationForm="ngForm" (ngSubmit)="authenticate()">
+
+      <div class="form-group">
+
+        <input [(ngModel)]="authentication_code"
+               name="authentication_code"
+               id="authentication_code"
+               placeholder="Sicherheitscode"
+               class="input-group"
+               required>
+
+        <button
+          type="submit" [disabled]="!authenticationForm.valid">Überprüfen
+        </button>
+
+      </div>
+
+    </form>
+
+    <div *ngIf="errorMessage" class="text-danger">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="text-approval">
+      {{ successMessage }}
+    </div>
+
+    <div class="form-group">
+
+      <button
+        style="background: none; border: none; color: blue; cursor: pointer"
+        (click)="resend()">E-Mail erneut senden?
+      </button>
+
+    </div>
 
   </div>
 

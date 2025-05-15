@@ -11,7 +11,6 @@ import {MapComponent} from "./component/map/map.component";
 import {RideRequestCreationComponent} from "./component/ride-request-creation/ride-request-creation.component";
 import {UserServiceService} from "./service/user-service.service";
 import {RouteServiceService} from "./service/route-service.service";
-import {TwoFactorAuthenticationComponent} from "./component/two-factor-authentication/two-factor-authentication.component";
 import {CommonModule} from "@angular/common";
 import {AppRoutingModule} from "./app-routing.Module";
 import {AddressInputComponent} from "./component/address-input/address-input.component";
@@ -28,7 +27,6 @@ import {RideRequestActiveComponent} from "./component/ride-request-active/ride-r
     UserprofilesComponent,
     MapComponent,
     RideRequestCreationComponent,
-    TwoFactorAuthenticationComponent,
     AddressInputComponent,
     UserprofileComponent,
     NavBarComponent,
