@@ -21,11 +21,12 @@ export class RegistrationComponent {
 
   fileselect(event: Event) {
     const input = event.target as HTMLInputElement;
-    if(input.files) {
+    if(input.files && input.files.length > 0) {
       const file = input.files[0];
+      const type = file.type
       const reader = new FileReader();
       reader.onload = () => {
-        this.user.profilePictureFile = (reader.result as string).split(',')[1];
+        this.user.profilePictureFile = "data:" + type + ";base64," +  (reader.result as string).split(',')[1];
       }
       reader.readAsDataURL(file);
     }

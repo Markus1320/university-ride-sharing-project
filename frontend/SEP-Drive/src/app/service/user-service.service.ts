@@ -122,7 +122,7 @@ export class UserServiceService {
     user.profilePictureURL = "assets/ProfilePictureDummy.png";
 
     if(userJSON.profilePictureFile != ''){
-      user.profilePictureURL = 'data:image/jpeg;base64,' + userJSON.profilePictureFile;
+      user.profilePictureURL = userJSON.profilePictureFile;
     }
 
     if(userJSON.userId){
