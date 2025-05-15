@@ -121,6 +121,10 @@ export class UserServiceService {
     user.role = userJSON.role.toString() == 'CUSTOMER' ? UserRole.CUSTOMER : UserRole.DRIVER;
     user.profilePictureURL = "assets/ProfilePictureDummy.png";
 
+    if(userJSON.profilePictureFile != ''){
+      user.profilePictureURL = 'data:image/jpeg;base64,' + userJSON.profilePictureFile;
+    }
+
     if(userJSON.userId){
       user.id = userJSON.userId;
     }

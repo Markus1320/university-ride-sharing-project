@@ -22,6 +22,7 @@ export class RideRequestComponent implements OnInit{
   }
 
   ngOnInit() {
+    this.routeService.getTestRoute().subscribe((route) => this.currentRoute = route);
     this.checkActive();
   }
 
