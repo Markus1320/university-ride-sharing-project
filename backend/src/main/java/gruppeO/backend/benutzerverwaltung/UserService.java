@@ -49,6 +49,9 @@ public class UserService {
 
     public UserDTO getUserByID(long userId) {
         Optional<User> user = userRepository.findById(userId);
+        if (user.isEmpty()) {
+            throw new RuntimeException("User not found");
+        }
         return toDTO(user.get());
     }
 

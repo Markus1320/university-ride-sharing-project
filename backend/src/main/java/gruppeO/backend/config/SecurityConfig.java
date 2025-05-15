@@ -29,7 +29,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/auth/logout").authenticated()
                         .requestMatchers("/api/register").permitAll()
-                        .requestMatchers("/api/users", "/api/users/all", "/api/users/{userId}").permitAll()
+                        .requestMatchers("/api/users", "/api/users/all", "/api/users/{userId}", "/api/users/profile/{username}").permitAll()
                         .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults());
 
