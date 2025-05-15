@@ -15,6 +15,7 @@
         <li><span class="profile-info-label">Nachname:</span><span class="profile-info-value" [textContent]="user.lastName"></span></li>
         <li><span class="profile-info-label">E-Mail:</span><span class="profile-info-value" [textContent]="user.email"></span></li>
         <li><span class="profile-info-label">Geburtsdatum:</span><span class="profile-info-value" [textContent]="getDateAsString(user.birthDate)"></span></li>
+        <li *ngIf="user.role === 'Fahrer'"><span class="profile-info-label">Auto-Klasse:</span> <span class="profile-info-value">{{ user.carClass }}</span></li>
         <li><span class="profile-info-label">Rating:</span><span class="profile-info-value" [textContent]="user.rating">⭐⭐⭐⭐✰</span></li>
         <li><span class="profile-info-label">Fahrten:</span><span class="profile-info-value" [textContent]="user.totalRides"></span></li>
       </ul>

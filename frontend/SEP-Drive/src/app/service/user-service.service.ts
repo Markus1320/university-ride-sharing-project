@@ -125,6 +125,7 @@ export class UserServiceService {
       user.id = userJSON.userId;
     }
 
+    console.log(userJSON);
     if(user.role == UserRole.DRIVER) {
       user.carClass =
         userJSON.carClass.toString() == "SMALL" ? CarClass.SMALL :
