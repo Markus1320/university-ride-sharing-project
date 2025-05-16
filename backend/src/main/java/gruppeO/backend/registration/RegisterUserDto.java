@@ -11,7 +11,7 @@ public record RegisterUserDto(
 		
 		@NotBlank(message="Der Username darf nicht leer sein!")
 		@Size(min=3, max=12, message="Der Username muss zwischen 3 und 12 Zeichen lang sein!")
-		@Pattern(regexp="^[A-Za-z]+$", message="Bitte benutze nur Buchstaben für den Username!")
+		@Pattern(regexp="^[A-Za-z0-9]+$", message="Bitte benutze nur Buchstaben für den Username!")
 		String username,
 
 		@Email(message="Keine gültige E-Mail-Adresse")
@@ -37,5 +37,7 @@ public record RegisterUserDto(
 		String profilePictureFile,
 		
 		@NotBlank(message="Keine Rolle angegeben!")
-		String userRole) {	
+		String userRole,
+
+		String carClass) {	
 }

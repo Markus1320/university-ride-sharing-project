@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
+import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 
 @Service
 public class RegisterUserService {
@@ -56,8 +57,21 @@ public class RegisterUserService {
 		if (userData.userRole().equals("Kunde")) {
 		    newUser.setRole(Role.CUSTOMER);
 		}
+
 		else if (userData.userRole().equals("Fahrer")) {
 		    newUser.setRole(Role.DRIVER);
+		    if (userData.carClass().equals("Klein")) {
+			newUser.setCarClass(CarClass.SMALL);
+		    }
+		    else if (userData.carClass().equals("Mittel")) {
+			newUser.setCarClass(CarClass.MEDIUM);
+		    }
+		    else if (userData.carClass().equals("Deluxe")) {
+			newUser.setCarClass(CarClass.DELUXE);
+		    }
+		    else {
+			throw new IllegalArgumentException("Bitte gebe eine Fahrzeugklasse an!");
+		    }
 		}
 		else {
 		    throw new IllegalArgumentException("Eine ungültige Rolle angegeben!");
