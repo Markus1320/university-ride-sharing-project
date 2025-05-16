@@ -89,7 +89,7 @@ body {
 
 .profile-username {
   display: inline-block;
-  background-color: #888;
+  background-color: #436cbf;
   color: white;
   padding: 12px 24px;
   border-radius: 6px;
@@ -100,6 +100,6 @@ body {
 }
 
 .profile-username:hover {
-  background-color: #444;
+  background-color: #477fcc;
   transform: translateY(-2px);
 }
