@@ -76,7 +76,6 @@ public class SecurityConfig {
                 userRepo.save(user);
             } 
             else {
-                System.out.println(user.getUsername() + " unauthorized!");
                 user.setOtpVerified(false);
                 userRepo.save(user);
             }
