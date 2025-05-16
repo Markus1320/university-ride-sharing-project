@@ -43,6 +43,8 @@ export class RideRequestCreationComponent implements OnInit{
   hasValidStart : boolean = false;
   hasValidEnd : boolean = false;
 
+  errorMsg : string = '';
+
   @Input() hasRoute : boolean = false;
   routeChanged = output<RouteChangedEvent>();
 
@@ -235,7 +237,9 @@ export class RideRequestCreationComponent implements OnInit{
           console.log(value);
           this.rideRequestCreated.emit();
         },
-        error: (value : HttpErrorResponse) => console.log(value.error)
+        error: (value : HttpErrorResponse) => {
+          this.errorMsg = value.error;
+        }
       });
   }
 }

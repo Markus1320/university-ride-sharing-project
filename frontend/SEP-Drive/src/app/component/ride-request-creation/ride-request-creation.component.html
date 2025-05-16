@@ -60,5 +60,7 @@
   <button class="ride-request-creation-input-field" type="button" (click)="onCreateButtonClicked()" style="margin-top: 10px"
     [disabled]="!hasRoute || !hasValidStart || !hasValidEnd">
     Fahranfrage erstellen</button>
+
+  <p *ngIf="errorMsg != ''" class="ride-request-creation-error" [textContent]="errorMsg"></p>
 </div>
 

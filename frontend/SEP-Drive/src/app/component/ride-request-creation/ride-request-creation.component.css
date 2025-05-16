@@ -43,3 +43,7 @@
 .ride-request-creation-input-field:active{
   background-color: lightgray;
 }
+
+.ride-request-creation-error {
+  color: red;
+}
