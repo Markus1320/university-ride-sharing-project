@@ -70,7 +70,7 @@ public class RegisterUserService {
 		newUser.setLastName(userData.lastName());
 		newUser.setProfilePictureFile(userData.profilePictureFile());
 
-		newUser.setLastVerificationDate(LocalDateTime.MIN);
+		newUser.setLastVerificationDate(LocalDateTime.now().minusDays(1));
 		newUser.setOtpVerified(false);
 
 		userRepo.save(newUser);
