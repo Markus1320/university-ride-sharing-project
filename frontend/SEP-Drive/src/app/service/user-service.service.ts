@@ -102,6 +102,7 @@ export class UserServiceService {
     lastName: string;
     birthDate: string;
     userRole: string;
+    carClass: string | null;
     profilePictureFile: string | null;
   }){
     return this.http.post(backendUrl + "/api/register", userData, {
