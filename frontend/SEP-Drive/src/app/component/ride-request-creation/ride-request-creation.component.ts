@@ -78,6 +78,9 @@ export class RideRequestCreationComponent implements OnInit{
 
   checkStart()
   {
+    console.log(this.hasValidStart);
+    console.log(this.hasValidEnd);
+    console.log(this.hasRoute);
     switch (this.currentStartSelectionOption)
     {
       case PointSelectionOption.currentPosition:
@@ -189,11 +192,7 @@ export class RideRequestCreationComponent implements OnInit{
 
   checkRoute()
   {
-    if(!this.hasValidStart || !this.hasValidEnd)
-    {
-      this.hasRoute = false;
-      return;
-    }
+    if(!this.hasValidStart || !this.hasValidEnd) return;
 
     this.routeChanged.emit(new RouteChangedEvent(this.rideRequest.start, this.rideRequest.end));
   }
