@@ -49,7 +49,7 @@ export class LoginComponent {
   authenticate() {
     this.userservice.authenticate(this.username, this.authentication_code).subscribe({
       next: () => {
-        sessionStorage.setItem('user', this.username);
+        sessionStorage.setItem('username', this.username);
         sessionStorage.setItem('password', this.password);
         sessionStorage.setItem('id', this.userid);
         this.router.navigate(['ride-request'])},
