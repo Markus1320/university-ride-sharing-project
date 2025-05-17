@@ -58,13 +58,13 @@
 
         <label for="role">Rolle auswählen:</label>
         <select [(ngModel)]="user.role" name="role" id="role" required>
-          <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+          <option *ngFor="let role of roles">{{ role }}</option>
         </select>
 
         <div *ngIf="shouldShowCarClass()" class="form-group">
           <label for="carclass">Fahrzeugklasse auswählen:</label>
           <select [(ngModel)]="user.carClass" name="carclass" id="carclass">
-           <option *ngFor="let carClass of carClasses" >{{ carClass }}</option>
+           <option *ngFor="let carClass of carClasses">{{ carClass }}</option>
           </select>
          </div>
 
@@ -73,14 +73,17 @@
                id="profilepicture"
                type="file"
                accept="image/*"
-               (change)="fileselect($event)">
+               (change)="fileselect($event)"
+                style="border-width: 0px">
 
         <div *ngIf="errorMessage" class="text-danger whitespace-pre-wrap">
           {{errorMessage}}
         </div>
 
         <button
-          type="submit" [disabled]="!RegistrationForm.valid">Registrieren
+          type="submit"
+          [disabled]="!RegistrationForm.valid"
+          [ngClass]="{'hover-enabled': RegistrationForm.valid}">Registrieren
         </button>
 
       </div>

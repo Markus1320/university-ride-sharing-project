@@ -13,7 +13,9 @@
   align-items: center;
   border-style: solid;
   border-width: 2px;
-  border-radius: 5px
+  border-radius: 15px;
+  border-color: #436cbf;
+  background-color: white;
 }
 
 .form-group {
@@ -23,20 +25,35 @@
   border-radius: 5px;
 }
 
-input {
-  height: 30px;
-  width: 250px;
+h1 {
+  color: #436cbf;
+}
 
+input {
+  height: 35px;
+  width: 350px;
+  font-family: 'Arial', sans-serif;
+  font-size: large;
 }
 
 button {
-  height: 35px;
-  width: 150px;
+  height: 45px;
+  width: 170px;
+  color: #436cbf;
+  background-color: white;
+}
+
+button.hover-enabled:hover {
+  background-color: #436cbf;
+  color: white;
+  cursor: pointer;
 }
 
 button, input {
   font-size: large;
-  margin-bottom: 25px;
+  margin-bottom: 35px;
+  border-radius: 5px;
+  border: 2px solid #436cbf;
 }
 
 .text-danger {

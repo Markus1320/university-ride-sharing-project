@@ -26,7 +26,9 @@
                required>
 
         <button
-          type="submit" [disabled]="!loginForm.valid">Login
+          type="submit"
+          [disabled]="!loginForm.valid"
+          [ngClass]="{'hover-enabled': loginForm.valid}">Login
         </button>
 
         <div *ngIf="errorMessage" class="text-danger">
@@ -62,7 +64,9 @@
                required>
 
         <button
-          type="submit" [disabled]="!authenticationForm.valid">Überprüfen
+          type="submit"
+          [disabled]="!authenticationForm.valid"
+          [ngClass]="{'hover-enabled': authenticationForm.valid}">Überprüfen
         </button>
 
       </div>
