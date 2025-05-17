@@ -70,7 +70,7 @@ public class RegisterUserService {
 			newUser.setCarClass(CarClass.DELUXE);
 		    }
 		    else {
-			throw new IllegalArgumentException("Bitte gebe eine Fahrzeugklasse an!");
+			throw new IllegalArgumentException("Bitte gib eine Fahrzeugklasse an!");
 		    }
 		}
 		else {
