@@ -14,6 +14,24 @@ export class MapComponent implements AfterViewInit{
 
   private routeLayer! : leaflet.GeoJSON;
 
+  private greenMarkerIcon = leaflet.icon({
+      iconUrl: 'assets/marker-icon-2x-green.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowUrl: 'assets/marker-shadow.png',
+      shadowSize: [41,41],
+    });
+
+  private redMarkerIcon = leaflet.icon({
+      iconUrl: 'assets/marker-icon-2x-red.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowUrl: 'assets/marker-shadow.png',
+      shadowSize: [41,41],
+    });
+
   @Input("route") public set routeJson(value : any)
   {
     this.routeLayer?.removeFrom(this.map);
@@ -74,11 +92,21 @@ export class MapComponent implements AfterViewInit{
     });
 
     let start = waypoints[0];
+    let end = waypoints[waypoints.length - 1]
 
     this.map.setView(start.coordinates, 13);
 
-    for(let waypoint of waypoints)
+    let marker = leaflet.marker(start.coordinates, {icon: this.greenMarkerIcon});
+    if(start.name != '') marker.bindPopup(start.name);
+    marker.addTo(this.routeLayer);
+
+    marker = leaflet.marker(end.coordinates, {icon: this.redMarkerIcon});
+    if(end.name != '') marker.bindPopup(end.name);
+    marker.addTo(this.routeLayer);
+
+    for(let i = 1; i < waypoints.length -1; i++)
     {
+      let waypoint = waypoints[i];
       let marker = leaflet.marker(waypoint.coordinates, {icon: this.markerIcon});
       if(waypoint.name != '') marker.bindPopup(waypoint.name);
 
