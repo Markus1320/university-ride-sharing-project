@@ -16,8 +16,8 @@ export class UserServiceService {
 
   }
 
-  public getUser(id : number) : Observable<User>{
-    return this.http.get(backendUrl + "/api/users/" + id).pipe(map((userJSON : any) => {
+  public getUser(username: string, password: string, id : number) : Observable<User>{
+    return this.http.get(backendUrl + "/api/users/" + id, {headers: getAuthenticationHeader(username, password)}).pipe(map((userJSON : any) => {
         return this.parseUser(userJSON);
       }));
     /*
@@ -33,8 +33,8 @@ export class UserServiceService {
      */
   }
 
-  public getUsers() : Observable<User[]> {
-    return this.http.get<User[]>(backendUrl + "/api/users/all").pipe(map((usersJSON : any) => {
+  public getUsers(username: string, password: string) : Observable<User[]> {
+    return this.http.get<User[]>(backendUrl + "/api/users/all", {headers: getAuthenticationHeader(username, password)}).pipe(map((usersJSON : any) => {
       let users : User[] = [];
       Object.assign(users, usersJSON);
       for(let i = 0; i < users.length; i++){

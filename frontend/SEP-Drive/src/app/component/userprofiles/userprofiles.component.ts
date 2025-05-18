@@ -21,7 +21,12 @@ export class UserprofilesComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.userService.getUsers().subscribe((value) => {
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
+
+    this.userService.getUsers(username, password).subscribe((value) => {
       this.users = value;
       this.allUsers = value;
       console.log(this.users);

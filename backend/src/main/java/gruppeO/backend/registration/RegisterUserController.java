@@ -42,7 +42,7 @@ public class RegisterUserController {
 		try {
 			String registeredUsername = registerUserService.registerUser(userData);
 			return ResponseEntity.ok(registeredUsername + "wurde erfolgreich registriert!");
-		} catch (Exception e) {
+		} catch (IllegalArgumentException e) {
 			return ResponseEntity.badRequest().body(e.getMessage());
 		}
 	}

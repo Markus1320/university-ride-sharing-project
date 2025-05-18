@@ -17,12 +17,17 @@ export class NavBarComponent implements OnInit{
 
   ngOnInit() {
     let id = sessionStorage.getItem('id');
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
+
     if(id == undefined) {
       this.user = null;
       return;
     }
 
-    this.userService.getUser(parseInt(id)).subscribe((value) => {
+    this.userService.getUser(username, password, parseInt(id)).subscribe((value) => {
       this.user = value;
     });
   }

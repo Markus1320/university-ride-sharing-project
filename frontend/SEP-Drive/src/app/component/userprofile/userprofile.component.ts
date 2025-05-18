@@ -14,14 +14,18 @@ export class UserprofileComponent implements OnInit {
 
   id: number = 0;
   user : User = new User();
-
   constructor(private router: ActivatedRoute, private userService : UserServiceService) {
   }
 
   ngOnInit() {
+  const username = sessionStorage.getItem("username");
+  const password = sessionStorage.getItem("password");
+
+  if(!username || !password) return;
+
     this.router.params.subscribe(params => {
       this.id = params['id'];
-      this.userService.getUser(this.id).subscribe((value: User) => {
+      this.userService.getUser(username, password, this.id).subscribe((value: User) => {
         this.user = value;
       });
     });
