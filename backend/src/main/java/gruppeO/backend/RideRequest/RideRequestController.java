@@ -31,20 +31,14 @@ public class RideRequestController {
        User user= userOpt.get();
 
         try {
-            if(rideRequest.getStartDTO().length<2||rideRequest.getEndDTO().length<2) {
-                throw new IllegalArgumentException("Bitte zwei gültige Korrdinaten eingeben.");
-            }
+
         this.rideRequestService.createRideRequest(rideRequest, user);
             return new ResponseEntity<String>("Ihre Fahranfrage wurde erfolgreich erstellt!", HttpStatus.OK);
-        } catch (IllegalArgumentException e) {
+        } catch (validateRideRequestException e) {
             return new ResponseEntity<String>(e.getMessage(), HttpStatus.BAD_REQUEST);
-        } //catch (Exception e) {
-           // return new ResponseEntity<>("Ihre Anfrage war fehlerhaft oder unvollständig. Bitte versuchen Sie es erneut", HttpStatus.BAD_REQUEST);
-       // }
-     catch (Exception e) {//neu
-        e.printStackTrace();
-        return new ResponseEntity<>("Fehler: " + e.getMessage(), HttpStatus.BAD_REQUEST);
-    }
+        }
+
+
 
 }
 
@@ -52,37 +46,40 @@ public class RideRequestController {
     public ResponseEntity<RideRequestDTO> getActiveRideRequest(Principal principal){
 
         {
-            User user= userservice.getUserByUsername(principal.getName()).get();
-            Optional<RideRequest> result= rideRequestService.activeRideRequest(user);
+           Optional<User> user= userservice.getUserByUsername(principal.getName());
 
-            if (result.isPresent()) {
-                RideRequest rideRequest = result.get();
+            if (user.isPresent()) {
+               User userRideRequest = user.get();
+               RideRequestDTO rideRequestDTO =rideRequestService.activeRideRequest(userRideRequest);
+              if (rideRequestDTO!=null) {
+                  return new ResponseEntity<>(rideRequestDTO, HttpStatus.OK);
+              }
+              else {
+                  return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+              }
 
-                RideRequestDTO rideRequestDTO = new RideRequestDTO(
-                        new double[]{rideRequest.getStartLat(),rideRequest.getStartLng()},
-                        new double []{rideRequest.getEndLat(), rideRequest.getEndLng()},rideRequest.isActive(),
-                        rideRequest.getCarClass()
-                );
+                }
+            else {
+                    return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 
-                return new ResponseEntity<>(rideRequestDTO,HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.NO_CONTENT);
             }
         }
     }
 
      @DeleteMapping("/delete")
-    public ResponseEntity<String> deleteRideRequest(Principal principal){
+    public ResponseEntity<String> deleteRideRequest(Principal principal) {
+         Optional<User> user = userservice.getUserByUsername(principal.getName());
+         if (user.isPresent()) {
+             try {
+                 User userRequest = userservice.getUserByUsername(principal.getName()).get();
+                 this.rideRequestService.deleteRideRequest(userRequest);
 
-        try{
-            User user = userservice.getUserByUsername(principal.getName()).get();
-            this.rideRequestService.deleteRideRequest(user);
-
-            return new ResponseEntity<>("Ihre Fahranfrage wurde erfolgreich gelöscht",HttpStatus.OK);
-        }
-        catch(Exception e){
-            return new ResponseEntity<>("Keine aktive Fahranfrage vorhanden", HttpStatus.OK);
-        }
+                 return new ResponseEntity<>("Ihre Fahranfrage wurde erfolgreich gelöscht", HttpStatus.OK);
+             } catch (Exception e) {
+                 return new ResponseEntity<>("Keine aktive Fahranfrage vorhanden", HttpStatus.OK);
+             }
+         }
+         return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
      }
 
 }

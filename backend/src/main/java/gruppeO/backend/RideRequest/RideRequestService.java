@@ -18,13 +18,17 @@ public class RideRequestService {
 
         Optional<RideRequest> exists = this.repository.findByUserAndActive(user.getId());
         //Rolle überprüfen
-        if(user.getRole()== Role.DRIVER){
-         throw new IllegalArgumentException("Fahrer dürfen keine Fahranfrage stellen")  ;
+        if (user.getRole() == Role.DRIVER) {
+            throw new validateRideRequestException("Fahrer dürfen keine Fahranfrage stellen");
         }
         //prüfen ob bereits eine Fahranfrage exixtiert
         if (exists.isPresent()) {
-            throw new IllegalArgumentException("Sie haben bereits eine aktive Fahranfrage");
+            throw new validateRideRequestException("Sie haben bereits eine aktive Fahranfrage");
         }
+        //Methodenaufruf der die Eingaben überprüft
+        validateRideRequest(rideRequest);
+
+
         //Fahranfrage erstellen
         RideRequest newRideRequest = new RideRequest();
         newRideRequest.setStartLat(rideRequest.getStartDTO()[0]);
@@ -34,52 +38,72 @@ public class RideRequestService {
         newRideRequest.setCarClass(rideRequest.getCarClassDTO());
         newRideRequest.setActive(true);
         newRideRequest.setUser(user);
-
-        proveRideRequest(newRideRequest);
-
+        //specihern der Fahranfrage
         this.repository.save(newRideRequest);
 
 
     }
 
-     //prüfen der Fahranfrage
-    public void proveRideRequest(RideRequest rideRequest) {
-        //start und Ziel sollten nicht übereinstimmen
-        if (rideRequest.getStartLng() == rideRequest.getEndLng() && rideRequest.getStartLat() == rideRequest.getEndLat()) {
-           throw new IllegalArgumentException("Start und Ziel sollten nicht gleich sein");
-       }
-        // gültiger Wert für Start
-            if (rideRequest.getStartLng() == 0 || rideRequest.getStartLat() == 0) {
-                throw new IllegalArgumentException("Bitte start eingeben");
-            }
-            //gültiger Wert für Ziel
-            if (rideRequest.getEndLng() == 0 || rideRequest.getEndLat() == 0) {
-                throw new IllegalArgumentException("Bitte Ziel eingeben");
-            }
-            //gültiger Wert für Autoklasse
-            if (rideRequest.getCarClass() == null) {
-                throw new IllegalArgumentException("Bitte carClass eingeben");
-            }
+
+
+//prüfen der Eingaben der Fahranfrage
+    public void validateRideRequest(RideRequestDTO rideRequest){
+        //Logik der Koordianten:
+        if (rideRequest.getStartDTO() == null || rideRequest.getStartDTO().length != 2 || rideRequest.getEndDTO() == null || rideRequest.getEndDTO().length !=2) {
+            throw new validateRideRequestException("Bitte zwei gültige Korrdinaten eingeben.");
+        }
+        //Breitengrad überprüfen
+        if(rideRequest.getStartDTO()[0]>90||rideRequest.getEndDTO()[0]>90||rideRequest.getStartDTO()[0]<-90||rideRequest.getEndDTO()[0]<-90){
+            throw new validateRideRequestException("Die Breitengerade existieren nicht");
+        }
+        //Längengrad überprüfen
+        if(rideRequest.getStartDTO()[1]>180||rideRequest.getEndDTO()[1]>180||rideRequest.getStartDTO()[1]<-180||rideRequest.getEndDTO()[1]<-180){
+            throw new validateRideRequestException(("Die Längengeraden existieren nicht"));
         }
 
-
-
-        // löschen
-        public void deleteRideRequest (User user){
-            Optional<RideRequest> exists = this.repository.findByUserAndActive(user.getId());
-            if (exists.isPresent()) {
-                System.out.println("Aktive Anfrage gefunden, wird deaktiviert.");//neu
-                RideRequest deleteRideRequest = exists.get();
-                this.repository.delete(deleteRideRequest);
-            } else {
-                throw new IllegalStateException("Keine aktive Fahranfrage vorhanden.");//neu
-            }
+//Start und Ziel überprüfen
+        if(rideRequest.getStartDTO()[0]==rideRequest.getEndDTO()[0] && rideRequest.getStartDTO()[1]==rideRequest.getEndDTO()[1]) {
+            throw new validateRideRequestException("Ziel und Start sollten nicht gleich sein!");
         }
-        //aktive Fahranfrage prüfen
-
-        public Optional<RideRequest> activeRideRequest (User user){
-            return repository.findByUserAndActive(user.getId());
+        //gültiger CarClass angeben
+        if (rideRequest.getCarClassDTO() == null) {
+            throw new validateRideRequestException("Bitte Fahrzeug Klasse eingeben");
         }
+    }
 
 
+
+    //aktive Fahranfrage prüfen
+
+    public RideRequestDTO activeRideRequest(User user) {
+        Optional<RideRequest> exists = repository.findByUserAndActive(user.getId());
+        if (exists.isPresent()) {
+            RideRequest activeRideRequest = exists.get();
+            RideRequestDTO activeRideRequestDTO =
+                    new RideRequestDTO(
+                    new double[]{activeRideRequest.getStartLat(), activeRideRequest.getStartLng()},
+                    new double[]{activeRideRequest.getEndLat(), activeRideRequest.getEndLng()},
+                   activeRideRequest.isActive(),
+                     activeRideRequest.getCarClass()
+            );
+            return activeRideRequestDTO;
+        }
+        return null;
+    }
+
+
+
+    // löschen
+    public void deleteRideRequest(User user) {
+        Optional<RideRequest> exists = this.repository.findByUserAndActive(user.getId());
+        //wenn ein Nutzer gefunden wurde, mit aktiver Fahranfrage
+        if (exists.isPresent()) {
+            //diese holen und
+            RideRequest deleteRideRequest = exists.get();
+            //löschen der Fahranfrage
+            this.repository.delete(deleteRideRequest);
+        } else {
+            throw new IllegalStateException("Keine aktive Fahranfrage vorhanden.");//neu
+        }
+    }
 }
