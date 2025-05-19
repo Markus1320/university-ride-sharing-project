@@ -33,9 +33,9 @@ public class RideRequestController {
         try {
 
         this.rideRequestService.createRideRequest(rideRequest, user);
-            return new ResponseEntity<String>("Ihre Fahranfrage wurde erfolgreich erstellt!", HttpStatus.OK);
+            return new ResponseEntity<>("Ihre Fahranfrage wurde erfolgreich erstellt!", HttpStatus.OK);
         } catch (validateRideRequestException e) {
-            return new ResponseEntity<String>(e.getMessage(), HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
 
 
@@ -45,7 +45,7 @@ public class RideRequestController {
     @GetMapping("/active")
     public ResponseEntity<RideRequestDTO> getActiveRideRequest(Principal principal){
 
-        {
+
            Optional<User> user= userservice.getUserByUsername(principal.getName());
 
             if (user.isPresent()) {
@@ -63,7 +63,7 @@ public class RideRequestController {
                     return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 
             }
-        }
+        
     }
 
      @DeleteMapping("/delete")
@@ -76,7 +76,7 @@ public class RideRequestController {
 
                  return new ResponseEntity<>("Ihre Fahranfrage wurde erfolgreich gelöscht", HttpStatus.OK);
              } catch (Exception e) {
-                 return new ResponseEntity<>("Keine aktive Fahranfrage vorhanden", HttpStatus.OK);
+                 return new ResponseEntity<>("Keine aktive Fahranfrage vorhanden", HttpStatus.BAD_REQUEST);
              }
          }
          return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
