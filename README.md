@@ -1,6 +1,43 @@
 # Gruppe O
 
+## Usage Docker
+Stelle sicher, dass der docker daemon läuft und sonst keine unsere dev server laufen.
+Im Projektverzeichnis:
+```bash
 
+docker compose down
+docker compose build
+docker compose up
+
+#Öffne http://localhost:4200 im Browser.
+```
+## Usage Backend
+
+Benötigt:
+- Java 21
+- Maven
+- Docker
+
+In einer git bash Konsole im Projekt Verzeichnis:
+```bash
+
+cd backend/
+mvn clean package -DskipTests
+
+# Startet den mysql Server im Hintergrund. docker compose down um ihn zu stoppen.
+docker compose up -d
+
+# Startet den backend Server. Der mysql Server muss gestartet sein.
+java -jar target/backend-0.0.1-SNAPSHOT.jar
+
+#Öffne http://localhost:8080/api/users. Es sollte ein json Datei angezeigt werden.
+```
+
+## Usage Frontend
+
+Befehle ausführen in \frontend\SEP-Drive:
+- npm install
+- ng serve --open
 
 ## Getting started
 

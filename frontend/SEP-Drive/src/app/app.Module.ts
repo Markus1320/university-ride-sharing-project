@@ -1,0 +1,46 @@
+import {NgModule} from '@angular/core';
+import {BrowserModule} from '@angular/platform-browser';
+
+import {AppComponent} from './app.component';
+import {FormsModule} from "@angular/forms";
+import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
+import {LoginComponent} from "./component/login/login.component";
+import {RegistrationComponent} from "./component/registration/registration.component";
+import {UserprofilesComponent} from "./component/userprofiles/userprofiles.component";
+import {MapComponent} from "./component/map/map.component";
+import {RideRequestCreationComponent} from "./component/ride-request-creation/ride-request-creation.component";
+import {UserServiceService} from "./service/user-service.service";
+import {RouteServiceService} from "./service/route-service.service";
+import {CommonModule} from "@angular/common";
+import {AppRoutingModule} from "./app-routing.Module";
+import {AddressInputComponent} from "./component/address-input/address-input.component";
+import {RideRequestServiceService} from "./service/ride-request-service.service";
+import {UserprofileComponent} from "./component/userprofile/userprofile.component";
+import {NavBarComponent} from "./component/nav-bar/nav-bar.component";
+import {RideRequestComponent} from "./component/ride-request/ride-request.component";
+import {RideRequestActiveComponent} from "./component/ride-request-active/ride-request-active.component";
+
+@NgModule({ declarations: [
+    AppComponent,
+    LoginComponent,
+    RegistrationComponent,
+    UserprofilesComponent,
+    MapComponent,
+    RideRequestCreationComponent,
+    AddressInputComponent,
+    UserprofileComponent,
+    NavBarComponent,
+    RideRequestComponent,
+    RideRequestActiveComponent
+  ],
+  bootstrap: [AppComponent],
+  imports: [AppRoutingModule, BrowserModule,
+    FormsModule, CommonModule],
+  providers: [
+    {provide: UserServiceService},
+    {provide: RouteServiceService},
+    {provide: RideRequestServiceService},
+    provideHttpClient(withInterceptorsFromDi())
+  ]})
+export class AppModule {
+}

@@ -1,0 +1,9 @@
+<div class="ride-request-container">
+  <div class="ride-request-left-panel">
+    <app-ride-request-creation *ngIf="!hasActive" [hasRoute]="hasRoute"
+                               (routeChanged) = "onRouteChanged($event)" (rideRequestCreated) = "checkActive()"/>
+    <app-ride-request-active *ngIf="hasActive" [rideRequest]="rideRequest"
+                             (rideRequestDeleted)="checkActive()"/>
+  </div>
+  <app-map class="ride-request-map" [route]="currentRoute"/>
+</div>

@@ -1,0 +1,25 @@
+<body xmlns="http://www.w3.org/1999/html">
+
+  <div class="search-box">
+    <input type="text" [(ngModel)]="searchText" (change)="onSearchTextChanged()" placeholder="Benutzername suchen...">
+  </div>
+
+  <div class="profile-container">
+
+    <!-- Alle User -->
+    <div class="profile-container-card" *ngFor="let user of users">
+      <a class="profile-username" [routerLink]="'../userprofile/' + user.id" [textContent]="user.username"></a>
+      <p class="profile-role" [textContent]="'Rolle: ' + user.role.toString()"></p>
+      <ul class="profile-info-list">
+        <li><span class="profile-info-label">Vorname:</span><span class="profile-info-value" [textContent]="user.firstName"></span></li>
+        <li><span class="profile-info-label">Nachname:</span><span class="profile-info-value" [textContent]="user.lastName"></span></li>
+        <li><span class="profile-info-label">E-Mail:</span><span class="profile-info-value" [textContent]="user.email"></span></li>
+        <li><span class="profile-info-label">Geburtsdatum:</span><span class="profile-info-value" [textContent]="user.birthDate.toLocaleDateString()"></span></li>
+        <li *ngIf="user.role == UserRole.DRIVER"><span class="profile-info-label">Auto-Klasse:</span> <span class="profile-info-value" [textContent]="user.carClass"></span></li>
+        <li><span class="profile-info-label">Rating:</span><span class="profile-info-value" [textContent]="user.rating"></span></li>
+        <li><span class="profile-info-label">Fahrten:</span><span class="profile-info-value" [textContent]="user.totalRides"></span></li>
+      </ul>
+
+    </div>
+  </div>
+</body>

@@ -1,0 +1,70 @@
+.registration-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh
+}
+
+.registration-frame {
+  display: flex;
+  min-height: 500px;
+  width: 450px;
+  flex-direction: column;
+  align-items: center;
+  border-style: solid;
+  border-radius: 15px;
+  border: 2px solid #436cbf;
+  background-color: white;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 5px;
+}
+
+input, label {
+  height: 35px;
+  width: 350px;
+  font-family: 'Arial', sans-serif;
+  font-size: large;
+}
+
+h1 {
+  color: #436cbf;
+}
+
+button {
+  height: 45px;
+  width: 170px;
+  color: #436cbf;
+  background-color: white;
+}
+
+button.hover-enabled:hover {
+  background-color: #436cbf;
+  color: white;
+  cursor: pointer;
+}
+
+select {
+  height: 35px;
+  width: 355px;
+}
+
+input, button, select{
+  font-size: large;
+  margin-bottom: 25px;
+  border-radius: 5px;
+  border: 2px solid #436cbf;
+}
+
+.text-danger {
+  color: red;
+  margin-bottom: 25px;
+}
+
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}

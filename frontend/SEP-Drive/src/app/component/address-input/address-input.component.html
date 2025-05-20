@@ -1,0 +1,14 @@
+<div class="address-input-container">
+  <div class="address-input-row">
+    <input placeholder="PLZ" class="address-input-field address-input-plz"
+           [(ngModel)]="address.plz" type="text" (focusout)="onFocusOut()"/>
+    <input placeholder="Stadt" class="address-input-field"
+           [(ngModel)]="address.city" type="text" (focusout)="onFocusOut()"/>
+  </div>
+  <div class="address-input-row">
+    <input placeholder="Straße" class="address-input-field"
+           [(ngModel)]="address.street" type="text" (focusout)="onFocusOut()" />
+    <input placeholder="Nr" class="address-input-field address-input-house-number"
+           [(ngModel)]="address.houseNumber" type="text" (focusout)="onFocusOut()" />
+  </div>
+</div>

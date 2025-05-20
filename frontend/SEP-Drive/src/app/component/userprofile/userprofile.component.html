@@ -1,0 +1,22 @@
+<div class="profile-wrapper" *ngIf="user.id > 0">
+  <div class="profile-card">
+    <img [src]="user.profilePictureURL"  alt="Profilbild" class="profile-image" />
+
+    <h2 class="profile-username">{{ user.username }}</h2>
+    <p class="profile-role">Rolle: {{ user.role.toString()}}</p>
+
+    <ul class="profile-info-list">
+      <li><span class="label">Vorname:</span> <span class="value">{{ user.firstName }}</span></li>
+      <li><span class="label">Nachname:</span> <span class="value">{{ user.lastName }}</span></li>
+      <li><span class="label">E-Mail:</span> <span class="value">{{ user.email }}</span></li>
+      <li><span class="label">Geburtsdatum:</span> <span class="value">{{ user.birthDate.toLocaleDateString() }}</span></li>
+
+      <li *ngIf="user.role == UserRole.DRIVER">
+        <span class="label">Auto-Klasse:</span> <span class="value">{{ user.carClass }}</span>
+      </li>
+
+      <li><span class="label">Rating:</span> <span class="value">{{ user.rating }}</span></li>
+      <li><span class="label">Fahrten:</span> <span class="value">{{ user.totalRides }}</span></li>
+    </ul>
+  </div>
+</div>
