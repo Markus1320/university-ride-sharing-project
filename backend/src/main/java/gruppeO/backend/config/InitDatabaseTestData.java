@@ -1,7 +1,11 @@
 
-package gruppeO.backend.benutzerverwaltung;
+package gruppeO.backend.config;
 
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
+import gruppeO.backend.benutzerverwaltung.UserService;
+import gruppeO.backend.benutzerverwaltung.UserRepository;
+import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.Role;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -35,17 +39,8 @@ public class InitDatabaseTestData {
 
 
             if (userservice.getUserByUsername("Sarah").isEmpty())
-                repo.save(new User("sarah", "sarah@example.com", "Sarah", "Mustermann", Role.DRIVER, LocalDate.now(), "", 3.0, 5, 4.3, CarClass.DELUXE));
+                repo.save(new User("Sarah", "sarah@example.com", "Sarah", "Mustermann", Role.DRIVER, LocalDate.now(), "", 3.0, 5, 4.3, CarClass.DELUXE));
 
-
-            //
-            // if (userservice.getUserByUsername("erikamuster").isEmpty())
-            //     repo.save(new User("erikamuster", "erikamuster@gmail.com", "Erika", "Mustermann", null, LocalDate.now(),
-            //             null, 0, 0, 0));
-            // if (userservice.getUserByUsername("maxmuster").isEmpty())
-            //     repo.save(new User("maxmuster", "maxmuster@gmail.com", "Max", "Mustermann", null, LocalDate.now(), null,
-            //             0,
-            //             0, 0));
         };
     }
 }

@@ -121,6 +121,7 @@ export class UserServiceService {
     let user : User = Object.assign(new User(), userJSON);
     user.role = userJSON.role.toString() == 'CUSTOMER' ? UserRole.CUSTOMER : UserRole.DRIVER;
     user.profilePictureURL = "assets/ProfilePictureDummy.png";
+    user.birthDate = new Date(userJSON.birthDate);
 
     if(userJSON.profilePictureFile != ''){
       user.profilePictureURL = userJSON.profilePictureFile;

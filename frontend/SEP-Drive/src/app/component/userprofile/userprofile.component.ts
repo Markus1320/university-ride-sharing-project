@@ -12,9 +12,8 @@ import {UserRole} from "../../model/UserRole";
 })
 export class UserprofileComponent implements OnInit {
 
-  id: number = 0;
   user : User = new User();
-  constructor(private router: ActivatedRoute, private userService : UserServiceService) {
+  constructor(private route: ActivatedRoute, private userService : UserServiceService) {
   }
 
   ngOnInit() {
@@ -23,16 +22,13 @@ export class UserprofileComponent implements OnInit {
 
   if(!username || !password) return;
 
-    this.router.params.subscribe(params => {
-      this.id = params['id'];
-      this.userService.getUser(username, password, this.id).subscribe((value: User) => {
+    this.route.params.subscribe(params => {
+      const id : number = params['id'];
+      this.userService.getUser(username, password, id).subscribe((value: User) => {
         this.user = value;
       });
     });
   }
 
-  getDateAsString(date: Date) : string {
-    return new Date(date).toLocaleDateString();
-  }
-
+  protected readonly UserRole = UserRole;
 }
