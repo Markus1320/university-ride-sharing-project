@@ -16,21 +16,11 @@ export class UserServiceService {
 
   }
 
+//Frage Benutzer mit gegebener ID aus dem backend ab
   public getUser(username: string, password: string, id : number) : Observable<User>{
     return this.http.get(backendUrl + "/api/users/" + id, {headers: getAuthenticationHeader(username, password)}).pipe(map((userJSON : any) => {
         return this.parseUser(userJSON);
       }));
-    /*
-    return Object.assign(new User(),{
-      firstName: "Max",
-      lastName: "Mustermann",
-      username: "maxmuster",
-      email: "muster@gmail.com",
-      birthDate: new Date(Date.now()),
-      rating: 4,
-      totalRides: 7
-    });
-     */
   }
 
   public getUsers(username: string, password: string) : Observable<User[]> {
@@ -42,37 +32,6 @@ export class UserServiceService {
       }
       return users;
     }));
-    /*let users: User[] = [];
-    users.push(Object.assign(new User(),{
-      firstName: "Max",
-      lastName: "Mustermann",
-      username: "maxmuster",
-      email: "muster@gmail.com",
-      birthDate: new Date(Date.now()),
-      rating: 4,
-      totalRides: 7
-    }),
-    Object.assign(new User(), {
-      firstName: "Erika",
-      lastName: "Mustermann",
-      username: "erikamuster",
-      email: "erikamuster@gmail.com",
-      birthDate: new Date(Date.now()),
-      rating: 5,
-      totalRides: 5
-    }),
-    Object.assign(new User(), {
-      firstName: "Markus",
-      lastName: "Tohn",
-      username: "markustohn123",
-      email: "markus.tohn@gmail.com",
-      birthDate: new Date(Date.now()),
-      rating: 3,
-      totalRides: 10
-    }));
-
-    return of(users);
-*/
   }
 
   public login(username: string, password: string): Observable<User> {
