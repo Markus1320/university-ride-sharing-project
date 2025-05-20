@@ -57,7 +57,7 @@
     <option *ngFor="let carClass of getCarClasses()" [textContent]="carClass"></option>
   </select>
 
-  <button class="ride-request-creation-input-field" type="button" (click)="onCreateButtonClicked()" style="margin-top: 10px"
+  <button class="ride-request-creation-input-field ride-request-creation-button" type="button" (click)="onCreateButtonClicked()" style="margin-top: 10px"
     [disabled]="!hasRoute || !hasValidStart || !hasValidEnd">
     Fahranfrage erstellen</button>
 

@@ -36,3 +36,30 @@
   font-size: 13px;
   align-content: center;
 }
+
+.ride-request-active-button{
+  color: white;
+  background-color: #436cbf;
+  /*border-style: none;*/
+  border-radius: 7px;
+  height: 30px;
+  max-height: 30px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.ride-request-active-button:hover{
+  background-color: #6791e6;
+  transform: translateY(-1px);
+
+  cursor: pointer;
+}
+
+.ride-request-active-button:active{
+  background-color: #264d99;
+}
+
+.ride-request-active-button:disabled{
+  background-color: rgba(103, 145, 230, 0.2);
+  color: rgba(0,0,0, 0.2);
+  border-color: rgba(0,0,0, 0.2);
+}
