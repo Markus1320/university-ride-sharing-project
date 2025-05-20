@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {UserServiceService} from "../../service/user-service.service";
 import {User} from "../../model/User";
 import {Router} from "@angular/router";
+import {UserRole} from "../../model/UserRole";
 
 @Component({
   selector: 'app-userprofiles',
@@ -16,8 +17,7 @@ export class UserprofilesComponent implements OnInit {
   users: User[] = [];
   searchText: string = "";
 
-  constructor(private userService : UserServiceService, private router: Router) {
-
+  constructor(private userService : UserServiceService) {
   }
 
   ngOnInit() {
@@ -29,22 +29,15 @@ export class UserprofilesComponent implements OnInit {
     this.userService.getUsers(username, password).subscribe((value) => {
       this.users = value;
       this.allUsers = value;
-      console.log(this.users);
     });
   }
 
-  onUserNameClicked(id: number) {
-    console.log("clicked");
-    this.router.navigate(['/userprofile', id]);
-  }
-
+  //Usernames werden nach Searchtext gefiltert
   onSearchTextChanged() {
     this.users = this.allUsers.filter((value) => {
-      return value.username.includes(this.searchText);
+      return value.username.toLowerCase().includes(this.searchText.toLowerCase());
     });
   }
 
-  getDateAsString(date: Date) : string {
-    return new Date(date).toLocaleDateString();
-  }
+  protected readonly UserRole = UserRole;
 }
