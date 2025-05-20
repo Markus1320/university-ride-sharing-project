@@ -28,8 +28,6 @@ public class AuthController {
         return authService.logout(principal);
     }
 
-
-
 //    @PostMapping("/login")
 //    public ResponseEntity<String> login(@RequestBody LoginRequest request) {
 //        return authService.login(request.getEmail(), request.getPassword());
