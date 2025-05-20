@@ -38,9 +38,21 @@ public class InitDatabaseTestData {
                 repo.save(new User("Jack", "jack@example.com", passwordEncoder.encode("traube"), "Jack", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true, LocalDateTime.now()));
 
 
-            if (userservice.getUserByUsername("Sarah").isEmpty())
-                repo.save(new User("Sarah", "sarah@example.com", "Sarah", "Mustermann", Role.DRIVER, LocalDate.now(), "", 3.0, 5, 4.3, CarClass.DELUXE));
-
+            if (userservice.getUserByUsername("Lisa").isEmpty()) {
+                User newUser = new User();
+                newUser.setUsername("Lisa");
+                newUser.setPassword(passwordEncoder.encode("traube"));
+                newUser.setEmail("lisa-sep@gmail.de");
+                newUser.setFirstName("Lisa");
+                newUser.setLastName("Mustermann");
+                newUser.setBirthDate(LocalDate.parse("2003-03-04"));
+                newUser.setRole(Role.DRIVER);
+                newUser.setCarClass(CarClass.DELUXE);
+                newUser.setRating(3);
+                newUser.setTotalRides(42);
+                newUser.setProfilePictureFile("");
+                repo.save(newUser);
+            }
         };
     }
 }
