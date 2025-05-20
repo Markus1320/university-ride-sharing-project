@@ -57,21 +57,15 @@ export class RideRequestCreationComponent implements OnInit{
   }
 
   ngOnInit() {
-    this.routeService.getPOIs().subscribe((value) =>
-    {
-      if(value.features.length == 0) console.log('No POIs');
-      for(let feature of value.features)
-      {
-        if(!feature.properties.osm_tags) return;
-
-        console.log(feature);
-        let poi = new PointOfInterest();
-        poi.coordinates = feature.geometry.coordinates;
-        poi.name = feature.properties.osm_tags.name;
-
-        this.pois.set(poi.name, poi);
-        console.log('Got POI: ' + poi.name);
-      }
+    this.routeService.getPOIs().subscribe({
+      next:
+        (value) => {
+          this.registerPOIs(value);
+        },
+      error:
+        (error : HttpErrorResponse) => {
+          this.registerPOIs(this.routeService.getDefaultPOIs());
+        }
     });
 
     this.checkStart();
@@ -218,6 +212,21 @@ export class RideRequestCreationComponent implements OnInit{
   getCarClasses()
   {
     return Object.values(CarClass);
+  }
+
+  registerPOIs(value : any)
+  {
+    if(value.features.length == 0) console.log('No POIs');
+    for(let feature of value.features)
+    {
+      if(!feature.properties.osm_tags) return;
+
+      let poi = new PointOfInterest();
+      poi.coordinates = feature.geometry.coordinates;
+      poi.name = feature.properties.osm_tags.name;
+
+      this.pois.set(poi.name, poi);
+    }
   }
 
   onCreateButtonClicked()

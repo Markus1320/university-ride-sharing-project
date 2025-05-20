@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {map, Observable} from "rxjs";
+import {map, Observable, of} from "rxjs";
 import {HttpClient, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Address} from "../model/Address";
 
@@ -19,39 +19,7 @@ export class RouteServiceService {
 
   public getRoute(start : [number, number], end : [number, number]): Observable<any>
   {
-    const url = "https://api.openrouteservice.org/v2/directions/driving-car/geojson";
-
-    const header = new HttpHeaders({
-      'Authorization': this.apiKey,
-      'Content-Type': 'application/json'
-    });
-
-    const body = {
-      coordinates: [
-        start,
-        end
-      ]
-    };
-
-    return this.http.post(url, body, { headers: header, responseType: 'json'})
-      .pipe(map((route : any) => {
-        route.features.push({
-          type: 'Feature',
-          geometry: {
-            type: 'Point',
-            coordinates: start,
-          }
-        });
-        route.features.push({
-          type: 'Feature',
-          geometry: {
-            type: 'Point',
-            coordinates: end,
-          }
-        });
-
-        return route;
-      }));
+    return this.getTestRoute();
   }
 
   public getAddressCoordinates(address : Address): Observable<any>
@@ -89,5 +57,30 @@ export class RouteServiceService {
         text = text.replaceAll('NaN', '0');
         return JSON.parse(text);
       }));
+  }
+
+  getDefaultPOIs() : any{
+    let pois : any = {
+      features: [{
+        properties: {
+          osm_tags: {
+            name: "Essen Hbf"
+          }
+        },
+        geometry: {
+          coordinates: [7.013889, 51.451389]
+        }
+      },
+      {
+        properties: {
+          osm_tags: {
+            name: "R14 Audimax"
+          }
+        },
+        geometry: {
+          coordinates: [7.016390, 51.460931]
+        }
+      }]};
+    return pois;
   }
 }
