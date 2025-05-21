@@ -17,8 +17,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 import gruppeO.backend.auth.CustomUserDetailsService;
-import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
+
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -69,18 +69,8 @@ public class SecurityConfig {
 
     @Scheduled(fixedDelay=24*60*60*1000)
     public void unauthorizeUsersAfter24h() {
-        List<User> users = userRepo.findAll();
         LocalDateTime yesterday = LocalDateTime.now().minusDays(1);
-        for (User user : users) {
-           if (user.getLastVerificationDate() != null && user.getLastVerificationDate().isBefore(yesterday)) {
-                user.setOtpVerified(false);
-                userRepo.save(user);
-            } 
-            else {
-                user.setOtpVerified(false);
-                userRepo.save(user);
-            }
-        }
+        userRepo.unauthorizeAllAfter24h(yesterday);
     }
 
     @Bean
