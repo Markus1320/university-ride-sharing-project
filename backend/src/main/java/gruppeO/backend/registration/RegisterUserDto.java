@@ -1,6 +1,5 @@
 package gruppeO.backend.registration;
 
-
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -33,7 +32,7 @@ public record RegisterUserDto(
 		@NotNull(message="Bitte gib ein Geburtsdatum an!")
 		String birthDate,
 
-		@Size(max=2_000_000_000, message="Die Dateigröße des Profilbildes ist zu groß!")
+		@Size(max=700_000, message="Die Dateigröße des Profilbildes ist zu groß!")
 		String profilePictureFile,
 		
 		@NotBlank(message="Keine Rolle angegeben!")
