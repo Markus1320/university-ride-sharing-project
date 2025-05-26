@@ -35,14 +35,13 @@ export class RegistrationComponent {
 
       const reader = new FileReader();
       reader.onload = () => {
-        this.user.profilePictureFile = "data:" + type + ";base64," +  (reader.result as string).split(',')[1];
+        this.user.profilePictureFile = reader.result as string;
       }
       reader.readAsDataURL(file);
     }
   }
 
   registrate() {
-    const birthDateFormatted = new Date(this.user.birthDate).toISOString().split('T')[0];
     console.log(this.user)
     this.userservice.register({
       username: this.user.username,
@@ -50,7 +49,7 @@ export class RegistrationComponent {
       password: this.user.password,
       firstName: this.user.firstName,
       lastName: this.user.lastName,
-      birthDate: birthDateFormatted,
+      birthDate: this.user.birthDate,
       userRole: this.user.role,
       carClass: this.user.carClass,
       profilePictureFile: this.user.profilePictureFile

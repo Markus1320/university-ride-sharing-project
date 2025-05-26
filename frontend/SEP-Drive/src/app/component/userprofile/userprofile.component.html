@@ -9,7 +9,7 @@
       <li><span class="label">Vorname:</span> <span class="value">{{ user.firstName }}</span></li>
       <li><span class="label">Nachname:</span> <span class="value">{{ user.lastName }}</span></li>
       <li><span class="label">E-Mail:</span> <span class="value">{{ user.email }}</span></li>
-      <li><span class="label">Geburtsdatum:</span> <span class="value">{{ user.birthDate.toLocaleDateString() }}</span></li>
+      <li><span class="label">Geburtsdatum:</span> <span class="value">{{ user.birthDate}}</span></li>
 
       <li *ngIf="user.role == UserRole.DRIVER">
         <span class="label">Auto-Klasse:</span> <span class="value">{{ user.carClass }}</span>

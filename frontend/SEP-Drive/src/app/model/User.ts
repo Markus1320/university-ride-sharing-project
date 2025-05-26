@@ -9,7 +9,7 @@ export class User {
   public username: string = "";
   public email: string = "";
   public password: string = "";
-  public birthDate: Date = new Date();
+  public birthDate: string = "";
   public profilePictureURL: string = "";
   public profilePictureFile: string | null = null;
   public rating: number = 0;
