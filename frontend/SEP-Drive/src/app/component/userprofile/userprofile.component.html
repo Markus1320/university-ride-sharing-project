@@ -1,5 +1,5 @@
 <div class="profile-wrapper" *ngIf="user.id > 0">
-  <div class="profile-card">
+  <div *ngIf="!balanceMenu" class="profile-card">
     <img [src]="user.profilePictureURL"  alt="Profilbild" class="profile-image" />
 
     <h2 class="profile-username">{{ user.username }}</h2>
@@ -17,6 +17,124 @@
 
       <li><span class="label">Rating:</span> <span class="value">{{ user.rating }}</span></li>
       <li><span class="label">Fahrten:</span> <span class="value">{{ user.totalRides }}</span></li>
+      <li *ngIf="ownProfile"><span class="label">Kontostand:</span> <span class="value">{{ balance }}</span></li>
     </ul>
+
+    <button class="buttonclass" *ngIf="ownProfile" (click)="toggleBalanceMenu()">
+      Konto aufladen
+    </button>
   </div>
+  <div *ngIf="balanceMenu" class="profile-card">
+
+    <h2> SEPA-Lastschriftverfahren</h2>
+
+    <form #paymentForm="ngForm" (ngSubmit)="increaseBalance()" class="form-group">
+
+      <h4>Kontoinhaber</h4>
+      <input
+        name="firstname"
+        [(ngModel)]="paymentData.firstname"
+        id="firstname"
+        type="text"
+        placeholder="Vorname"
+        required
+      />
+      <input
+        name="lastname"
+        [(ngModel)]="paymentData.lastname"
+        id="lastname"
+        placeholder="Nachname"
+        type="text"
+        required
+      />
+
+      <h4>IBAN</h4>
+      <input
+        name="iban"
+        [(ngModel)]="paymentData.iban"
+        id="iban"
+        placeholder="DEXX XXXX XXXX XXXX XX"
+        type="text"
+        required
+      />
+
+      <h4>Betrag</h4>
+      <input
+        name="amount"
+        [(ngModel)]="paymentData.amount"
+        type="number"
+        id="amount"
+        placeholder="EUR 10.00-200.00"
+        min="1"
+        max="100"
+        step="5.00"
+        required
+      />
+
+      <div style="display: flex; flex-direction: row; margin-top: 20px;">
+        <button class="buttonclass" (click)="toggleBalanceMenu()">
+          Zurück
+        </button>
+
+        <button
+          type="submit" [disabled]="!paymentForm.valid"
+          [ngClass]="{'hover-enabled': paymentForm.valid}">
+          Konto aufladen
+        </button>
+      </div>
+
+      <div *ngIf="successMessage" class="text-approval">
+        {{ successMessage }}
+      </div>
+
+      <div *ngIf="errorMessage" class="text-danger">
+        {{ errorMessage }}
+      </div>
+
+    </form>
+
+  </div>
+
+  <div *ngIf="ownProfile" class="history-card">
+    <div class="table-header">
+      <h2>Fahrthistorie</h2>
+      <table class="table-group">
+        <tr>
+          <th (click)="sortBy('id')">Fahrt-Id</th>
+          <th (click)="sortBy('date')">Datum</th>
+          <th (click)="sortBy('time')">Uhrzeit</th>
+          <th (click)="sortBy('distance')">Distanz</th>
+          <th (click)="sortBy('duration')">Fahrtdauer</th>
+          <th (click)="sortBy('price')">Zahlung</th>
+          <th *ngIf="user.role==UserRole.DRIVER" (click)="sortBy('customer')">Kunde</th>
+          <th *ngIf="user.role==UserRole.DRIVER" (click)="sortBy('usernameC')">Nutzername</th>
+          <th (click)="sortBy('ratingC')">Kunden-Rating</th>
+          <th *ngIf="user.role==UserRole.CUSTOMER" (click)="sortBy('driver')">Fahrer</th>
+          <th *ngIf="user.role==UserRole.CUSTOMER" (click)="sortBy('usernameD')">Nutzername</th>
+          <th (click)="sortBy('ratingD')">Fahrer-Rating</th>
+        </tr>
+      </table>
+    </div>
+    <div class="table-content">
+      <table class="table-group">
+        <tbody>
+        <tr *ngFor="let drive of history">
+          <td>{{ drive.id }}</td>
+          <td>{{ drive.date.toLocaleDateString() }}</td>
+          <td>{{ drive.time }}</td>
+          <td>{{ drive.distance }}km</td>
+          <td>{{ drive.duration }}min</td>
+          <td>EUR {{ drive.price }}</td>
+          <td *ngIf="user.role==UserRole.DRIVER">{{ drive.customer }}</td>
+          <td *ngIf="user.role==UserRole.DRIVER">{{ drive.usernameC }}</td>
+          <td>{{ drive.ratingC }}/5</td>
+          <td *ngIf="user.role==UserRole.CUSTOMER">{{ drive.driver }}</td>
+          <td *ngIf="user.role==UserRole.CUSTOMER">{{ drive.usernameD }}</td>
+          <td>{{ drive.ratingD }}/5</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
 </div>

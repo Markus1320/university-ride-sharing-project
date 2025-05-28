@@ -1,7 +1,126 @@
 .profile-wrapper {
   display: flex;
   justify-content: center;
-  margin-top: 40px;
+  margin-top: 100px;
+}
+
+.history-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  padding: 15px 30px 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin-left: 40px;
+  max-height: 575px;
+  overflow-y: auto;"
+}
+
+.table-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  background-color: #ffffff;
+  width: 1200px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.table-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  background-color: #ffffff;
+  width: 1215px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  overflow-y: auto;
+}
+
+.table-group {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+}
+
+th {
+  height: 30px;
+  width: 80px;
+  font-weight: 500;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+th:hover {
+  background-color:  #f0f0f0;
+}
+
+td {
+  height: 25px;
+  width: 90px;
+  color: #555;
+  border-bottom: 1px solid #eee;
+  padding: 5px;
+}
+
+button {
+  height: 40px;
+  width: 150px;
+  color: #333;
+  background-color: white;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.buttonclass:hover {
+  cursor: pointer;
+  background-color: #f0f0f0;
+}
+
+button.hover-enabled:hover {
+  cursor: pointer;
+  background-color: #f0f0f0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+input {
+  height: 35px;
+  width: 250px;
+  font-family: 'Arial', sans-serif;
+  font-size: large;
+  border-radius: 5px;
+  border: 2px solid #f0f0f0;
+  margin-bottom: 10px;
+}
+
+.text-approval {
+  color: green;
+  margin-top: 25px;
+}
+.text-danger {
+  color: red;
+  margin-top: 25px;
+}
+
+h2 {
+  margin-bottom: 25px;
+}
+
+h4 {
+  margin-bottom: 10px;
 }
 
 .profile-card {
@@ -12,6 +131,7 @@
   width: 400px;
   text-align: center;
   font-family: Arial, sans-serif;
+  max-height: 575px;
 }
 
 .profile-image {
