@@ -1,6 +1,6 @@
 import {AfterViewInit, Component, Input} from '@angular/core';
 import * as leaflet from 'leaflet';
-import {Feature, Point} from 'geojson';
+import {Feature, LineString, Point, Position} from 'geojson';
 
 @Component({
   selector: 'app-map',
@@ -10,7 +10,9 @@ import {Feature, Point} from 'geojson';
 })
 export class MapComponent implements AfterViewInit{
   private markerIcon! : leaflet.Icon;
-  private map! : leaflet.Map;
+  protected map! : leaflet.Map;
+  protected isRouteShown: boolean = false;
+  protected routeCoords! : Position[];
 
   private routeLayer! : leaflet.GeoJSON;
 
@@ -67,9 +69,15 @@ export class MapComponent implements AfterViewInit{
 
   showRoute(routeJson : any)
   {
+    this.isRouteShown = false;
+
     let waypoints : {name: string, coordinates: [number, number]}[] = [];
     this.routeLayer = leaflet.geoJson(routeJson, {
       onEachFeature: (feature : Feature, layer : any) => {
+        if (feature.geometry.type === 'LineString') {
+          this.routeCoords = (feature.geometry as LineString).coordinates;
+          return;
+        }
         if (feature.geometry.type != 'Point') return;
 
         let name = feature.properties != null && feature.properties['label'] != undefined ?
@@ -112,5 +120,7 @@ export class MapComponent implements AfterViewInit{
 
       marker.addTo(this.routeLayer);
     }
+
+    this.isRouteShown = true;
   }
 }

@@ -1,0 +1,17 @@
+.map-sim-container {
+  display:flex;
+  flex-direction:column;
+  flex-grow: 1;
+  gap:10px;
+  height: 100%;
+}
+
+.map-container {
+  height: 100%;
+  border: 3px solid #436cbf;
+}
+
+#map {
+  height: 100%;
+  display: flex;
+}

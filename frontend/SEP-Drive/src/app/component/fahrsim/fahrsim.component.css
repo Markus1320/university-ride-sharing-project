@@ -1,0 +1,15 @@
+.sim-toolbar{
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+}
+
+.sim-button-img {
+  width:50px;
+  height:50px;
+}
+
+.sim-button-img-greyedout {
+    opacity: 0.4;
+    filter: alpha(opacity=40);
+}
