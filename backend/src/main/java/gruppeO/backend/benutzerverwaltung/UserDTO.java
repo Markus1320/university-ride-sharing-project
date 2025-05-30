@@ -1,5 +1,6 @@
 package gruppeO.backend.benutzerverwaltung;
 
+import gruppeO.backend.Account.Account;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 
 import java.time.LocalDate;
@@ -19,6 +20,7 @@ public class UserDTO {
     private double rating;
     private int totalRides;
     private CarClass carClass;
+    private Account account;
 
     //Leerer Konstruktor für toDTO Methode
     public UserDTO() {}
@@ -35,6 +37,7 @@ public class UserDTO {
         this.rating = user.getRating();
         this.totalRides = user.getTotalRides();
         this.carClass = user.getCarClass();
+        this.account = user.getAccount();
     }
 
     //Getter und Setter
@@ -121,6 +124,14 @@ public class UserDTO {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Account getAccount() {
+        return account;
+    }
+
+    public void setAccount(Account account) {
+        this.account = account;
     }
 
 }

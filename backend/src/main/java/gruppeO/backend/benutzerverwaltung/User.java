@@ -1,6 +1,7 @@
 package gruppeO.backend.benutzerverwaltung;
 
 
+import gruppeO.backend.Account.Account;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import jakarta.persistence.*;
 
@@ -37,6 +38,9 @@ public class User {
     @Lob
     private String profilePictureFile;
 
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private Account account;
+
     public User() {}
 
     public User(String username, String email, String password, String firstName, String lastName, LocalDate birthDate, Role role,String profilePictureFile, boolean otpVerified, LocalDateTime lastVerificationDate) {
@@ -52,7 +56,7 @@ public class User {
         this.lastVerificationDate = lastVerificationDate;
     }
 
-    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureFile, double rating, int totalRides, double totalRatings, CarClass carClass) {
+    public User(String username, String email, String firstName, String lastName, Role role, LocalDate birthDate, String profilePictureFile, double rating, int totalRides, double totalRatings, CarClass carClass, Account account) {
         this.username = username;
         this.email = email;
         this.firstName = firstName;
@@ -64,6 +68,7 @@ public class User {
         this.totalRides = totalRides;
         this.totalRatings = totalRatings;
         this.carClass = carClass;
+        this.account = account;
     }
 
     public Long getId() {
@@ -169,5 +174,13 @@ public class User {
     }
     public void setLastVerificationDate(LocalDateTime lastVerificationDate) {
         this.lastVerificationDate = lastVerificationDate;
+    }
+
+    public Account getAccount() {
+        return account;
+    }
+
+    public void setAccount(Account account) {
+        this.account = account;
     }
 }

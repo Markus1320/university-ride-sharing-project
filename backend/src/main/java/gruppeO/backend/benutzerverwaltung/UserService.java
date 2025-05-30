@@ -96,6 +96,7 @@ public class UserService {
         dto.setTotalRides(user.getTotalRides());
         dto.setCarClass(user.getCarClass());
         dto.setId(user.getId());
+        dto.setAccount(user.getAccount());
         return dto;
     }
 
