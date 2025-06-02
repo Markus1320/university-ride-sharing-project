@@ -3,6 +3,7 @@ package gruppeO.backend.benutzerverwaltung;
 import gruppeO.backend.Account.Account;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 //DTO, Data Transfer Objects: Zur datenübergabe zwischen Schichten
@@ -20,7 +21,7 @@ public class UserDTO {
     private double rating;
     private int totalRides;
     private CarClass carClass;
-    private Account account;
+    private String balance;
 
     //Leerer Konstruktor für toDTO Methode
     public UserDTO() {}
@@ -37,7 +38,8 @@ public class UserDTO {
         this.rating = user.getRating();
         this.totalRides = user.getTotalRides();
         this.carClass = user.getCarClass();
-        this.account = user.getAccount();
+       // this.balance = user.getAccount().getBalance(); //getFormattedBalance();
+        this.balance = user.getAccount().getFormattedBalance();
     }
 
     //Getter und Setter
@@ -126,12 +128,12 @@ public class UserDTO {
         this.id = id;
     }
 
-    public Account getAccount() {
-        return account;
+    public String getBalance() {
+        return balance;
     }
 
-    public void setAccount(Account account) {
-        this.account = account;
+    public void setBalance(String balance) {
+        this.balance = balance;
     }
 
 }

@@ -14,6 +14,11 @@ public class AccountService {
         this.accountRepository = accountRepository;
     }
 
+    //Account erstellen
+    public Account createAccount(Account account) {
+        return accountRepository.save(account);
+    }
+
 
     //Geld einzahlen
     @Transactional

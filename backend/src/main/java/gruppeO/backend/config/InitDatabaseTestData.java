@@ -1,6 +1,8 @@
 
 package gruppeO.backend.config;
 
+import gruppeO.backend.Account.Account;
+import gruppeO.backend.Account.AccountRepository;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import gruppeO.backend.benutzerverwaltung.UserService;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
@@ -11,6 +13,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.boot.CommandLineRunner;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -26,7 +29,7 @@ public class InitDatabaseTestData {
     }
 
     @Bean
-    CommandLineRunner initDatabase(UserRepository repo) {
+    CommandLineRunner initDatabase(UserRepository repo, UserRepository userRepository, AccountRepository accountRepository) {
         return args -> {
             if (userservice.getUserByUsername("Max").isEmpty())
                 repo.save(new User("Max", "max.sepdrive@gmail.com", passwordEncoder.encode("1234"), "Max", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true, LocalDateTime.now()));
@@ -52,6 +55,31 @@ public class InitDatabaseTestData {
                 newUser.setTotalRides(42);
                 newUser.setProfilePictureFile("");
                 repo.save(newUser);
+            }
+
+            if (userservice.getUserByUsername("Lana").isEmpty()) {
+
+                User newUser = new User();
+                newUser.setUsername("Lana");
+                newUser.setPassword(passwordEncoder.encode("mandarine"));
+                newUser.setEmail("lana-sep@gmail.de");
+                newUser.setFirstName("Lana");
+                newUser.setLastName("Mustermann");
+                newUser.setBirthDate(LocalDate.parse("2003-03-04"));
+                newUser.setRole(Role.DRIVER);
+                newUser.setCarClass(CarClass.DELUXE);
+                newUser.setRating(3);
+                newUser.setTotalRides(42);
+                newUser.setProfilePictureFile("");
+
+                // Account anlegen und mit User verknüpfen
+                Account account = new Account();
+                account.setBalance(new BigDecimal(200));
+                account.setUser(newUser);
+                newUser.setAccount(account);
+
+                // Jetzt nur den User speichern – dank Cascade wird auch Account gespeichert
+                userRepository.save(newUser);
             }
         };
     }
