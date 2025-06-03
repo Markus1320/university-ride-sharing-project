@@ -21,7 +21,9 @@ public class UserService {
     private final CustomerService customerService;
     private final DriverService driverService;
 
-    public UserService(UserRepository userRepository, CustomerService customerService, DriverService driverService) {
+    public UserService(UserRepository userRepository,
+                       CustomerService customerService,
+                       DriverService driverService) {
         this.userRepository = userRepository;
         this.customerService = customerService;
         this.driverService = driverService;
