@@ -5,8 +5,7 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.text.NumberFormat;
-import java.util.Locale;
+
 
 @Entity
 public class Account {
@@ -64,11 +63,6 @@ public class Account {
 
     public BigDecimal getBalance() {
         return balance;
-    }
-
-    public String getFormattedBalance() {
-        NumberFormat formatting = NumberFormat.getCurrencyInstance(Locale.GERMANY);
-        return formatting.format(balance);
     }
 
     public void setBalance(BigDecimal balance) {

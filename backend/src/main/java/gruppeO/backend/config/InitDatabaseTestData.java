@@ -31,15 +31,77 @@ public class InitDatabaseTestData {
     @Bean
     CommandLineRunner initDatabase(UserRepository repo, UserRepository userRepository, AccountRepository accountRepository) {
         return args -> {
-            if (userservice.getUserByUsername("Max").isEmpty())
-                repo.save(new User("Max", "max.sepdrive@gmail.com", passwordEncoder.encode("1234"), "Max", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true, LocalDateTime.now()));
+            if (userservice.getUserByUsername("Max").isEmpty()) {
 
-            if (userservice.getUserByUsername("Anna").isEmpty())
-                repo.save(new User("Anna", "Anna@example.com", passwordEncoder.encode("apfel"), "Anna", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true, LocalDateTime.now()));
+                User newUser = new User();
+                newUser.setUsername("Max");
+                newUser.setPassword(passwordEncoder.encode("1234"));
+                newUser.setEmail("max.sepdrivep@gmail.de");
+                newUser.setFirstName("Max");
+                newUser.setLastName("Mustermann");
+                newUser.setBirthDate(LocalDate.parse("1999-04-20"));
+                newUser.setRole(Role.CUSTOMER);
+                newUser.setRating(3);
+                newUser.setTotalRides(42);
+                newUser.setProfilePictureFile("");
+                newUser.setOtpVerified(true);
+                newUser.setLastVerificationDate(LocalDateTime.now());
 
-            if (userservice.getUserByUsername("Jack").isEmpty())
-                repo.save(new User("Jack", "jack@example.com", passwordEncoder.encode("traube"), "Jack", "Mustermann", LocalDate.now(), Role.CUSTOMER, "", true, LocalDateTime.now()));
+                Account account = new Account();
+                account.setBalance(new BigDecimal(200));
+                account.setUser(newUser);
+                newUser.setAccount(account);
 
+                userRepository.save(newUser);
+            }
+
+            if (userservice.getUserByUsername("Anna").isEmpty()) {
+
+                User newUser = new User();
+                newUser.setUsername("Anna");
+                newUser.setPassword(passwordEncoder.encode("apfel"));
+                newUser.setEmail("Anna@example.com");
+                newUser.setFirstName("Anna");
+                newUser.setLastName("Mustermann");
+                newUser.setBirthDate(LocalDate.parse("1990-09-10"));
+                newUser.setRole(Role.CUSTOMER);
+                newUser.setRating(3);
+                newUser.setTotalRides(20);
+                newUser.setProfilePictureFile("");
+                newUser.setOtpVerified(true);
+                newUser.setLastVerificationDate(LocalDateTime.now());
+
+                Account account = new Account();
+                account.setBalance(new BigDecimal(20));
+                account.setUser(newUser);
+                newUser.setAccount(account);
+
+                userRepository.save(newUser);
+            }
+
+            if (userservice.getUserByUsername("Jack").isEmpty()) {
+
+                User newUser = new User();
+                newUser.setUsername("Jack");
+                newUser.setPassword(passwordEncoder.encode("traube"));
+                newUser.setEmail("jack@example.com");
+                newUser.setFirstName("Jack");
+                newUser.setLastName("Mustermann");
+                newUser.setBirthDate(LocalDate.parse("1995-03-26"));
+                newUser.setRole(Role.CUSTOMER);
+                newUser.setRating(3);
+                newUser.setTotalRides(42);
+                newUser.setProfilePictureFile("");
+                newUser.setOtpVerified(true);
+                newUser.setLastVerificationDate(LocalDateTime.now());
+
+                Account account = new Account();
+                account.setBalance(new BigDecimal(100));
+                account.setUser(newUser);
+                newUser.setAccount(account);
+
+                userRepository.save(newUser);
+            }
 
             if (userservice.getUserByUsername("Lisa").isEmpty()) {
                 User newUser = new User();
@@ -54,6 +116,12 @@ public class InitDatabaseTestData {
                 newUser.setRating(3);
                 newUser.setTotalRides(42);
                 newUser.setProfilePictureFile("");
+
+                Account account = new Account();
+                account.setBalance(new BigDecimal(100));
+                account.setUser(newUser);
+                newUser.setAccount(account);
+
                 repo.save(newUser);
             }
 

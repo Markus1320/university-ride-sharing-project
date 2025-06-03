@@ -21,7 +21,7 @@ public class UserDTO {
     private double rating;
     private int totalRides;
     private CarClass carClass;
-    private String balance;
+    private BigDecimal balance;
 
     //Leerer Konstruktor für toDTO Methode
     public UserDTO() {}
@@ -39,7 +39,7 @@ public class UserDTO {
         this.totalRides = user.getTotalRides();
         this.carClass = user.getCarClass();
        // this.balance = user.getAccount().getBalance(); //getFormattedBalance();
-        // this.balance = user.getAccount().getFormattedBalance();
+        this.balance = user.getAccount().getBalance();
     }
 
     //Getter und Setter
@@ -128,11 +128,11 @@ public class UserDTO {
         this.id = id;
     }
 
-    public String getBalance() {
+    public BigDecimal getBalance() {
         return balance;
     }
 
-    public void setBalance(String balance) {
+    public void setBalance(BigDecimal balance) {
         this.balance = balance;
     }
 
