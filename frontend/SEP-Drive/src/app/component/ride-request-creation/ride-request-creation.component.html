@@ -1,7 +1,7 @@
 <div class="ride-request-creation-container">
   <label>Start</label>
   <select
-    class="ride-request-creation-input-field"
+    class="input-field"
     [(ngModel)]="currentStartSelectionOption"
     (change)="checkStart()">
     <option *ngFor="let option of getStartOptions()" [textContent]="option"></option>
@@ -9,12 +9,12 @@
 
   <!-- Start - Adresse Input -->
   <app-address-input *ngIf="currentStartSelectionOption == PointSelectionOption.address"
-                     class="ride-request-point-input"
+                     class="input-field"
                      [address]="startAddress" (focusout)="checkStart()"/>
 
   <!-- Start - POI Input -->
   <div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.poi">
-    <input class="ride-request-creation-input-field" (change)="checkStart()" [(ngModel)]="currentStartPoi"
+    <input class="input-field" (change)="checkStart()" [(ngModel)]="currentStartPoi"
            list="ride-request-creation-start-poi-list"/>
     <datalist id="ride-request-creation-start-poi-list">
       <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
@@ -23,12 +23,12 @@
 
   <!-- Start - Koordinaten Input -->
   <div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.coordinates">
-    <input [(ngModel)]="rideRequest.start[0]" (focusout)="checkStart()" type="number"/>
-    <input [(ngModel)]="rideRequest.start[1]" (focusout)="checkStart()" type="number"/>
+    <input class="input-field" [(ngModel)]="rideRequest.start[0]" (focusout)="checkStart()" type="number"/>
+    <input class="input-field" [(ngModel)]="rideRequest.start[1]" (focusout)="checkStart()" type="number"/>
   </div>
 
   <label>Ende</label>
-  <select class="ride-request-creation-input-field" [(ngModel)]="currentEndSelectionOption"
+  <select class="input-field" [(ngModel)]="currentEndSelectionOption"
     (change)="checkEnd()">
     <option *ngFor="let option of getEndOptions()" [textContent]="option"></option>
   </select>
@@ -40,7 +40,7 @@
 
   <!-- End - POI Input -->
   <div class="ride-request-point-input" *ngIf="currentEndSelectionOption == PointSelectionOption.poi">
-    <input class="ride-request-creation-input-field" (change)="checkEnd()" [(ngModel)]="currentEndPoi" list="ride-request-creation-end-poi-list"/>
+    <input class="input-field" (change)="checkEnd()" [(ngModel)]="currentEndPoi" list="ride-request-creation-end-poi-list"/>
     <datalist id="ride-request-creation-end-poi-list">
       <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
     </datalist>
@@ -48,16 +48,16 @@
 
   <!-- End - Koordinaten Input -->
   <div class="ride-request-point-input" *ngIf="currentEndSelectionOption == PointSelectionOption.coordinates">
-    <input [(ngModel)]="rideRequest.end[0]" (focusout)="checkEnd()" type="number"/>
-    <input [(ngModel)]="rideRequest.end[1]" (focusout)="checkEnd()" type="number"/>
+    <input class="input-field" [(ngModel)]="rideRequest.end[0]" (focusout)="checkEnd()" type="number"/>
+    <input class="input-field" [(ngModel)]="rideRequest.end[1]" (focusout)="checkEnd()" type="number"/>
   </div>
 
   <label>Fahrzeugklasse</label>
-  <select class="ride-request-creation-input-field" [(ngModel)]="rideRequest.carClass">
+  <select class="input-field" [(ngModel)]="rideRequest.carClass">
     <option *ngFor="let carClass of getCarClasses()" [textContent]="carClass"></option>
   </select>
 
-  <button class="ride-request-creation-input-field ride-request-creation-button" type="button" (click)="onCreateButtonClicked()" style="margin-top: 10px"
+  <button class="input-field ride-request-creation-button" type="button" (click)="onCreateButtonClicked()" style="margin-top: 10px"
     [disabled]="!hasRoute || !hasValidStart || !hasValidEnd">
     Fahranfrage erstellen</button>
 
