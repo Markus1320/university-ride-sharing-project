@@ -1,0 +1,19 @@
+.ride-request-selection {
+  display: flex;
+  flex-direction: row;
+}
+
+.ride-request-selection-left-panel {
+  width: 350px;
+}
+
+.ride-request-selection-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.ride-request-selection-table td, th {
+  border: 1px solid #aaaaaa;
+  text-align: left;
+  padding: 8px;
+}

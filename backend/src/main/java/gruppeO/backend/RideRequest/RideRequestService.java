@@ -106,4 +106,8 @@ public class RideRequestService {
             throw new IllegalStateException("Keine aktive Fahranfrage vorhanden.");//neu
         }
     }
+    public Optional<RideRequest> getById(Long id) {
+        return repository.findById(id);
+    }
+
 }

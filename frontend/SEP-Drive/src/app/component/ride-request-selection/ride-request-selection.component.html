@@ -1,0 +1,43 @@
+<div class="ride-request-selection">
+
+  <div class="ride-request-selection-left-panel">
+
+    <label>Start</label>
+    <select
+      class="ride-request-creation-input-field" [(ngModel)]="currentStartSelectionOption" (change)="updateStart()">
+      <option *ngFor="let option of getStartOptions()" [textContent]="option"></option>
+    </select>
+
+    <!-- Adresse Input -->
+    <app-address-input *ngIf="currentStartSelectionOption == PointSelectionOption.address"
+                       class="ride-request-point-input" [address]="startAddress" (focusout)="updateStart()"/>
+
+    <!-- Start - POI Input -->
+    <div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.poi">
+      <input class="ride-request-creation-input-field" (change)="updateStart()" [(ngModel)]="currentStartPoi"
+             list="ride-request-creation-start-poi-list"/>
+      <datalist id="ride-request-creation-start-poi-list">
+        <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
+      </datalist>
+    </div>
+    <!-- Start - Koordinaten Input -->
+<div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.coordinates">
+  <input [(ngModel)]="coordinates[0]" (focusout)="updateStart()" type="number"/>
+  <input [(ngModel)]="coordinates[1]" (focusout)="updateStart()" type="number"/>
+</div>
+
+  </div>
+
+  <table class="ride-request-selection-table">
+    <tr>
+      <th>Start</th>
+      <th>Ende</th>
+      <th>Auto-Klasse</th>
+    </tr>
+    <tr *ngFor="let rideRequest of rideRequests">
+      <td [textContent]="rideRequest.start"></td>
+      <td [textContent]="rideRequest.end"></td>
+      <td [textContent]="rideRequest.carClass"></td>
+    </tr>
+</table>
+</div>
