@@ -33,7 +33,8 @@ export class RideRequestCreationComponent implements OnInit{
 
   errorMsg : string = '';
 
-  @Input() hasRoute : boolean = false;
+  currentRoute : any = null;
+  hasRoute : boolean = false;
   routeChanged = output<RouteChangedEvent>();
 
   rideRequestCreated = output<void>();
@@ -176,9 +177,23 @@ export class RideRequestCreationComponent implements OnInit{
 
   checkRoute()
   {
-    if(!this.hasValidStart || !this.hasValidEnd) return;
+    if(!this.hasValidStart || !this.hasValidEnd) {
+      this.currentRoute = null;
+      this.hasRoute = false;
+      return;
+    }
 
-    this.routeChanged.emit(new RouteChangedEvent(this.rideRequest.start, this.rideRequest.end));
+    this.routeService.getRoute(this.rideRequest.start, this.rideRequest.end)
+      .subscribe({
+        next: (route) => {
+          this.currentRoute = route;
+          this.hasRoute = true;
+        },
+        error: (error : HttpErrorResponse) => {
+          this.hasRoute = false;
+          this.currentRoute = null;
+        }
+      });
   }
 
   getStartOptions()

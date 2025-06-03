@@ -69,7 +69,11 @@ export class MapComponent implements AfterViewInit{
 
   showRoute(routeJson : any)
   {
-    this.isRouteShown = false;
+    if(routeJson == null) {
+      this.routeLayer.removeLayer(this.routeLayer);
+      this.isRouteShown = false;
+      return;
+    }
 
     let waypoints : {name: string, coordinates: [number, number]}[] = [];
     this.routeLayer = leaflet.geoJson(routeJson, {

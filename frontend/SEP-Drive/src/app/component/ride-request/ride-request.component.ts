@@ -4,6 +4,15 @@ import {RideRequestServiceService} from "../../service/ride-request-service.serv
 import {RideRequest} from "../../model/RideRequest";
 import {RouteChangedEvent} from "../../event/RouteChangedEvent";
 import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
+import {UserServiceService} from "../../service/user-service.service";
+import {User} from "../../model/User";
+import {UserRole} from "../../model/UserRole";
+
+enum State {
+  CREATION,
+  ACTIVE,
+  SELECTION
+}
 
 @Component({
   selector: 'app-ride-request',
@@ -15,10 +24,12 @@ export class RideRequestComponent implements OnInit{
   hasActive : boolean = false;
   rideRequest : RideRequest = new RideRequest();
   hasRoute : boolean = false;
+  currentState : State = State.CREATION;
 
   currentRoute : any = null;
 
-  constructor(private routeService : RouteServiceService, private rideRequestService : RideRequestServiceService) {
+  constructor(private routeService : RouteServiceService, private rideRequestService : RideRequestServiceService,
+              private userService : UserServiceService) {
   }
 
   ngOnInit() {
@@ -29,27 +40,41 @@ export class RideRequestComponent implements OnInit{
   checkActive(){
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
+    const id = sessionStorage.getItem("id") as number | null;
 
-    if(!username || !password){
+    if(!username || !password || !id){
+      this.currentState = State.CREATION;
       this.hasActive = false;
       return;
     }
 
-    this.rideRequestService.getActive(username, password).subscribe({
-      next: (rideRequest) => {
-        console.log(rideRequest);
-        if(rideRequest.isActive) {
-          this.hasActive = true;
-          this.rideRequest = rideRequest;
-          this.onRouteChanged(new RouteChangedEvent(this.rideRequest.start, this.rideRequest.end));
-        }
-        else {
-          this.hasActive = false;
-          this.routeService.getTestRoute().subscribe((route) => this.currentRoute = route);
-        }
+    this.userService.getUser(username, password, id).subscribe({
+      next: (user : User) => {
+        this.rideRequestService.getActive(username, password).subscribe({
+          next: (rideRequest) => {
+            console.log(rideRequest);
+            if(rideRequest.isActive) {
+              this.hasActive = true;
+              this.currentState = State.ACTIVE;
+              this.rideRequest = rideRequest;
+              this.onRouteChanged(new RouteChangedEvent(this.rideRequest.start, this.rideRequest.end));
+            }
+            else {
+              this.hasActive = false;
+              this.currentState = user.role == UserRole.CUSTOMER ? State.CREATION : State.SELECTION;
+              this.routeService.getTestRoute().subscribe((route) => this.currentRoute = route);
+            }
+          },
+          error: (error : HttpErrorResponse) => {
+            console.log(error.error);
+            this.currentRoute = user.role == UserRole.CUSTOMER ? State.CREATION : State.SELECTION;
+          }
+        });
       },
-      error: (error : HttpErrorResponse) => console.log(error.error)
+      error: () => this.currentState = State.CREATION
     });
+
+
   }
 
   onRouteChanged(routeChanged : RouteChangedEvent){
@@ -64,4 +89,6 @@ export class RideRequestComponent implements OnInit{
         }
       });
   }
+
+  protected readonly State = State;
 }

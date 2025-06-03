@@ -19,7 +19,40 @@ export class RouteServiceService {
 
   public getRoute(start : [number, number], end : [number, number]): Observable<any>
   {
-    return this.getTestRoute();
+
+    const url = "https://api.openrouteservice.org/v2/directions/driving-car/geojson";
+
+    const header = new HttpHeaders({
+      'Authorization': this.apiKey,
+      'Content-Type': 'application/json'
+    });
+
+    const body = {
+      coordinates: [
+        start,
+        end
+      ]
+    };
+
+    return this.http.post(url, body, { headers: header, responseType: 'json'})
+      .pipe(map((route : any) => {
+        route.features.push({
+          type: 'Feature',
+          geometry: {
+            type: 'Point',
+            coordinates: start,
+          }
+        });
+        route.features.push({
+          type: 'Feature',
+          geometry: {
+            type: 'Point',
+            coordinates: end,
+          }
+        });
+
+        return route;
+      }));
   }
 
   public getAddressCoordinates(address : Address): Observable<any>
