@@ -1,5 +1,6 @@
 package gruppeO.backend.RideRequest;
 import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -50,7 +51,8 @@ public class RideRequestController {
 
             if (user.isPresent()) {
                User userRideRequest = user.get();
-               RideRequestDTO rideRequestDTO =rideRequestService.activeRideRequest(userRideRequest);
+              UserDTO userRideRequestDto= userservice.toDTO(userRideRequest);
+               RideRequestDTO rideRequestDTO =rideRequestService.activeRideRequest(userRideRequestDto);
               if (rideRequestDTO!=null) {
                   return new ResponseEntity<>(rideRequestDTO, HttpStatus.OK);
               }

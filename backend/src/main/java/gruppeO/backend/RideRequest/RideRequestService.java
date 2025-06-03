@@ -2,6 +2,7 @@ package gruppeO.backend.RideRequest;
 
 import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -76,7 +77,7 @@ public class RideRequestService {
 
     //aktive Fahranfrage prüfen
 
-    public RideRequestDTO activeRideRequest(User user) {
+    public RideRequestDTO activeRideRequest(UserDTO user) {
         Optional<RideRequest> exists = repository.findByUserAndActive(user.getId());
         if (exists.isPresent()) {
             RideRequest activeRideRequest = exists.get();

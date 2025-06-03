@@ -1,6 +1,7 @@
 package gruppeO.backend.RideRequest;
 
 import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 
 public class RideRequestDTO {
@@ -8,7 +9,7 @@ public class RideRequestDTO {
     private double [] endDTO= new double[2];
     private boolean active;
     private CarClass carClassDTO;
-    private User userDTO;
+    private UserDTO userDTO;
     private RideRequestStatus status;
 
     public double[] getStartDTO() {
@@ -44,11 +45,11 @@ public class RideRequestDTO {
 
     }
 
-    public User getUserDTO() {
+    public UserDTO getUserDTO() {
         return userDTO;
     }
 
-    public void setUserDTO(User userDTO) {
+    public void setUserDTO(UserDTO userDTO) {
         this.userDTO = userDTO;
     }
 
@@ -62,7 +63,7 @@ public class RideRequestDTO {
 
     public RideRequestDTO() {
     }
-    public RideRequestDTO(double [] startDTO, double [] endDTO,boolean active, CarClass carClassDTO, User userDTO,RideRequestStatus status) {
+    public RideRequestDTO(double [] startDTO, double [] endDTO,boolean active, CarClass carClassDTO, UserDTO userDTO,RideRequestStatus status) {
         this.startDTO = startDTO;
         this.endDTO = endDTO;
         this.active = active;
