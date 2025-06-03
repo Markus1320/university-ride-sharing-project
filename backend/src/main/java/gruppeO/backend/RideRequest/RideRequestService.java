@@ -36,6 +36,7 @@ public class RideRequestService {
         newRideRequest.setEndLat(rideRequest.getEndDTO()[0]);
         newRideRequest.setEndLng(rideRequest.getEndDTO()[1]);
         newRideRequest.setCarClass(rideRequest.getCarClassDTO());
+        newRideRequest.setStatus(RideRequestStatus.AKTIV);
         newRideRequest.setActive(true);
         newRideRequest.setUser(user);
         //specihern der Fahranfrage
@@ -84,7 +85,8 @@ public class RideRequestService {
                     new double[]{activeRideRequest.getStartLat(), activeRideRequest.getStartLng()},
                     new double[]{activeRideRequest.getEndLat(), activeRideRequest.getEndLng()},
                    activeRideRequest.isActive(),
-                     activeRideRequest.getCarClass()
+                     activeRideRequest.getCarClass(),user,
+                            activeRideRequest.getStatus()
             );
             return activeRideRequestDTO;
         }

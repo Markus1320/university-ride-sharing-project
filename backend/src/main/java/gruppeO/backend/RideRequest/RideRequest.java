@@ -22,6 +22,8 @@ public class RideRequest {
     //Autoklasse
     @Enumerated(EnumType.STRING)
     private CarClass carClass;
+    @Enumerated(EnumType.STRING)
+    private RideRequestStatus status;
 
     //aktiv
     private boolean active;
@@ -94,6 +96,14 @@ public class RideRequest {
         this.carClass = carClass;
     }
 
+    public RideRequestStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(RideRequestStatus status) {
+        this.status = status;
+    }
+
     public boolean isActive() {
         return active;
     }
@@ -109,4 +119,7 @@ public class RideRequest {
     public void setUser(User user) {
         this.user = user;
     }
-}
+
+
+    }
+
