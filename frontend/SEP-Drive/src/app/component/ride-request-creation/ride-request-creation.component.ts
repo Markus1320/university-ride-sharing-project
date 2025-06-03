@@ -6,20 +6,8 @@ import {RideRequestServiceService} from "../../service/ride-request-service.serv
 import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {RideRequest} from "../../model/RideRequest";
 import {RouteChangedEvent} from "../../event/RouteChangedEvent";
-
-enum PointSelectionOption
-{
-  currentPosition =  'Aktueller Standort',
-  address = 'Adresse',
-  poi = 'Point of Interest',
-  coordinates = 'Koordinaten'
-}
-
-class PointOfInterest
-{
-  public name : string = '';
-  public coordinates : [number, number] = [0, 0];
-}
+import {PointSelectionOption} from "../../model/PointSelectionOption"
+import {PointOfInterest} from "../../model/PointOfInterest";
 
 @Component({
   selector: 'app-ride-request-creation',
