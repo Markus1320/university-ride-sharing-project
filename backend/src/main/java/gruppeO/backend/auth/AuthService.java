@@ -1,6 +1,8 @@
 package gruppeO.backend.auth;
 import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
+import gruppeO.backend.benutzerverwaltung.UserService;
 import gruppeO.backend.email.EmailService;
 import gruppeO.backend.util.OtpUtil;
 import org.springframework.http.ResponseEntity;
@@ -17,14 +19,16 @@ public class AuthService {
     private final UserRepository userRepository;
     private final EmailService emailService;
     private final OtpUtil otpUtil;
+    private final UserService userService;
 
-    public AuthService(UserRepository userRepository, EmailService emailService, OtpUtil otpUtil) {
+    public AuthService(UserRepository userRepository, EmailService emailService, OtpUtil otpUtil, UserService userService) {
         this.userRepository = userRepository;
         this.emailService = emailService;
         this.otpUtil = otpUtil;
+        this.userService = userService;
     }
 
-    public ResponseEntity<User> login(String username, String password) {
+    public ResponseEntity<UserDTO> login(String username, String password) {
         Optional<User> userOpt = userRepository.findByUsername(username);
         if (userOpt.isEmpty()) {
             //null wegen long als rückgabetyp
@@ -46,7 +50,7 @@ public class AuthService {
 
         emailService.sendOtpEmail(user.getEmail(), otp);
         //User wird nach dem login übergeben
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(userService.toDTO(user));
     }
     public ResponseEntity<String> logout(Principal principal) {
         if (principal == null) {

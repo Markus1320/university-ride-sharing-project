@@ -83,7 +83,7 @@ public class UserService {
     //erstellt ein neues UserDTO-Objekt (new UserDTO()),
     //kopiert dann ausgewählte Felder aus dem User-Objekt,
     //und gibt das DTO zurück.
-    private UserDTO toDTO(User user) {
+    public UserDTO toDTO(User user) {
         UserDTO dto = new UserDTO();
         dto.setUsername(user.getUsername());
         dto.setRole(user.getRole());

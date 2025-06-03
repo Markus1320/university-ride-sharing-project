@@ -38,7 +38,6 @@ public class UserDTO {
         this.rating = user.getRating();
         this.totalRides = user.getTotalRides();
         this.carClass = user.getCarClass();
-       // this.balance = user.getAccount().getBalance(); //getFormattedBalance();
         this.balance = user.getAccount().getBalance();
     }
 
