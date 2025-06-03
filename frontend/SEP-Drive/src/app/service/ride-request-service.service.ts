@@ -5,6 +5,7 @@ import {backendUrl} from "../../environments/environment"
 import {getAuthenticationHeader} from "./HeaderHelper";
 import {map, Observable, of} from "rxjs";
 import {RideRequest} from "../model/RideRequest";
+import {parseUser} from "./UserHelper";
 
 @Injectable({
   providedIn: 'root'
@@ -56,12 +57,14 @@ export class RideRequestServiceService {
 
   parseRideRequest(rideRequestJSON : any) : RideRequest{
     let rideRequest = new RideRequest();
+    console.log(rideRequestJSON);
 
     if(rideRequestJSON == null) return rideRequest;
 
     rideRequest.start = rideRequestJSON.startDTO;
     rideRequest.end = rideRequestJSON.endDTO;
     rideRequest.isActive = rideRequestJSON.active;
+    rideRequest.user = parseUser(rideRequestJSON.userDTO);
 
     if(!rideRequest.isActive) return rideRequest;
     const carClassString = rideRequestJSON.carClassDTO.toString();

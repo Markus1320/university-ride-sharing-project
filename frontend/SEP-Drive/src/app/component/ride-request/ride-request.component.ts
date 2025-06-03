@@ -48,7 +48,7 @@ export class RideRequestComponent implements OnInit{
           this.routeService.getTestRoute().subscribe((route) => this.currentRoute = route);
         }
       },
-      error: (error : HttpErrorResponse) => console.log(error.status)
+      error: (error : HttpErrorResponse) => console.log(error.error)
     });
   }
 

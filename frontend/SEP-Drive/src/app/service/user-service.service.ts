@@ -2,10 +2,9 @@ import {Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {map, Observable} from "rxjs";
 import {User} from "../model/User";
-import {UserRole} from "../model/UserRole";
 import {backendUrl} from "../../environments/environment"
-import {CarClass} from "../model/CarClass";
 import {getAuthenticationHeader} from "./HeaderHelper";
+import { parseUser }  from "./UserHelper";
 
 @Injectable({
   providedIn: 'root'
@@ -19,7 +18,7 @@ export class UserServiceService {
 //Frage Benutzer mit gegebener ID aus dem backend ab
   public getUser(username: string, password: string, id : number) : Observable<User>{
     return this.http.get(backendUrl + "/api/users/" + id, {headers: getAuthenticationHeader(username, password)}).pipe(map((userJSON : any) => {
-        return this.parseUser(userJSON);
+        return parseUser(userJSON);
       }));
   }
 
@@ -28,7 +27,7 @@ export class UserServiceService {
       let users : User[] = [];
       Object.assign(users, usersJSON);
       for(let i = 0; i < users.length; i++){
-        users[i] = this.parseUser(users[i]);
+        users[i] = parseUser(users[i]);
       }
       return users;
     }));
@@ -73,31 +72,5 @@ export class UserServiceService {
     return this.http.post(backendUrl + '/api/auth/logout', {}, {
       headers: getAuthenticationHeader(username, password), responseType: "text"
     });
-  }
-
-  parseUser(userJSON : any) : User
-  {
-    let user : User = Object.assign(new User(), userJSON);
-    user.role = userJSON.role.toString() == 'CUSTOMER' ? UserRole.CUSTOMER : UserRole.DRIVER;
-    user.profilePictureURL = "assets/ProfilePictureDummy.png";
-    user.birthDate = new Date(userJSON.birthDate).toLocaleDateString();
-
-    if(userJSON.profilePictureFile != ''){
-      user.profilePictureURL = userJSON.profilePictureFile;
-    }
-
-    if(userJSON.userId){
-      user.id = userJSON.userId;
-    }
-
-    console.log(userJSON);
-    if(user.role == UserRole.DRIVER) {
-      user.carClass =
-        userJSON.carClass.toString() == "SMALL" ? CarClass.SMALL :
-          userJSON.carClass.toString() == "MEDIUM" ? CarClass.MEDIUM :
-            CarClass.DELUXE;
-    }
-
-    return user;
   }
 }
