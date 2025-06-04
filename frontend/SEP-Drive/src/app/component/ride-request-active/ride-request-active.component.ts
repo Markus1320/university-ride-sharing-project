@@ -5,6 +5,7 @@ import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {Router} from "@angular/router";
 import {RouteServiceService} from "../../service/route-service.service";
 import {map} from "rxjs";
+import {Route} from "../../model/Route";
 
 @Component({
   selector: 'app-ride-request-active',
@@ -16,7 +17,7 @@ export class RideRequestActiveComponent implements OnInit{
   @Input() rideRequest : RideRequest = new RideRequest();
   rideRequestDeleted = output<void>();
 
-  route : any = null;
+  route : Route = new Route(null);
 
   constructor(private router : Router, private rideRequestService : RideRequestServiceService,
               private routeService : RouteServiceService) {

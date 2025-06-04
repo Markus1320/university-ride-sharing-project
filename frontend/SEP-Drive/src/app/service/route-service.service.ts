@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {map, Observable, of} from "rxjs";
 import {HttpClient, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Address} from "../model/Address";
+import {Route} from "../model/Route";
 
 @Injectable({
   providedIn: 'root'
@@ -17,9 +18,8 @@ export class RouteServiceService {
     return this.http.get('assets/TestRoute.json');
   }
 
-  public getRoute(start : [number, number], end : [number, number]): Observable<any>
+  public getRoute(start : [number, number], end : [number, number]): Observable<Route>
   {
-
     const url = "https://api.openrouteservice.org/v2/directions/driving-car/geojson";
 
     const header = new HttpHeaders({
@@ -51,7 +51,7 @@ export class RouteServiceService {
           }
         });
 
-        return route;
+        return new Route(route);
       }));
   }
 

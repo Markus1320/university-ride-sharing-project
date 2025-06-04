@@ -1,13 +1,14 @@
 import {Component, Input, OnInit, output} from '@angular/core';
 import {RouteServiceService} from "../../service/route-service.service";
 import {Address} from "../../model/Address";
-import {CarClass} from "../../model/CarClass";
+import {CarClass, getCarClassPriceFactor} from "../../model/CarClass";
 import {RideRequestServiceService} from "../../service/ride-request-service.service";
 import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {RideRequest} from "../../model/RideRequest";
 import {RouteChangedEvent} from "../../event/RouteChangedEvent";
 import {PointSelectionOption} from "../../model/PointSelectionOption"
 import {PointOfInterest} from "../../model/PointOfInterest";
+import {Route} from "../../model/Route";
 
 @Component({
   selector: 'app-ride-request-creation',
@@ -33,7 +34,7 @@ export class RideRequestCreationComponent implements OnInit{
 
   errorMsg : string = '';
 
-  currentRoute : any = null;
+  currentRoute : Route = new Route(null);
   hasRoute : boolean = false;
   routeChanged = output<RouteChangedEvent>();
 
@@ -178,7 +179,7 @@ export class RideRequestCreationComponent implements OnInit{
   checkRoute()
   {
     if(!this.hasValidStart || !this.hasValidEnd) {
-      this.currentRoute = null;
+      this.currentRoute = new Route(null);
       this.hasRoute = false;
       return;
     }
@@ -187,11 +188,12 @@ export class RideRequestCreationComponent implements OnInit{
       .subscribe({
         next: (route) => {
           this.currentRoute = route;
+          console.log(route);
           this.hasRoute = true;
         },
         error: (error : HttpErrorResponse) => {
           this.hasRoute = false;
-          this.currentRoute = null;
+          this.currentRoute = new Route(null);
         }
       });
   }
@@ -253,5 +255,40 @@ export class RideRequestCreationComponent implements OnInit{
           this.errorMsg = value.error;
         }
       });
+  }
+
+  getDistanceString() {
+    let rawDistance = this.currentRoute.getDistance();
+    let distance = Math.floor(rawDistance * 1000) / 1000;
+    return distance.toString().replace('.', ',') + 'km';
+  }
+
+  getDurationString() {
+    let duration = this.currentRoute.getDuration();
+
+    let inMins = duration / 60;
+    let inHours =  inMins / 60;
+    let inDays = inHours / 24;
+
+    let days = Math.floor(inDays);
+    let hours = (inDays - days) * 24;
+    let roundedHours = Math.floor(hours);
+    let mins = (hours - roundedHours) * 60;
+    let roundedMins = Math.floor(mins);
+    let seconds = Math.floor((mins - roundedMins) * 60);
+
+    let daysString = days > 0 ? (days + "d, ") : "";
+    let hoursString = roundedHours > 0 ? (roundedHours + "h, ") : "";
+    let minsString = roundedMins > 0 ? (roundedMins + "min, ") : "";
+
+    return daysString + hoursString + minsString + seconds + "s";
+  }
+
+  getPriceString() {
+    let priceFactor = getCarClassPriceFactor(this.rideRequest.carClass);
+    let rawPrice = this.currentRoute.getDistance() * priceFactor;
+    let price = Math.floor(rawPrice * 100) / 100;
+
+    return (price + "€").replace('.', ',');
   }
 }

@@ -1,7 +1,7 @@
 <div class="ride-request-container">
   <div class="ride-request-left-panel">
     <div class="ride-request-creation-container">
-      <label>Start</label>
+      <label class="ride-request-creation-label">Start</label>
       <select
         class="input-field"
         [(ngModel)]="currentStartSelectionOption"
@@ -29,7 +29,7 @@
         <input class="input-field" [(ngModel)]="rideRequest.start[1]" (focusout)="checkStart()" type="number"/>
       </div>
 
-      <label>Ende</label>
+      <label class="ride-request-creation-label">Ende</label>
       <select class="input-field" [(ngModel)]="currentEndSelectionOption"
         (change)="checkEnd()">
         <option *ngFor="let option of getEndOptions()" [textContent]="option"></option>
@@ -54,17 +54,32 @@
         <input class="input-field" [(ngModel)]="rideRequest.end[1]" (focusout)="checkEnd()" type="number"/>
       </div>
 
-      <label>Fahrzeugklasse</label>
+      <label class="ride-request-creation-label">Fahrzeugklasse</label>
       <select class="input-field" [(ngModel)]="rideRequest.carClass">
         <option *ngFor="let carClass of getCarClasses()" [textContent]="carClass"></option>
       </select>
+
+      <!-- Info -->
+      <div *ngIf="currentRoute.routeJSON != null" >
+        <label class="ride-request-creation-label">Distanz</label>
+        <p style="margin: 0; margin-top: 5px; margin-left: 10px;" [textContent]="getDistanceString()"></p>
+      </div>
+      <div *ngIf="currentRoute.routeJSON != null">
+        <label class="ride-request-creation-label">Dauer</label>
+        <p style="margin: 0; margin-top: 5px; margin-left: 10px;" [textContent]="getDurationString()"></p>
+      </div>
+      <div *ngIf="currentRoute.routeJSON != null">
+        <label class="ride-request-creation-label">Preis</label>
+        <p style="margin: 0; margin-top: 5px; margin-left: 10px;" [textContent]="getPriceString()"></p>
+      </div>
 
       <button class="input-field ride-request-creation-button" type="button" (click)="onCreateButtonClicked()" style="margin-top: 10px"
         [disabled]="!hasRoute || !hasValidStart || !hasValidEnd">
         Fahranfrage erstellen</button>
 
+
       <p *ngIf="errorMsg != ''" class="ride-request-creation-error" [textContent]="errorMsg"></p>
     </div>
   </div>
-  <app-map class="ride-request-map" [route]="currentRoute"/>
+  <app-map class="ride-request-map" [route]="currentRoute.routeJSON"/>
 </div>
