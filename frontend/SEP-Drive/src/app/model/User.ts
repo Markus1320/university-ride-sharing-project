@@ -21,6 +21,10 @@ export class User {
   public role: UserRole = UserRole.CUSTOMER;
 
   public carClass : CarClass = CarClass.SMALL;
+
+  getName() : string {
+    return this.firstName + " " + this.lastName;
+  }
 }
 
 

@@ -8,6 +8,15 @@ import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {RouteServiceService} from "../../service/route-service.service";
 import {User} from "../../model/User";
 
+enum SearchOption {
+  ID,
+  CREATIONDATE,
+  DISTANCE,
+  NAME,
+  RATING,
+  CARCLASS
+}
+
 @Component({
   selector: 'app-ride-request-selection',
   standalone: false,
@@ -22,6 +31,9 @@ export class RideRequestSelectionComponent implements OnInit {
   pois : Map<string, PointOfInterest> = new Map<string, PointOfInterest>();
   currentStartPoi : string = "";
   coordinates : [number, number] = [0, 0];
+  currentSelectedRideRequest : RideRequest | null = null;
+  currentSearchOption : SearchOption = SearchOption.ID;
+  isAsc : boolean = false;
 
   constructor(private routeService : RouteServiceService) {
   }
@@ -31,6 +43,8 @@ export class RideRequestSelectionComponent implements OnInit {
     //TODO Fahrtanfragen vom Backend abfragen
     this.rideRequests = [
       Object.assign(new RideRequest(), {
+        id: 1,
+        creationDate: new Date('2023-01-02T15:30:00'),
         start: [5,6],
         end: [6,7],
         carClass: CarClass.MEDIUM,
@@ -42,6 +56,8 @@ export class RideRequestSelectionComponent implements OnInit {
         })
       }),
       Object.assign(new RideRequest(), {
+        id: 2,
+        creationDate: new Date('2023-01-01T10:00:00'),
         start: [3,4],
         end: [7,9],
         carClass: CarClass.DELUXE,
@@ -49,7 +65,7 @@ export class RideRequestSelectionComponent implements OnInit {
         user: Object.assign(new User(), {
           firstName: "Max",
           lastName: "Mustermann",
-          rating: 2.5
+          rating: 2.4
         })
       }),
     ]
@@ -64,7 +80,7 @@ export class RideRequestSelectionComponent implements OnInit {
           this.registerPOIs(this.routeService.getDefaultPOIs());
         }
     });
-
+    this.sortRideRequests(this.currentSearchOption);
   }
 
   registerPOIs(value : any)
@@ -94,7 +110,102 @@ export class RideRequestSelectionComponent implements OnInit {
     console.log(this.startAddress.city);
   }
 
+  onRideRequestClicked(rideRequest : RideRequest) {
+    console.log(rideRequest.user.firstName);
+    this.currentSelectedRideRequest = rideRequest;
+  }
+
+  sortRideRequests(searchOption : SearchOption) {
+    if (this.currentSearchOption == searchOption) {
+      this.isAsc = !this.isAsc;
+    } else {
+      this.isAsc = true;
+      this.currentSearchOption = searchOption;
+    }
+
+    switch (searchOption) {
+      case SearchOption.ID: {
+        this.rideRequests.sort((a, b) => {
+          if(this.isAsc)
+            return this.compare(a.id, b.id);
+
+          return this.compare(b.id, a.id);
+        })
+        break;
+      }
+      case SearchOption.CREATIONDATE: {
+        this.rideRequests.sort((a, b) => {
+          if(this.isAsc)
+            return this.compare(a.creationDate, b.creationDate);
+
+          return this.compare(b.creationDate, a.creationDate);
+        })
+        break;
+      }
+      case SearchOption.DISTANCE: {
+        this.rideRequests.sort((a, b) => {
+          if(this.isAsc)
+            return this.compare(this.getDistance(a), this.getDistance(b));
+
+          return this.compare(this.getDistance(b), this.getDistance(a));
+        })
+        break;
+      }
+      case SearchOption.NAME: {
+        this.rideRequests.sort((a, b) => {
+          if(this.isAsc)
+            return a.user.getName().localeCompare(b.user.getName());
+
+          return b.user.getName().localeCompare(a.user.getName());
+        })
+        break;
+      }
+      case SearchOption.RATING: {
+        this.rideRequests.sort((a, b) => {
+          if(this.isAsc)
+            return this.compare(a.user.rating, b.user.rating);
+          return this.compare(b.user.rating, a.user.rating);
+        })
+
+        break;
+      }
+      case SearchOption.CARCLASS: {
+        this.rideRequests.sort((a, b) => {
+          if(this.isAsc)
+            return this.compare(this.getCarClassValue(a.carClass), this.getCarClassValue(b.carClass));
+          return this.compare(this.getCarClassValue(b.carClass), this.getCarClassValue(a.carClass));
+        })
+
+        break;
+      }
+    }
+  }
+
+  compare(a : any, b : any) : number {
+    return a > b ? 1 : a < b ? -1 : 0;
+  }
+
+  getSortSymbol(searchOption : SearchOption): string {
+    if(this.currentSearchOption == searchOption) {
+      return this.isAsc ? "↑" : "↓";
+    }
+    return "↑";
+  }
+
+  getDistance(rideRequest : RideRequest) : number {
+    return 5;
+  }
+
+  getCarClassValue(carClass : CarClass) : number {
+    switch (carClass) {
+      case CarClass.SMALL: return 0;
+      case CarClass.MEDIUM: return 1;
+      case CarClass.DELUXE: return 2;
+    }
+  }
+
   protected readonly PointSelectionOption = PointSelectionOption;
+  protected readonly SearchOption = SearchOption;
 }
 
 

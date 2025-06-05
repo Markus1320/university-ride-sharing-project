@@ -29,17 +29,62 @@
   </div>
 
   <table class="ride-request-selection-table">
-    <tr>
-      <th>Name</th>
-      <th>Start</th>
-      <th>Ende</th>
-      <th>Rating</th>
-      <th>Auto-Klasse</th>
+    <tr class="ride-request-selection-table-headers">
+      <th (click)="sortRideRequests(SearchOption.ID)">
+        <div class="ride-request-selection-table-header">
+          <span>ID</span>
+          <div class="ride-request-selection-table-header-gap"></div>
+          <span [textContent]="getSortSymbol(SearchOption.ID)"
+                [class.hidden-sort-symbol]="currentSearchOption != SearchOption.ID"></span>
+        </div>
+      </th>
+      <th (click)="sortRideRequests(SearchOption.CREATIONDATE)">
+        <div class="ride-request-selection-table-header">
+          <span>Erstellungsdatum</span>
+          <div class="ride-request-selection-table-header-gap"></div>
+          <span [textContent]="getSortSymbol(SearchOption.CREATIONDATE)"
+                [class.hidden-sort-symbol]="currentSearchOption != SearchOption.CREATIONDATE"></span>
+        </div>
+      </th>
+      <th (click)="sortRideRequests(SearchOption.DISTANCE)">
+        <div class="ride-request-selection-table-header">
+          <span>Distanz</span>
+          <div class="ride-request-selection-table-header-gap"></div>
+          <span [textContent]="getSortSymbol(SearchOption.DISTANCE)"
+                [class.hidden-sort-symbol]="currentSearchOption != SearchOption.DISTANCE"></span>
+        </div>
+      </th>
+      <th (click)="sortRideRequests(SearchOption.NAME)">
+        <div class="ride-request-selection-table-header">
+          <span>Name</span>
+          <div class="ride-request-selection-table-header-gap"></div>
+          <span [textContent]="getSortSymbol(SearchOption.NAME)"
+                [class.hidden-sort-symbol]="currentSearchOption != SearchOption.NAME"></span>
+        </div>
+      </th>
+      <th (click)="sortRideRequests(SearchOption.RATING)">
+        <div class="ride-request-selection-table-header">
+          <span>Bewertung</span>
+          <div class="ride-request-selection-table-header-gap"></div>
+          <span [textContent]="getSortSymbol(SearchOption.RATING)"
+                [class.hidden-sort-symbol]="currentSearchOption != SearchOption.RATING"></span>
+        </div>
+      </th>
+      <th (click)="sortRideRequests(SearchOption.CARCLASS)">
+        <div class="ride-request-selection-table-header">
+          <span>Auto-Klasse</span>
+          <div class="ride-request-selection-table-header-gap"></div>
+          <span [textContent]="getSortSymbol(SearchOption.CARCLASS)"
+                [class.hidden-sort-symbol]="currentSearchOption != SearchOption.CARCLASS"></span>
+        </div>
+      </th>
     </tr>
-    <tr *ngFor="let rideRequest of rideRequests">
+    <tr class="ride-request-selection-table-rows" *ngFor="let rideRequest of rideRequests"
+        (click)="onRideRequestClicked(rideRequest)" [class.selected]="currentSelectedRideRequest == rideRequest">
+      <td [textContent]="rideRequest.id"></td>
+      <td [textContent]="rideRequest.creationDate.toLocaleDateString()"></td>
+      <td [textContent]="getDistance(rideRequest)"></td>
       <td [textContent]="rideRequest.user.firstName + ' ' + rideRequest.user.lastName"></td>
-      <td [textContent]="rideRequest.start"></td>
-      <td [textContent]="rideRequest.end"></td>
       <td [textContent]="rideRequest.user.rating"></td>
       <td [textContent]="rideRequest.carClass"></td>
     </tr>

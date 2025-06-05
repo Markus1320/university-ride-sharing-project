@@ -19,3 +19,35 @@
   text-align: left;
   padding: 8px;
 }
+
+.ride-request-selection-table-rows:hover {
+  background-color: lightblue;
+  cursor: pointer;
+}
+
+.selected {
+  background-color: #436cbf;
+}
+
+.selected:hover {
+  background-color: #436cbf;
+}
+
+.ride-request-selection-table-header {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.ride-request-selection-table-header-gap {
+  flex-grow: 1;
+}
+
+.hidden-sort-symbol {
+  visibility: hidden;
+}
+
+.ride-request-selection-table-headers th:hover {
+  background-color: lightblue;
+  cursor: pointer;
+}
