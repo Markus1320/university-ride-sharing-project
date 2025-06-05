@@ -6,6 +6,7 @@ import {Address} from "../../model/Address";
 import {PointOfInterest} from "../../model/PointOfInterest";
 import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {RouteServiceService} from "../../service/route-service.service";
+import {User} from "../../model/User";
 
 @Component({
   selector: 'app-ride-request-selection',
@@ -33,13 +34,23 @@ export class RideRequestSelectionComponent implements OnInit {
         start: [5,6],
         end: [6,7],
         carClass: CarClass.MEDIUM,
-        isActive: true
+        isActive: true,
+        user: Object.assign(new User(), {
+          firstName: "Erika",
+          lastName: "Mustermann",
+          rating: 2.5
+        })
       }),
       Object.assign(new RideRequest(), {
         start: [3,4],
         end: [7,9],
         carClass: CarClass.DELUXE,
-        isActive: true
+        isActive: true,
+        user: Object.assign(new User(), {
+          firstName: "Max",
+          lastName: "Mustermann",
+          rating: 2.5
+        })
       }),
     ]
 
