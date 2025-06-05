@@ -1,5 +1,8 @@
 package gruppeO.backend.RideRequest;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import jakarta.persistence.*;
@@ -31,6 +34,8 @@ public class RideRequest {
     @OneToOne
     private User user;
 
+    @JdbcTypeCode(SqlTypes.JSON)
+    private RouteInfo routeInfo;
     //kostruktor
     //Default
     public RideRequest() {}
@@ -120,6 +125,12 @@ public class RideRequest {
         this.user = user;
     }
 
+    public RouteInfo getRouteInfo() {
+        return routeInfo;
+    }
 
+    public void setRouteInfo(RouteInfo routeInfo) {
+        this.routeInfo = routeInfo;
+    }
     }
 

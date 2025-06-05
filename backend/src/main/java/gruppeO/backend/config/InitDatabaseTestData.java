@@ -12,6 +12,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.boot.CommandLineRunner;
+import gruppeO.backend.RideRequest.RideRequest;
+import gruppeO.backend.RideRequest.RideRequestRepository;
+import gruppeO.backend.RideRequest.RouteInfo;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -22,10 +25,12 @@ public class InitDatabaseTestData {
 
     private final PasswordEncoder passwordEncoder;
     private final UserService userservice;
+    private final RideRequestRepository rideRequestRepository;
 
-    public InitDatabaseTestData(PasswordEncoder passwordEncoder, UserService userservice) {
+    public InitDatabaseTestData(PasswordEncoder passwordEncoder, UserService userservice, RideRequestRepository rideRequestRepository) {
         this.passwordEncoder = passwordEncoder;
         this.userservice = userservice;
+        this.rideRequestRepository = rideRequestRepository;
     }
 
     @Bean
@@ -77,6 +82,15 @@ public class InitDatabaseTestData {
                 newUser.setAccount(account);
 
                 userRepository.save(newUser);
+                
+                // 51.455643, 7.011555, 50.937531, 6.960279
+                RideRequest annasRide = new RideRequest(51.455643, 7.011555, 50.937531, 6.960279, CarClass.DELUXE, true, userservice.getUserByUsername("Anna").get());
+                RouteInfo routeInfo = new RouteInfo();
+                routeInfo.setDistance(TestRoute.distance);
+                routeInfo.setDuration(TestRoute.duration);
+                routeInfo.setRouteCoords(TestRoute.routeCoords);
+                annasRide.setRouteInfo(routeInfo);
+                rideRequestRepository.save(annasRide);
             }
 
             if (userservice.getUserByUsername("Jack").isEmpty()) {
