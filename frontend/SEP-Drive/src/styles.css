@@ -1,4 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --main-blue: #436cbf;
+}
+
 body {
   font-family: 'Segoe UI', sans-serif;
   background: #f3f4f6;

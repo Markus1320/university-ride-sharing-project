@@ -38,7 +38,7 @@
 */
 
 .nav-bar {
-  background-color: #436cbf;
+  background-color: var(--main-blue);
   color: white;
   padding: 1rem 2rem;
   display: flex;

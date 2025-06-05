@@ -4,6 +4,7 @@ import {HttpClient, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Address} from "../model/Address";
 import {Route} from "../model/Route";
 import {PointOfInterest} from "../model/PointOfInterest";
+import {getDistance} from "geolib";
 
 @Injectable({
   providedIn: 'root'
@@ -125,5 +126,10 @@ export class RouteServiceService {
         coordinates: [7.016390, 51.460931]
       })
     ];
+  }
+
+  getDistance(a : [number, number], b : [number, number]) : number {
+    const distance = getDistance({lon: a[0], lat: a[1]}, {lon: b[0], lat: b[1]});
+    return distance / 1000;
   }
 }
