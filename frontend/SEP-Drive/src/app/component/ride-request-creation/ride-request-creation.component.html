@@ -1,63 +1,26 @@
 <div class="ride-request-container">
   <div class="ride-request-left-panel">
     <div class="ride-request-creation-container">
-      <label class="ride-request-creation-label">Start</label>
-      <select
-        class="input-field"
-        [(ngModel)]="currentStartSelectionOption"
-        (change)="checkStart()">
-        <option *ngFor="let option of getStartOptions()" [textContent]="option"></option>
-      </select>
+      <label class="ride-request-label">Start</label>
+      <app-position-selection [firstSelectedOption]="PointSelectionOption.CURRENTPOSITION"
+                              (positionChange) = "onStartPositionChanged($event)"
+                              (positionError) = "onStartError($event)"/>
+      <span *ngIf="!hasValidStart" [textContent]="startErrorMsg" class="error-text"></span>
 
-      <!-- Start - Adresse Input -->
-      <app-address-input *ngIf="currentStartSelectionOption == PointSelectionOption.address"
-                         class="ride-request-point-input"
-                         [address]="startAddress" (focusout)="checkStart()"/>
+      <label class="ride-request-label">Ende</label>
+      <app-position-selection [firstSelectedOption]="PointSelectionOption.ADDRESS"
+                              [excludedSelectionOptions]="[PointSelectionOption.CURRENTPOSITION]"
+                              (positionChange) = "onEndPositionChanged($event)"
+                              (positionError) = "onEndError($event)"/>
+      <span *ngIf="!hasValidEnd" [textContent]="endErrorMsg" class="error-text"></span>
 
-      <!-- Start - POI Input -->
-      <div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.poi">
-        <input class="input-field" (change)="checkStart()" [(ngModel)]="currentStartPoi"
-               list="ride-request-creation-start-poi-list"/>
-        <datalist id="ride-request-creation-start-poi-list">
-          <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
-        </datalist>
-      </div>
+      <label class="ride-request-label">Fahrzeugklasse</label>
 
-      <!-- Start - Koordinaten Input -->
-      <div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.coordinates">
-        <input class="input-field" [(ngModel)]="rideRequest.start[0]" (focusout)="checkStart()" type="number"/>
-        <input class="input-field" [(ngModel)]="rideRequest.start[1]" (focusout)="checkStart()" type="number"/>
-      </div>
-
-      <label class="ride-request-creation-label">Ende</label>
-      <select class="input-field" [(ngModel)]="currentEndSelectionOption"
-        (change)="checkEnd()">
-        <option *ngFor="let option of getEndOptions()" [textContent]="option"></option>
-      </select>
-
-      <!-- End - Addresse Input -->
-      <app-address-input *ngIf="currentEndSelectionOption == PointSelectionOption.address"
-                         class="ride-request-point-input"
-                         [address]="endAddress" (focusout)="checkEnd()"/>
-
-      <!-- End - POI Input -->
-      <div class="ride-request-point-input" *ngIf="currentEndSelectionOption == PointSelectionOption.poi">
-        <input class="input-field" (change)="checkEnd()" [(ngModel)]="currentEndPoi" list="ride-request-creation-end-poi-list"/>
-        <datalist id="ride-request-creation-end-poi-list">
-          <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
-        </datalist>
-      </div>
-
-      <!-- End - Koordinaten Input -->
-      <div class="ride-request-point-input" *ngIf="currentEndSelectionOption == PointSelectionOption.coordinates">
-        <input class="input-field" [(ngModel)]="rideRequest.end[0]" (focusout)="checkEnd()" type="number"/>
-        <input class="input-field" [(ngModel)]="rideRequest.end[1]" (focusout)="checkEnd()" type="number"/>
-      </div>
-
-      <label class="ride-request-creation-label">Fahrzeugklasse</label>
       <select class="input-field" [(ngModel)]="rideRequest.carClass">
-        <option *ngFor="let carClass of getCarClasses()" [textContent]="carClass"></option>
+        <option *ngFor="let carClass of getCarClasses()" [textContent]="carClass.toString()"></option>
       </select>
+
+      <span *ngIf="routeErrorMsg != ''" [textContent]="routeErrorMsg" class="error-text"></span>
 
       <!-- Info -->
       <div *ngIf="currentRoute.routeJSON != null" >
@@ -78,7 +41,7 @@
         Fahranfrage erstellen</button>
 
 
-      <p *ngIf="errorMsg != ''" class="ride-request-creation-error" [textContent]="errorMsg"></p>
+      <p *ngIf="creationErrorMsg != ''" class="error-text" [textContent]="creationErrorMsg"></p>
     </div>
   </div>
   <app-map class="ride-request-map" [route]="currentRoute.routeJSON"/>

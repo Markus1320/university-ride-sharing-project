@@ -1,0 +1,141 @@
+import {Component, Input, OnInit, output, Output} from '@angular/core';
+import {PositionSelectionOption} from "../../model/PositionSelectionOption";
+import {PointOfInterest} from "../../model/PointOfInterest";
+import {Address} from "../../model/Address";
+import {RouteServiceService} from "../../service/route-service.service";
+import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
+
+@Component({
+  selector: 'app-position-selection',
+  standalone: false,
+  templateUrl: './position-selection.component.html',
+  styleUrl: './position-selection.component.css'
+})
+export class PositionSelectionComponent implements OnInit{
+  positionChange = output<[number, number]>();
+  positionError = output<string>();
+
+  @Input()
+  excludedSelectionOptions : PositionSelectionOption[] = [];
+
+  @Input()
+  firstSelectedOption : PositionSelectionOption = PositionSelectionOption.CURRENTPOSITION;
+
+  pois : Map<string, PointOfInterest> = new Map<string, PointOfInterest>();
+
+  currentOption : PositionSelectionOption = PositionSelectionOption.CURRENTPOSITION;
+
+  currentPosition : [number, number] = [NaN, NaN];
+  currentAddress : Address = new Address();
+  selectedPOI : string = "";
+  currentCoordinates : [number, number] = [0, 0];
+
+  constructor(private routeService : RouteServiceService) {
+  }
+
+  ngOnInit() {
+    this.routeService.getPOIs().subscribe({
+      next:
+        (value) => {
+          this.registerPOIs(value);
+        },
+      error:
+        (error : HttpErrorResponse) => {
+          this.registerPOIs(this.routeService.getDefaultPOIs()) ;
+        }
+    });
+
+    if(!this.excludedSelectionOptions.includes(PositionSelectionOption.CURRENTPOSITION)) {
+      navigator.geolocation.getCurrentPosition((position) => {
+        this.currentPosition = [position.coords.longitude, position.coords.latitude];
+        if(this.currentOption == PositionSelectionOption.CURRENTPOSITION)
+          this.onOptionChanged();
+      }, () => {
+        this.currentPosition = [NaN, NaN];
+        if(this.currentOption == PositionSelectionOption.CURRENTPOSITION) this.onOptionChanged();
+      });
+    }
+
+    this.currentOption = this.firstSelectedOption;
+    this.onOptionChanged();
+  }
+
+  onOptionChanged() {
+    switch (this.currentOption) {
+      case PositionSelectionOption.CURRENTPOSITION: {
+        if(isNaN(this.currentPosition[0]))
+          this.positionError.emit("Aktuelle Position nicht verfügbar, überprüfen sie ihre einstellungen");
+        else
+        {
+          this.positionChange.emit(this.currentPosition);
+          console.log("Test");
+        }
+
+        break;
+      }
+      case PositionSelectionOption.ADDRESS: {
+        this.onAddressChanged();
+        break;
+      }
+      case PositionSelectionOption.POI: {
+        this.onPOIChanged();
+        break;
+      }
+      case PositionSelectionOption.COORDINATES: {
+        this.onCoordinatesChanged();
+        break;
+      }
+    }
+  }
+
+  onAddressChanged() {
+    if(!this.currentAddress.isValid()) {
+      this.positionError.emit("Die Adresseingabe ist nicht valide!");
+      return;
+    }
+    this.routeService.getAddressCoordinates(this.currentAddress).subscribe({
+      next: (coords) => {
+        this.positionChange.emit(coords);
+      },
+      error: (error : Error) => {
+        this.positionError.emit(error.message);
+      }
+    });
+  }
+
+  onPOIChanged() {
+    if(!this.pois.has(this.selectedPOI)) {
+      this.positionError.emit("Ausgewähltes POI existiert nicht!");
+      return;
+    }
+
+    let poi = this.pois.get(this.selectedPOI) as PointOfInterest;
+    this.positionChange.emit(poi.coordinates);
+  }
+
+  onCoordinatesChanged() {
+    this.positionChange.emit(this.currentCoordinates);
+  }
+
+  registerPOIs(pois : PointOfInterest[]) {
+    for(let poi of pois) {
+      this.pois.set(poi.name, poi);
+    }
+  }
+
+  getOptions() {
+    let excludedOptions : string[] = this.excludedSelectionOptions.map((option : PositionSelectionOption) => {
+      return option.toString();
+    });
+
+    return Object.values(PositionSelectionOption).filter((option) => {
+      return !excludedOptions.includes(option);
+    });
+  }
+
+  getPOIs() {
+    return this.pois.keys();
+  }
+
+  protected readonly PointSelectionOption = PositionSelectionOption;
+}

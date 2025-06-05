@@ -3,6 +3,7 @@ import {map, Observable, of} from "rxjs";
 import {HttpClient, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Address} from "../model/Address";
 import {Route} from "../model/Route";
+import {PointOfInterest} from "../model/PointOfInterest";
 
 @Injectable({
   providedIn: 'root'
@@ -55,16 +56,21 @@ export class RouteServiceService {
       }));
   }
 
-  public getAddressCoordinates(address : Address): Observable<any>
+  public getAddressCoordinates(address : Address): Observable<[number, number]>
   {
     const url = "https://api.openrouteservice.org/geocode/search";
 
     let params = new HttpParams().set('api_key', this.apiKey).set('text', address.toString());
 
-    return this.http.get(url, { params });
+    return this.http.get(url, { params }).pipe(map((json : any) => {
+      if(json.features.length == 0) {
+        throw new Error("Adresse ist nicht gültig!");
+      }
+      return json.features[0].geometry.coordinates;
+    }));
   }
 
-  public getPOIs() : Observable<any>
+  public getPOIs() : Observable<PointOfInterest[]>
   {
     const url = "https://api.openrouteservice.org/pois";
 
@@ -80,7 +86,7 @@ export class RouteServiceService {
           type: 'Point',
           coordinates: [7.011384, 51.462302]
         },
-        buffer: 2000
+        buffer: 150
       }
     };
 
@@ -88,32 +94,36 @@ export class RouteServiceService {
     return this.http.post(url, body, { headers: header, responseType: 'text' })
       .pipe(map((text) => {
         text = text.replaceAll('NaN', '0');
-        return JSON.parse(text);
+        let value = JSON.parse(text);
+
+        if(value.features.length == 0) throw new Error("Kein POI wurde gefunden");
+
+        let pois : PointOfInterest[] = [];
+        for(let feature of value.features)
+        {
+          if(!feature.properties.osm_tags) continue;
+
+          let poi = new PointOfInterest();
+          poi.coordinates = feature.geometry.coordinates;
+          poi.name = feature.properties.osm_tags.name;
+
+          pois.push(poi);
+        }
+
+        return pois;
       }));
   }
 
-  getDefaultPOIs() : any{
-    let pois : any = {
-      features: [{
-        properties: {
-          osm_tags: {
-            name: "Essen Hbf"
-          }
-        },
-        geometry: {
-          coordinates: [7.013889, 51.451389]
-        }
-      },
-      {
-        properties: {
-          osm_tags: {
-            name: "R14 Audimax"
-          }
-        },
-        geometry: {
-          coordinates: [7.016390, 51.460931]
-        }
-      }]};
-    return pois;
+  getDefaultPOIs() : PointOfInterest[] {
+    return [
+      Object.assign(new PointOfInterest(), {
+        name: "Essen Hbf",
+        coordinates: [7.013889, 51.451389]
+      }),
+      Object.assign(new PointOfInterest(), {
+        name: "R14 Audimax",
+        coordinates: [7.016390, 51.460931]
+      })
+    ];
   }
 }

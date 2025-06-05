@@ -1,0 +1,28 @@
+<div class="ride-request-left-panel">
+  <select
+    class="input-field"
+    [(ngModel)]="currentOption"
+    (change)="onOptionChanged()">
+    <option *ngFor="let option of getOptions()" [textContent]="option"></option>
+  </select>
+
+  <!-- Start - Adresse Input -->
+  <app-address-input *ngIf="currentOption == PointSelectionOption.ADDRESS"
+                     class="ride-request-point-input"
+                     [address]="currentAddress" (focusout)="onAddressChanged()"/>
+
+  <!-- Start - POI Input -->
+  <div class="ride-request-point-input" *ngIf="currentOption == PointSelectionOption.POI">
+    <input class="input-field" (change)="onPOIChanged()" [(ngModel)]="selectedPOI"
+           list="ride-request-creation-start-poi-list"/>
+    <datalist id="ride-request-creation-start-poi-list">
+      <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
+    </datalist>
+  </div>
+
+  <!-- Start - Koordinaten Input -->
+  <div class="ride-request-point-input" *ngIf="currentOption == PointSelectionOption.COORDINATES">
+    <input class="input-field" [(ngModel)]="currentCoordinates[0]" (focusout)="onCoordinatesChanged()" type="number"/>
+    <input class="input-field" [(ngModel)]="currentCoordinates[1]" (focusout)="onCoordinatesChanged()" type="number"/>
+  </div>
+</div>

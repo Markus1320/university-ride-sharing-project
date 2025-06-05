@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {RideRequest} from "../../model/RideRequest";
 import {CarClass} from "../../model/CarClass";
-import {PointSelectionOption} from "../../model/PointSelectionOption";
+import {PositionSelectionOption} from "../../model/PositionSelectionOption";
 import {Address} from "../../model/Address";
 import {PointOfInterest} from "../../model/PointOfInterest";
 import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
@@ -26,7 +26,7 @@ enum SearchOption {
 export class RideRequestSelectionComponent implements OnInit {
 
   rideRequests: RideRequest[] = [];
-  currentStartSelectionOption: PointSelectionOption = PointSelectionOption.currentPosition;
+  currentStartSelectionOption: PositionSelectionOption = PositionSelectionOption.CURRENTPOSITION;
   startAddress: Address = new Address();
   pois : Map<string, PointOfInterest> = new Map<string, PointOfInterest>();
   currentStartPoi : string = "";
@@ -103,7 +103,7 @@ export class RideRequestSelectionComponent implements OnInit {
   }
 
   getStartOptions() {
-    return Object.values(PointSelectionOption);
+    return Object.values(PositionSelectionOption);
   }
 
   updateStart() {
@@ -204,7 +204,7 @@ export class RideRequestSelectionComponent implements OnInit {
     }
   }
 
-  protected readonly PointSelectionOption = PointSelectionOption;
+  protected readonly PointSelectionOption = PositionSelectionOption;
   protected readonly SearchOption = SearchOption;
 }
 
