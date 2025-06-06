@@ -1,31 +1,11 @@
 <div class="ride-request-selection">
 
-  <div class="ride-request-selection-left-panel">
+  <div class="ride-request-left-panel">
 
-    <label>Start</label>
-    <select
-      class="input-field" [(ngModel)]="currentStartSelectionOption" (change)="updateStart()">
-      <option *ngFor="let option of getStartOptions()" [textContent]="option"></option>
-    </select>
+    <label class="app-label">Start</label>
+    <app-position-selection (positionChange)="onPositionChanged($event)" (positionError)="onPositionError($event)"/>
 
-    <!-- Adresse Input -->
-    <app-address-input *ngIf="currentStartSelectionOption == PointSelectionOption.ADDRESS"
-                       class="ride-request-point-input" [address]="startAddress" (focusout)="updateStart()"/>
-
-    <!-- Start - POI Input -->
-    <div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.POI">
-      <input class="input-field" (change)="updateStart()" [(ngModel)]="currentStartPoi"
-             list="ride-request-creation-start-poi-list"/>
-      <datalist id="ride-request-creation-start-poi-list">
-        <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
-      </datalist>
-    </div>
-    <!-- Start - Koordinaten Input -->
-<div class="ride-request-point-input" *ngIf="currentStartSelectionOption == PointSelectionOption.COORDINATES">
-  <input class="input-field" [(ngModel)]="coordinates[0]" (focusout)="updateStart()" type="number"/>
-  <input class="input-field" [(ngModel)]="coordinates[1]" (focusout)="updateStart()" type="number"/>
-</div>
-
+    <button class="app-button" [disabled]="!canRequest()">Anfragen</button>
   </div>
 
   <table class="ride-request-selection-table">

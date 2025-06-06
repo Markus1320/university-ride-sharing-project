@@ -34,11 +34,17 @@ export class RideRequestSelectionComponent implements OnInit {
   currentSelectedRideRequest : RideRequest | null = null;
   currentSearchOption : SearchOption = SearchOption.ID;
   isAsc : boolean = false;
+  startPosition : [number, number] = [NaN, NaN];
 
   constructor(private routeService : RouteServiceService) {
   }
 
   ngOnInit() {
+
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
 
     //TODO Fahrtanfragen vom Backend abfragen
     this.rideRequests = [
@@ -192,8 +198,14 @@ export class RideRequestSelectionComponent implements OnInit {
     return "↑";
   }
 
-  getDistance(rideRequest : RideRequest) : number {
-    return 5;
+  getDistance(rideRequest : RideRequest) : string {
+    if(isNaN(this.startPosition[0])) {
+      return "/";
+    }
+    let rawDistance : number = this.routeService.getDistance(this.startPosition, rideRequest.start);
+    rawDistance = Math.floor(rawDistance*1000);
+    let distance = rawDistance / 1000;
+    return distance.toString() + "km";
   }
 
   getCarClassValue(carClass : CarClass) : number {
@@ -203,6 +215,20 @@ export class RideRequestSelectionComponent implements OnInit {
       case CarClass.DELUXE: return 2;
     }
   }
+
+  onPositionChanged(coordinates : [number, number]) {
+    this.startPosition = coordinates;
+  }
+
+  onPositionError(message : string) {
+    this.startPosition = [NaN, NaN];
+  }
+
+  canRequest() : boolean {
+    return this.currentSelectedRideRequest != null && !isNaN(this.startPosition[0]);
+  }
+
+
 
   protected readonly PointSelectionOption = PositionSelectionOption;
   protected readonly SearchOption = SearchOption;
