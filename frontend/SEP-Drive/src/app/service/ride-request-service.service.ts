@@ -48,6 +48,21 @@ export class RideRequestServiceService {
     return this.http.delete(backendUrl + "/api/RideRequest/delete", {headers: header, responseType: "text"});
   }
 
+  getRideRequests(username : string, password : string) : Observable<RideRequest[]> {
+    const header = getAuthenticationHeader(username, password);
+    return this.http.get(backendUrl + "/api/RideRequest/all/0/0", {headers: header, responseType: "json"}).pipe(map((json) => {
+      console.log("Got All RideRequests");
+      console.log(json);
+      let rideRequests : RideRequest[] = [];
+      Object.assign(rideRequests, json);
+      for(let i = 0; i < rideRequests.length; i++) {
+        rideRequests[i] = this.parseRideRequest(rideRequests[i]);
+      }
+
+      return rideRequests;
+    }));
+  }
+
   carClassToString(carClass : CarClass){
     return carClass == CarClass.SMALL ?
       "SMALL" :
