@@ -98,7 +98,7 @@ public class UserService {
         dto.setTotalRides(user.getTotalRides());
         dto.setCarClass(user.getCarClass());
         dto.setId(user.getId());
-        // dto.setBalance(user.getAccount().getFormattedBalance());
+        dto.setBalance(user.getAccount().getBalance());
         return dto;
     }
 
