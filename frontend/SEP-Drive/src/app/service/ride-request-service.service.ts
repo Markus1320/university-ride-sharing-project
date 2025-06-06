@@ -55,6 +55,7 @@ export class RideRequestServiceService {
       console.log(json);
       let rideRequests : RideRequest[] = [];
       Object.assign(rideRequests, json);
+
       for(let i = 0; i < rideRequests.length; i++) {
         rideRequests[i] = this.parseRideRequest(rideRequests[i]);
       }
@@ -77,6 +78,8 @@ export class RideRequestServiceService {
     Object.assign(rideRequest, rideRequestJSON);
 
     rideRequest.user = parseUser(rideRequestJSON.userDTO);
+    rideRequest.start = rideRequestJSON.startDTO;
+    rideRequest.end = rideRequestJSON.endDTO;
 
     const carClassString = rideRequestJSON.carClassDTO.toString();
     rideRequest.carClass = carClassString == "SMALL" ?
