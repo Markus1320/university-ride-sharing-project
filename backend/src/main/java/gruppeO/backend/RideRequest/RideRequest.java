@@ -6,6 +6,8 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+import java.time.LocalDateTime;
+
 
 @Entity
 public class RideRequest {
@@ -37,6 +39,11 @@ public class RideRequest {
     @OneToOne
     private User FahrerRQ;
 
+    private LocalDateTime createdDateTime;
+    private double distance;
+    private int customerRating;
+    private int driverRating;
+
   //RouteInfo
 
     //kostruktor
@@ -51,6 +58,19 @@ public class RideRequest {
     this.carClass = carClass;
     this.active = active;
     this.KundeRQ = KundeRQ;
+    }
+
+    public RideRequest(double startLat, double startLng, double endLat, double endLng,CarClass carClass, User KundeRQ, LocalDateTime createdDateTime, double distance, int customerRating) {
+        this.startLat = startLat;
+        this.startLng = startLng;
+        this.endLat = endLat;
+        this.endLng = endLng;
+        this.carClass = carClass;
+        this.KundeRQ = KundeRQ;
+        this.createdDateTime = createdDateTime;
+        this.distance = distance;
+        this.customerRating = customerRating;
+        this.driverRating = driverRating;
     }
 
     //Getter und Setter
@@ -156,6 +176,38 @@ public class RideRequest {
 
     public void setFahrerRQ(User fahrerRQ) {
         FahrerRQ = fahrerRQ;
+    }
+
+    public LocalDateTime getCreatedDateTime() {
+        return createdDateTime;
+    }
+
+    public void setCreatedDateTime(LocalDateTime createdDateTime) {
+        this.createdDateTime = createdDateTime;
+    }
+
+    public double getDistance() {
+        return distance;
+    }
+
+    public void setDistance(double distance) {
+        this.distance = distance;
+    }
+
+    public int getCustomerRating() {
+        return customerRating;
+    }
+
+    public void setCustomerRating(int customerRating) {
+        this.customerRating = customerRating;
+    }
+
+    public int getDriverRating() {
+        return driverRating;
+    }
+
+    public void setDriverRating(int driverRating) {
+        this.driverRating = driverRating;
     }
 }
 

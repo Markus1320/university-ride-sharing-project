@@ -6,6 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -83,5 +85,16 @@ public class RideRequestController {
          }
          return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
      }
+
+     //Liste
+
+    @GetMapping("/all/{driverLat}/{driverLng}")
+    public ResponseEntity<List<RideRequestDTO>> getAllRideRequestDTO(@PathVariable double driverLat, @PathVariable double driverLng) {
+        List<RideRequestDTO> rideRequestDto = rideRequestService.getAllRideRequestDTO(driverLat, driverLng);
+        return ResponseEntity.ok(rideRequestDto);
+
+    }
+
+
 
 }

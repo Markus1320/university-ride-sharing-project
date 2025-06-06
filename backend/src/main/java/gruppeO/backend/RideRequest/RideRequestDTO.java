@@ -1,8 +1,9 @@
 package gruppeO.backend.RideRequest;
 
-import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
+
+import java.time.LocalDateTime;
 
 public class RideRequestDTO {
     private double [] startDTO= new double[2];
@@ -14,6 +15,13 @@ public class RideRequestDTO {
     private double distanceDTO;
     private double durationDTO;
     private double priceDTO;
+
+    private Long id;
+    private LocalDateTime createdDateTimeDTO;
+    private int customerRatingDTO;
+    private int driverRatingDTO;
+
+
 
     public double[] getStartDTO() {
         return startDTO;
@@ -88,6 +96,40 @@ public class RideRequestDTO {
         this.priceDTO = priceDTO;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public LocalDateTime getCreatedDateTimeDTO() {
+        return createdDateTimeDTO;
+    }
+
+    public void setCreatedDateTimeDTO(LocalDateTime createdDateTimeDTO) {
+        this.createdDateTimeDTO = createdDateTimeDTO;
+    }
+
+    public int getCustomerRatingDTO() {
+        return customerRatingDTO;
+    }
+
+    public void setCustomerRatingDTO(int customerRatingDTO) {
+        this.customerRatingDTO = customerRatingDTO;
+    }
+
+    public int getDriverRatingDTO() {
+        return driverRatingDTO;
+    }
+
+    public void setDriverRatingDTO(int driverRatingDTO) {
+        this.driverRatingDTO = driverRatingDTO;
+    }
+
+
+
     public RideRequestDTO() {
     }
     public RideRequestDTO(double [] startDTO, double [] endDTO,boolean active, CarClass carClassDTO, UserDTO userDTO,RideRequestStatus status) {
@@ -97,6 +139,15 @@ public class RideRequestDTO {
         this.carClassDTO = carClassDTO;
         this.userDTO = userDTO;
         this.status = status;
+    }
+
+    public RideRequestDTO(Long id, LocalDateTime createdDateTimeDTO, double distanceDTO, UserDTO userDTO, int customerRatingDTO, CarClass carClassDTO) {
+        this.id = id;
+        this.createdDateTimeDTO = createdDateTimeDTO;
+        this.distanceDTO = distanceDTO;
+        this.userDTO = userDTO;
+        this.customerRatingDTO = customerRatingDTO;
+        this.carClassDTO = carClassDTO;
     }
 
 }

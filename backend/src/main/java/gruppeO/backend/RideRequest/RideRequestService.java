@@ -6,6 +6,8 @@ import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static gruppeO.backend.benutzerverwaltung.userprofile.CarClass.*;
@@ -149,6 +151,44 @@ public double calculatePrice(RideRequestDTO rideRequest,RouteInfo routeInfo){
     }
     public Optional<RideRequest> getById(Long id) {
         return repository.findById(id);
+    }
+
+    //Distanz berechnen
+    public double calculateDistance(double startLat, double startLng, double endLat, double endLng) {
+
+        final int Radius = 6371;
+
+        double latDistance = Math.toRadians(endLat - startLat);
+        double lngDistance = Math.toRadians(endLng - startLng);
+
+        //Formel
+        double a = Math.pow(Math.sin(latDistance / 2), 2) +
+                Math.pow(Math.sin(lngDistance / 2), 2) *
+                        Math.cos(startLat) *
+                        Math.cos(endLat);
+
+        double c = 2 * Math.asin(Math.sqrt(a));
+        return Radius * c;
+    }
+
+    public List<RideRequest> findAll() { return repository.findAll(); }
+
+    public List<RideRequestDTO> getAllRideRequestDTO(double driverLat, double driverLng) {
+        List<RideRequestDTO> dtos = new ArrayList<>();
+        List<RideRequest> rideRequests = repository.findAll();
+
+        for (RideRequest ride : rideRequests) {
+            RideRequestDTO dto = new RideRequestDTO();
+            dto.setId(ride.getId());
+            dto.setCreatedDateTimeDTO(ride.getCreatedDateTime());
+            dto.setDistanceDTO(calculateDistance(driverLat, driverLng, ride.getStartLat(), ride.getStartLng()));
+            dto.setUserDTO(dto.getUserDTO());
+            dto.setCustomerRatingDTO(dto.getCustomerRatingDTO());
+            dto.setCarClassDTO(ride.getCarClass());
+            dtos.add(dto);
+
+        }
+        return dtos;
     }
 
 }
