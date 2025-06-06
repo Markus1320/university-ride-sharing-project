@@ -72,16 +72,12 @@ export class RideRequestServiceService {
 
   parseRideRequest(rideRequestJSON : any) : RideRequest{
     let rideRequest = new RideRequest();
-    console.log(rideRequestJSON);
-
     if(rideRequestJSON == null) return rideRequest;
 
-    rideRequest.start = rideRequestJSON.startDTO;
-    rideRequest.end = rideRequestJSON.endDTO;
-    rideRequest.isActive = rideRequestJSON.active;
+    Object.assign(rideRequest, rideRequestJSON);
+
     rideRequest.user = parseUser(rideRequestJSON.userDTO);
 
-    if(!rideRequest.isActive) return rideRequest;
     const carClassString = rideRequestJSON.carClassDTO.toString();
     rideRequest.carClass = carClassString == "SMALL" ?
       CarClass.SMALL :
