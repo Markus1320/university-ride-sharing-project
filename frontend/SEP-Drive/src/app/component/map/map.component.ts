@@ -43,6 +43,7 @@ export class MapComponent implements AfterViewInit{
     this.showRoute(value);
   }
 
+  @Input("showFahrSim") public showFahrSim: boolean = false;
   ngAfterViewInit() {
     this.markerIcon = leaflet.icon({
       iconUrl: 'assets/marker-icon.png',
