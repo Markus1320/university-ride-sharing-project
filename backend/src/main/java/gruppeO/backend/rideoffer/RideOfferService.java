@@ -39,7 +39,7 @@ public class RideOfferService {
         RideOffer offer = offerRepository.findById(offerId)
                 .orElseThrow(() -> new IllegalArgumentException("Angebot nicht gefunden"));
 
-        if (!offer.getRideRequest().getUser().equals(customer)) {
+        if (!offer.getRideRequest().getKundeRQ().equals(customer)) {
             throw new IllegalStateException("Du darfst dieses Angebot nicht annehmen.");
         }
 
@@ -60,7 +60,7 @@ public class RideOfferService {
         RideOffer offer = offerRepository.findById(offerId)
                 .orElseThrow(() -> new IllegalArgumentException("Angebot nicht gefunden"));
 
-        if (!offer.getRideRequest().getUser().equals(customer)) {
+        if (!offer.getRideRequest().getKundeRQ().equals(customer)) {
             throw new IllegalStateException("Du darfst dieses Angebot nicht ablehnen.");
         }
 
