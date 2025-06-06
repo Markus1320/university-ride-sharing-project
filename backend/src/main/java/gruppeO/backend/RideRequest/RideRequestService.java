@@ -182,11 +182,10 @@ public double calculatePrice(RideRequestDTO rideRequest,RouteInfo routeInfo){
             dto.setId(ride.getId());
             dto.setCreatedDateTimeDTO(ride.getCreatedDateTime());
             dto.setDistanceDTO(calculateDistance(driverLat, driverLng, ride.getStartLat(), ride.getStartLng()));
-            dto.setUserDTO(dto.getUserDTO());
-            dto.setCustomerRatingDTO(dto.getCustomerRatingDTO());
+            dto.setUserDTO(new UserDTO(ride.getKundeRQ()));
+            dto.setCustomerRatingDTO(ride.getCustomerRating());
             dto.setCarClassDTO(ride.getCarClass());
             dtos.add(dto);
-
         }
         return dtos;
     }
