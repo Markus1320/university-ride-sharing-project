@@ -1,6 +1,5 @@
 package gruppeO.backend.RideRequest;
 
-import gruppeO.backend.RideHistory.RideHistory;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import jakarta.persistence.*;

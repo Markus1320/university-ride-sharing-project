@@ -1,5 +1,6 @@
 package gruppeO.backend.RideRequest;
 
+//import gruppeO.backend.TripPlanning.TripPlanningService;
 import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
@@ -7,12 +8,18 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+import static gruppeO.backend.benutzerverwaltung.userprofile.CarClass.*;
+import static gruppeO.backend.config.TestRoute.distance;
+
 @Service
 public class RideRequestService {
     private final RideRequestRepository repository;
+   // private final TripPlanningService tripPlanningService;
 
-    public RideRequestService(RideRequestRepository repository) {
+    public RideRequestService(RideRequestRepository repository){
+    //TripPlanningService tripPlanningService
         this.repository = repository;
+       // this.tripPlanningService = tripPlanningService;
     }
 
     public void createRideRequest(RideRequestDTO rideRequest, User user) {
@@ -39,9 +46,22 @@ public class RideRequestService {
         newRideRequest.setCarClass(rideRequest.getCarClassDTO());
         newRideRequest.setStatus(RideRequestStatus.AKTIV);
         newRideRequest.setActive(true);
-        newRideRequest.setUser(user);
+        newRideRequest.setKundeRQ(user);
+        RouteService routeService = new RouteService();
+       newRideRequest.setRouteInfo(routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()));
+       double price=calculatePrice(rideRequest,newRideRequest.getRouteInfo());
+        newRideRequest.setPrice(price);
+        //Fahrplanung
+        /*
+        newRideRequest.setPrice(rideRequest.getPriceDTO());
+        newRideRequest.setDistance(rideRequest.getDistanceDTO());
+        newRideRequest.getDuration(rideRequest.getDurationDTO());
+        */
+
+
         //specihern der Fahranfrage
         this.repository.save(newRideRequest);
+        //tripPlanningService.savePlanTrip(newRideRequest);
 
 
     }
@@ -73,6 +93,21 @@ public class RideRequestService {
         }
     }
 
+public double calculatePrice(RideRequestDTO rideRequest,RouteInfo routeInfo){
+    double rate=0;
+    switch(rideRequest.getCarClassDTO()){
+        case SMALL:
+            rate=1.0;
+            break;
+        case MEDIUM:
+            rate=2.0;
+            break;
+        case DELUXE:
+            rate=12.0;
+    }
+    return rate* routeInfo.getDistance();
+}
+
 
 
     //aktive Fahranfrage prüfen
@@ -101,6 +136,9 @@ public class RideRequestService {
         Optional<RideRequest> exists = this.repository.findByUserAndActive(user.getId());
         //wenn ein Nutzer gefunden wurde, mit aktiver Fahranfrage
         if (exists.isPresent()) {
+            if(exists.get().getStatus()==RideRequestStatus.ANGENOMMEN){
+                throw new IllegalArgumentException("Sie haben die Fahrnafrae bereits angenommen.");
+            }
             //diese holen und
             RideRequest deleteRideRequest = exists.get();
             //löschen der Fahranfrage

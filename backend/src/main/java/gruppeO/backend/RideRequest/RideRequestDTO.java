@@ -11,6 +11,9 @@ public class RideRequestDTO {
     private CarClass carClassDTO;
     private UserDTO userDTO;
     private RideRequestStatus status;
+    private double distanceDTO;
+    private double durationDTO;
+    private double priceDTO;
 
     public double[] getStartDTO() {
         return startDTO;
@@ -59,6 +62,30 @@ public class RideRequestDTO {
 
     public void setStatus(RideRequestStatus status) {
         this.status = status;
+    }
+
+    public double getDistanceDTO() {
+        return distanceDTO;
+    }
+
+    public void setDistanceDTO(double distanceDTO) {
+        this.distanceDTO = distanceDTO;
+    }
+
+    public double getDurationDTO() {
+        return durationDTO;
+    }
+
+    public void setDurationDTO(double durationDTO) {
+        this.durationDTO = durationDTO;
+    }
+
+    public double getPriceDTO() {
+        return priceDTO;
+    }
+
+    public void setPriceDTO(double priceDTO) {
+        this.priceDTO = priceDTO;
     }
 
     public RideRequestDTO() {
