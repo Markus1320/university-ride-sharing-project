@@ -141,13 +141,14 @@ public class RideRequestDTO {
         this.status = status;
     }
 
-    public RideRequestDTO(Long id, LocalDateTime createdDateTimeDTO, double distanceDTO, UserDTO userDTO, int customerRatingDTO, CarClass carClassDTO) {
+    public RideRequestDTO(Long id, LocalDateTime createdDateTimeDTO, UserDTO userDTO, int customerRatingDTO, CarClass carClassDTO, double [] startDTO, double [] endDTO) {
         this.id = id;
         this.createdDateTimeDTO = createdDateTimeDTO;
-        this.distanceDTO = distanceDTO;
         this.userDTO = userDTO;
         this.customerRatingDTO = customerRatingDTO;
         this.carClassDTO = carClassDTO;
+        this.startDTO = startDTO;
+        this.endDTO = endDTO;
     }
 
 }

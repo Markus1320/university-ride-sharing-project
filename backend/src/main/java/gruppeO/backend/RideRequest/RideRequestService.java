@@ -153,27 +153,11 @@ public double calculatePrice(RideRequestDTO rideRequest,RouteInfo routeInfo){
         return repository.findById(id);
     }
 
-    //Distanz berechnen
-    public double calculateDistance(double startLat, double startLng, double endLat, double endLng) {
-
-        final int Radius = 6371;
-
-        double latDistance = Math.toRadians(endLat - startLat);
-        double lngDistance = Math.toRadians(endLng - startLng);
-
-        //Formel
-        double a = Math.pow(Math.sin(latDistance / 2), 2) +
-                Math.pow(Math.sin(lngDistance / 2), 2) *
-                        Math.cos(startLat) *
-                        Math.cos(endLat);
-
-        double c = 2 * Math.asin(Math.sqrt(a));
-        return Radius * c;
-    }
 
     public List<RideRequest> findAll() { return repository.findAll(); }
 
-    public List<RideRequestDTO> getAllRideRequestDTO(double driverLat, double driverLng) {
+
+    public List<RideRequestDTO> getAllRideRequestDTO() {
         List<RideRequestDTO> dtos = new ArrayList<>();
         List<RideRequest> rideRequests = repository.findAll();
 
@@ -181,11 +165,13 @@ public double calculatePrice(RideRequestDTO rideRequest,RouteInfo routeInfo){
             RideRequestDTO dto = new RideRequestDTO();
             dto.setId(ride.getId());
             dto.setCreatedDateTimeDTO(ride.getCreatedDateTime());
-            dto.setDistanceDTO(calculateDistance(driverLat, driverLng, ride.getStartLat(), ride.getStartLng()));
             dto.setUserDTO(new UserDTO(ride.getKundeRQ()));
             dto.setCustomerRatingDTO(ride.getCustomerRating());
             dto.setCarClassDTO(ride.getCarClass());
+            dto.setStartDTO(new double[]{ride.getStartLat(), ride.getStartLng()});
+            dto.setEndDTO(new double[]{ride.getEndLat(), ride.getEndLng()});
             dtos.add(dto);
+
         }
         return dtos;
     }

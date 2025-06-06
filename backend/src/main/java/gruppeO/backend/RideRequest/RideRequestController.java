@@ -88,9 +88,9 @@ public class RideRequestController {
 
      //Liste
 
-    @GetMapping("/all/{driverLat}/{driverLng}")
-    public ResponseEntity<List<RideRequestDTO>> getAllRideRequestDTO(@PathVariable double driverLat, @PathVariable double driverLng) {
-        List<RideRequestDTO> rideRequestDto = rideRequestService.getAllRideRequestDTO(driverLat, driverLng);
+    @GetMapping("/all")
+    public ResponseEntity<List<RideRequestDTO>> getAllRideRequestDTO() {
+        List<RideRequestDTO> rideRequestDto = rideRequestService.getAllRideRequestDTO();
         return ResponseEntity.ok(rideRequestDto);
 
     }
