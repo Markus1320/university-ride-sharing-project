@@ -16,13 +16,13 @@ public class AccountController {
         this.accountService = accountService;
     }
 
-    @PostMapping("/{userId}/deposit")
+    @PostMapping("/{userId}/deposit/{amount}")
     public ResponseEntity<String> deposit(@PathVariable long userId, @PathVariable BigDecimal amount) {
         accountService.deposit(userId, amount);
         return ResponseEntity.ok("Einzahlung erfolgreich!");
     }
 
-    @PostMapping("/transfer")
+    @PostMapping("/transfer/{toUserId}")
     public ResponseEntity<String> transfer(@RequestBody long fromUserId, @PathVariable long toUserId, @RequestBody BigDecimal amount) {
         boolean success = accountService.transfer(fromUserId, toUserId, amount);
         if (success) {

@@ -2,7 +2,6 @@
 package gruppeO.backend.config;
 
 import gruppeO.backend.Account.Account;
-import gruppeO.backend.Account.AccountRepository;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import gruppeO.backend.benutzerverwaltung.UserService;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
@@ -34,7 +33,7 @@ public class InitDatabaseTestData {
     }
 
     @Bean
-    CommandLineRunner initDatabase(UserRepository repo, UserRepository userRepository, AccountRepository accountRepository) {
+    CommandLineRunner initDatabase(UserRepository repo, UserRepository userRepository) {
         return args -> {
             if (userservice.getUserByUsername("Max").isEmpty()) {
 
@@ -130,6 +129,8 @@ public class InitDatabaseTestData {
                 newUser.setRating(3);
                 newUser.setTotalRides(42);
                 newUser.setProfilePictureFile("");
+                newUser.setOtpVerified(true);
+                newUser.setLastVerificationDate(LocalDateTime.now());
 
                 Account account = new Account();
                 account.setBalance(new BigDecimal(100));
@@ -153,6 +154,8 @@ public class InitDatabaseTestData {
                 newUser.setRating(3);
                 newUser.setTotalRides(42);
                 newUser.setProfilePictureFile("");
+                newUser.setOtpVerified(true);
+                newUser.setLastVerificationDate(LocalDateTime.now());
 
                 // Account anlegen und mit User verknüpfen
                 Account account = new Account();
