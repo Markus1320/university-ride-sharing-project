@@ -1,11 +1,11 @@
 package gruppeO.backend.RideRequest;
 
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-
+import gruppeO.backend.RideHistory.RideHistory;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 
 @Entity
@@ -22,6 +22,8 @@ public class RideRequest {
     private double endLat;
     private double endLng;
 
+    private double price;
+
     //Autoklasse
     @Enumerated(EnumType.STRING)
     private CarClass carClass;
@@ -32,22 +34,24 @@ public class RideRequest {
     private boolean active;
 
     @OneToOne
-    private User user;
+    private User KundeRQ;
+    @OneToOne
+    private User FahrerRQ;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    private RouteInfo routeInfo;
+  //RouteInfo
+
     //kostruktor
     //Default
     public RideRequest() {}
 
-    public RideRequest(double startLat, double startLng, double endLat, double endLng,CarClass carClass, boolean active, User user) {
+    public RideRequest(double startLat, double startLng, double endLat, double endLng,CarClass carClass, boolean active, User KundeRQ) {
     this.startLat = startLat;
     this.startLng = startLng;
     this.endLat = endLat;
     this.endLng = endLng;
     this.carClass = carClass;
     this.active = active;
-    this.user = user;
+    this.KundeRQ = KundeRQ;
     }
 
     //Getter und Setter
@@ -117,20 +121,34 @@ public class RideRequest {
         this.active = active;
     }
 
-    public User getUser() {
-        return user;
-    }
 
-    public void setUser(User user) {
-        this.user = user;
-    }
+@JdbcTypeCode(SqlTypes.JSON)
+
+  private  RouteInfo routeInfo;
 
     public RouteInfo getRouteInfo() {
+
         return routeInfo;
     }
 
     public void setRouteInfo(RouteInfo routeInfo) {
         this.routeInfo = routeInfo;
     }
+
+    public double getPrice() {
+        return price;
     }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public User getKundeRQ() {
+        return KundeRQ;
+    }
+
+    public void setKundeRQ(User kundeRQ) {
+        KundeRQ = kundeRQ;
+    }
+}
 
