@@ -149,5 +149,13 @@ public class RideRequest {
     public void setKundeRQ(User kundeRQ) {
         KundeRQ = kundeRQ;
     }
+
+    public User getFahrerRQ() {
+        return FahrerRQ;
+    }
+
+    public void setFahrerRQ(User fahrerRQ) {
+        FahrerRQ = fahrerRQ;
+    }
 }
 
