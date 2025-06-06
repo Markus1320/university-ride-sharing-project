@@ -17,7 +17,7 @@
 
       <li><span class="label">Rating:</span> <span class="value">{{ user.rating }}</span></li>
       <li><span class="label">Fahrten:</span> <span class="value">{{ user.totalRides }}</span></li>
-      <li *ngIf="ownProfile"><span class="label">Kontostand:</span> <span class="value">{{ balance }}</span></li>
+      <li *ngIf="ownProfile"><span class="label">Kontostand:</span> <span class="value">{{ user.balance }}</span></li>
     </ul>
 
     <button class="buttonclass" *ngIf="ownProfile" (click)="toggleBalanceMenu()">
@@ -124,7 +124,7 @@
           <td>{{ drive.time }}</td>
           <td>{{ drive.distance }}km</td>
           <td>{{ drive.duration }}min</td>
-          <td>EUR {{ drive.price }}</td>
+          <td>{{ drive.price }} €</td>
           <td *ngIf="user.role==UserRole.DRIVER">{{ drive.customer }}</td>
           <td *ngIf="user.role==UserRole.DRIVER">{{ drive.usernameC }}</td>
           <td>{{ drive.ratingC }}/5</td>

@@ -55,19 +55,47 @@ export class UserprofileComponent implements OnInit {
   errorMessage = "";
 
   toggleBalanceMenu() {
+    if(this.balanceMenu) {
+      this.refresh()
+    }
     this.balanceMenu = !this.balanceMenu;
   }
 
-  increaseBalance(){
-    if(this.paymentData.amount && this.balance + this.paymentData.amount < 500) {
-      this.balance += this.paymentData.amount;
-      this.successMessage = "Zahlung erfolgreich!"
-      this.errorMessage = ""
+  increaseBalance() {
+    if (this.paymentData.amount && this.balance + this.paymentData.amount < 500) {
+      const username = sessionStorage.getItem("username");
+      const password = sessionStorage.getItem("password");
+      const id = sessionStorage.getItem("id");
+      this.userService.deposit(username, password, id, this.paymentData.amount).subscribe({
+        next: () => {
+          this.successMessage = "Zahlung erfolgreich!";
+          this.errorMessage = ""
+        },
+        error: () => {
+          this.successMessage = "";
+          this.errorMessage = "Zahlung nicht erfolgt!"
+        }
+      })
     }
     else {
-      this.successMessage = ""
+      this.successMessage = "";
       this.errorMessage = "Maximaler Kontostand erreicht!"
     }
+  }
+
+  refresh() {
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+    const id = sessionStorage.getItem("id");
+
+    if(!username || !password) return;
+
+    this.route.params.subscribe(params => {
+      const id : number = params['id'];
+      this.userService.getUser(username, password, id).subscribe((value: User) => {
+        this.user = value;
+      });
+    });
   }
 
   // Fahrthistorie

@@ -68,6 +68,12 @@ export class UserServiceService {
     });
   }
 
+  public deposit(username : any, password : any, userId: any, amount: any) {
+    return this.http.post(backendUrl + '/api/account/' + userId +'/deposit/' + amount, {}, {
+      headers: getAuthenticationHeader(username, password), responseType: "text"
+    });
+  }
+
   public logout(username : string, password : string){
     return this.http.post(backendUrl + '/api/auth/logout', {}, {
       headers: getAuthenticationHeader(username, password), responseType: "text"

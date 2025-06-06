@@ -14,6 +14,7 @@ export class User {
   public profilePictureFile: string | null = null;
   public rating: number = 0;
   public totalRides: number = 0;
+  public balance: number = 0.00;
 
   public otpCode: string = "";
   public otpExpiry: Date = new Date();
