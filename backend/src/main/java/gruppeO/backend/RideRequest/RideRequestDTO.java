@@ -151,4 +151,5 @@ public class RideRequestDTO {
         this.endDTO = endDTO;
     }
 
+
 }

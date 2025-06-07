@@ -6,8 +6,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -88,13 +86,44 @@ public class RideRequestController {
 
      //Liste
 
-    @GetMapping("/all")
+    /*@GetMapping("/all")
     public ResponseEntity<List<RideRequestDTO>> getAllRideRequestDTO() {
         List<RideRequestDTO> rideRequestDto = rideRequestService.getAllRideRequestDTO();
         return ResponseEntity.ok(rideRequestDto);
 
+    }*/
+    @PostMapping("/submitRating")
+    public ResponseEntity<String> submitRating(@RequestParam long id, @RequestParam int rating, Principal principal) {
+
+        Optional<User> userOpt = userservice.getUserByUsername(principal.getName());
+        if (userOpt.isEmpty()) {
+            return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
+        }
+        try {
+            User user = userOpt.get();
+            UserDTO userDTO = userservice.toDTO(user);
+            rideRequestService.submitRating(id, rating, userDTO);
+            return new ResponseEntity<>("Erfolgreich bewertet", HttpStatus.OK);
+        }
+        catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
     }
 
+
+
+
+    @DeleteMapping ("/endDrive")
+    public ResponseEntity<String> endDrive(Principal principal) {
+        Optional<User> userOpt = userservice.getUserByUsername(principal.getName());
+        if (userOpt.isEmpty()) {
+            return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
+        }
+        User user = userOpt.get();
+        UserDTO userDTO = userservice.toDTO(user);
+        rideRequestService.endDrive(userDTO);
+        return new ResponseEntity<>("Ihre Fahrt wurde erfolgreich beendet und gespeichert!", HttpStatus.OK);
+    }
 
 
 }

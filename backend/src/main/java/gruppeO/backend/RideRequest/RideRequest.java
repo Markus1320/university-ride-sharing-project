@@ -3,9 +3,9 @@ package gruppeO.backend.RideRequest;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import jakarta.persistence.*;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 
@@ -23,7 +23,7 @@ public class RideRequest {
     private double endLat;
     private double endLng;
 
-    private double price;
+    private BigDecimal price;
 
     //Autoklasse
     @Enumerated(EnumType.STRING)
@@ -45,6 +45,8 @@ public class RideRequest {
     private int driverRating;
 
   //RouteInfo
+    private double distanceRQ;
+    private double durationRQ;
 
     //kostruktor
     //Default
@@ -140,7 +142,7 @@ public class RideRequest {
         this.active = active;
     }
 
-
+/*
 @JdbcTypeCode(SqlTypes.JSON)
 
   private  RouteInfo routeInfo;
@@ -153,12 +155,12 @@ public class RideRequest {
     public void setRouteInfo(RouteInfo routeInfo) {
         this.routeInfo = routeInfo;
     }
-
-    public double getPrice() {
+*/
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
@@ -208,6 +210,22 @@ public class RideRequest {
 
     public void setDriverRating(int driverRating) {
         this.driverRating = driverRating;
+    }
+
+    public double getDistanceRQ() {
+        return distanceRQ;
+    }
+
+    public void setDistanceRQ(double distanceRQ) {
+        this.distanceRQ = distanceRQ;
+    }
+
+    public double getDurationRQ() {
+        return durationRQ;
+    }
+
+    public void setDurationRQ(double durationRQ) {
+        this.durationRQ = durationRQ;
     }
 }
 

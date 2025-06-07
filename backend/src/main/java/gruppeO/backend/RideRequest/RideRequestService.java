@@ -1,27 +1,30 @@
 package gruppeO.backend.RideRequest;
 
 //import gruppeO.backend.TripPlanning.TripPlanningService;
+import gruppeO.backend.Account.AccountService;
+import gruppeO.backend.RideHistory.RideHistoryService;
 import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static gruppeO.backend.benutzerverwaltung.userprofile.CarClass.*;
-import static gruppeO.backend.config.TestRoute.distance;
-
 @Service
 public class RideRequestService {
     private final RideRequestRepository repository;
-   // private final TripPlanningService tripPlanningService;
+    private final RideHistoryService rideHistoryService;
+    private final AccountService accountService;
 
-    public RideRequestService(RideRequestRepository repository){
+    public RideRequestService(RideRequestRepository repository,@Lazy RideHistoryService rideHistoryService, AccountService accountService){
     //TripPlanningService tripPlanningService
         this.repository = repository;
-       // this.tripPlanningService = tripPlanningService;
+        this.rideHistoryService = rideHistoryService;
+        this.accountService = accountService;
     }
 
     public void createRideRequest(RideRequestDTO rideRequest, User user) {
@@ -50,11 +53,14 @@ public class RideRequestService {
         newRideRequest.setActive(true);
         newRideRequest.setKundeRQ(user);
         RouteService routeService = new RouteService();
-       newRideRequest.setRouteInfo(routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()));
-       double price=calculatePrice(rideRequest,newRideRequest.getRouteInfo());
+        newRideRequest.setDurationRQ(routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDuration());
+        newRideRequest.setDistanceRQ(routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDistance());
+
+       BigDecimal price=(calculatePrice(rideRequest,routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDistance()));
         newRideRequest.setPrice(price);
         //Fahrplanung
-        /*
+
+  /*
         newRideRequest.setPrice(rideRequest.getPriceDTO());
         newRideRequest.setDistance(rideRequest.getDistanceDTO());
         newRideRequest.getDuration(rideRequest.getDurationDTO());
@@ -94,21 +100,57 @@ public class RideRequestService {
             throw new validateRideRequestException("Bitte Fahrzeug Klasse eingeben");
         }
     }
-
-public double calculatePrice(RideRequestDTO rideRequest,RouteInfo routeInfo){
-    double rate=0;
-    switch(rideRequest.getCarClassDTO()){
-        case SMALL:
-            rate=1.0;
-            break;
-        case MEDIUM:
-            rate=2.0;
-            break;
-        case DELUXE:
-            rate=12.0;
+    //NEU preis berechenen
+    public BigDecimal calculatePrice(RideRequestDTO rideRequest,double distance){
+        double rate=0;
+        switch(rideRequest.getCarClassDTO()){
+            case SMALL:
+                rate=1.0;
+                break;
+            case MEDIUM:
+                rate=2.0;
+                break;
+            case DELUXE:
+                rate=12.0;
+        }
+        return BigDecimal.valueOf(rate*distance);
     }
-    return rate* routeInfo.getDistance();
+    //NEU
+public void submitRating(long id, int rating,UserDTO user){
+        Optional<RideRequest> exists = this.repository.findById(id);
+        if (exists.isPresent()) {
+            RideRequest rideRequest = exists.get();
+            if (user.getRole() == Role.DRIVER) {
+                rideRequest.setCustomerRating(rating);
+
+            }
+            else {
+                rideRequest.setDriverRating(rating);
+            }
+            repository.save(rideRequest);
+        }
+        else {
+            throw new IllegalArgumentException("Ihre Fahranfrages konnte nicht gefunden werden.");
+        }
+
 }
+//NEU bezahlen
+public void pay(RideRequest rideRequest){
+        accountService.transfer(rideRequest.getKundeRQ().getId(),rideRequest.getFahrerRQ().getId(),rideRequest.getPrice());
+
+}
+//NEU beenden
+public void endDrive(UserDTO user ){
+        Optional<RideRequest> exists = this.repository.findByUserAndActive(user.getId());
+        if (exists.isPresent()) {
+            RideRequest rideRequest = exists.get();
+            if (rideRequest.getStatus() == RideRequestStatus.BEENDET) {
+                rideHistoryService.saveMethod(rideRequest);
+                repository.delete(rideRequest);
+            }
+        }
+}
+
 
 
 
@@ -153,11 +195,27 @@ public double calculatePrice(RideRequestDTO rideRequest,RouteInfo routeInfo){
         return repository.findById(id);
     }
 
+    //Distanz berechnen
+    public double calculateDistance(double startLat, double startLng, double endLat, double endLng) {
+
+        final int Radius = 6371;
+
+        double latDistance = Math.toRadians(endLat - startLat);
+        double lngDistance = Math.toRadians(endLng - startLng);
+
+        //Formel
+        double a = Math.pow(Math.sin(latDistance / 2), 2) +
+                Math.pow(Math.sin(lngDistance / 2), 2) *
+                        Math.cos(startLat) *
+                        Math.cos(endLat);
+
+        double c = 2 * Math.asin(Math.sqrt(a));
+        return Radius * c;
+    }
 
     public List<RideRequest> findAll() { return repository.findAll(); }
 
-
-    public List<RideRequestDTO> getAllRideRequestDTO() {
+    public List<RideRequestDTO> getAllRideRequestDTO(double driverLat, double driverLng) {
         List<RideRequestDTO> dtos = new ArrayList<>();
         List<RideRequest> rideRequests = repository.findAll();
 
@@ -165,15 +223,15 @@ public double calculatePrice(RideRequestDTO rideRequest,RouteInfo routeInfo){
             RideRequestDTO dto = new RideRequestDTO();
             dto.setId(ride.getId());
             dto.setCreatedDateTimeDTO(ride.getCreatedDateTime());
-            dto.setUserDTO(new UserDTO(ride.getKundeRQ()));
-            dto.setCustomerRatingDTO(ride.getCustomerRating());
+            dto.setDistanceDTO(calculateDistance(driverLat, driverLng, ride.getStartLat(), ride.getStartLng()));
+            dto.setUserDTO(dto.getUserDTO());
+            dto.setCustomerRatingDTO(dto.getCustomerRatingDTO());
             dto.setCarClassDTO(ride.getCarClass());
-            dto.setStartDTO(new double[]{ride.getStartLat(), ride.getStartLng()});
-            dto.setEndDTO(new double[]{ride.getEndLat(), ride.getEndLng()});
             dtos.add(dto);
 
         }
         return dtos;
     }
+
 
 }
