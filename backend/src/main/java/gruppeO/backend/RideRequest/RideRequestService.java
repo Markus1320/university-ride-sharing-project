@@ -3,6 +3,7 @@ package gruppeO.backend.RideRequest;
 //import gruppeO.backend.TripPlanning.TripPlanningService;
 import gruppeO.backend.Account.AccountService;
 import gruppeO.backend.RideHistory.RideHistoryService;
+import gruppeO.backend.benutzerverwaltung.CalculateRating;
 import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
@@ -217,23 +218,34 @@ public void endDrive(UserDTO user ){
 
     public List<RideRequest> findAll() { return repository.findAll(); }
 
-    public List<RideRequestDTO> getAllRideRequestDTO(double driverLat, double driverLng) {
+    public List<RideRequestDTO> getAllRideRequestDTO() {
         List<RideRequestDTO> dtos = new ArrayList<>();
         List<RideRequest> rideRequests = repository.findAll();
 
-        for (RideRequest ride : rideRequests) {
-            RideRequestDTO dto = new RideRequestDTO();
-            dto.setId(ride.getId());
-            dto.setCreatedDateTimeDTO(ride.getCreatedDateTime());
-            dto.setDistanceDTO(calculateDistance(driverLat, driverLng, ride.getStartLat(), ride.getStartLng()));
-            dto.setUserDTO(dto.getUserDTO());
-            dto.setCustomerRatingDTO(dto.getCustomerRatingDTO());
-            dto.setCarClassDTO(ride.getCarClass());
-            dtos.add(dto);
+        CalculateRating calculateRating = new CalculateRating();
 
+        for (RideRequest ride : rideRequests) {
+            if (ride.getStatus() == RideRequestStatus.AKTIV) {
+                RideRequestDTO dto = new RideRequestDTO();
+
+                User kunde = ride.getKundeRQ();
+
+                dto.setId(ride.getId());
+                dto.setCreatedDateTimeDTO(ride.getCreatedDateTime());
+                dto.setUserDTO(new UserDTO(ride.getKundeRQ()));
+                dto.setCustomerRatingDTO(calculateRating.calculateCustomerRatings(kunde));
+                dto.setCarClassDTO(ride.getCarClass());
+                dto.setStartDTO(new double[]{ride.getStartLat(), ride.getStartLng()});
+                dto.setEndDTO(new double[]{ride.getEndLat(), ride.getEndLng()});
+                dtos.add(dto);
+            }
         }
+
+        if (dtos.isEmpty()) {
+            throw new validateRideRequestException("Keine aktiven Fahranfragen vorhanden.");
+        }
+
         return dtos;
     }
-
 
 }

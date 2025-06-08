@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -86,12 +87,12 @@ public class RideRequestController {
 
      //Liste
 
-    /*@GetMapping("/all")
+    @GetMapping("/all")
     public ResponseEntity<List<RideRequestDTO>> getAllRideRequestDTO() {
         List<RideRequestDTO> rideRequestDto = rideRequestService.getAllRideRequestDTO();
         return ResponseEntity.ok(rideRequestDto);
 
-    }*/
+    }
     @PostMapping("/submitRating")
     public ResponseEntity<String> submitRating(@RequestParam long id, @RequestParam int rating, Principal principal) {
 
