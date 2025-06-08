@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -52,6 +53,7 @@ public class RideRequestService {
         newRideRequest.setStatus(RideRequestStatus.AKTIV);
         newRideRequest.setActive(true);
         newRideRequest.setKundeRQ(user);
+        newRideRequest.setCreatedDateTime(LocalDateTime.now());
         RouteService routeService = new RouteService();
         newRideRequest.setDurationRQ(routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDuration());
         newRideRequest.setDistanceRQ(routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDistance());
