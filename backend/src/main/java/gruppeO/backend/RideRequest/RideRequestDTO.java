@@ -1,5 +1,6 @@
 package gruppeO.backend.RideRequest;
 
+import gruppeO.backend.benutzerverwaltung.Bewertung;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 
@@ -18,8 +19,8 @@ public class RideRequestDTO {
 
     private Long id;
     private LocalDateTime createdDateTimeDTO;
-    private int customerRatingDTO;
-    private int driverRatingDTO;
+    private double customerRatingDTO;
+    private double driverRatingDTO;
 
 
 
@@ -112,19 +113,19 @@ public class RideRequestDTO {
         this.createdDateTimeDTO = createdDateTimeDTO;
     }
 
-    public int getCustomerRatingDTO() {
+    public double getCustomerRatingDTO() {
         return customerRatingDTO;
     }
 
-    public void setCustomerRatingDTO(int customerRatingDTO) {
+    public void setCustomerRatingDTO(double customerRatingDTO) {
         this.customerRatingDTO = customerRatingDTO;
     }
 
-    public int getDriverRatingDTO() {
+    public double getDriverRatingDTO() {
         return driverRatingDTO;
     }
 
-    public void setDriverRatingDTO(int driverRatingDTO) {
+    public void setDriverRatingDTO(double driverRatingDTO) {
         this.driverRatingDTO = driverRatingDTO;
     }
 

@@ -8,6 +8,8 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class User {
@@ -38,8 +40,15 @@ public class User {
     @Lob
     private String profilePictureFile;
 
+    //Geldkonto
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private Account account;
+
+    //Bewertung
+    @OneToMany
+    private List<Bewertung> bewertungen = new ArrayList<>();
+
+
 
     public User() {}
 
@@ -183,4 +192,18 @@ public class User {
     public void setAccount(Account account) {
         this.account = account;
     }
+
+    public List<Bewertung> getBewertungen() {
+        return bewertungen;
+    }
+
+    public void setBewertungen(List<Bewertung> bewertungen) {
+        this.bewertungen = bewertungen;
+    }
+
+    public void fuegeBewertungHinzu(Bewertung bewertung) {
+        bewertungen.add(bewertung);
+    }
+
+
 }
