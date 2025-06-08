@@ -22,6 +22,7 @@ import {RideRequestActiveComponent} from "./component/ride-request-active/ride-r
 import { FahrsimComponent } from './component/fahrsim/fahrsim.component';
 import {RideRequestSelectionComponent} from "./component/ride-request-selection/ride-request-selection.component";
 import {PositionSelectionComponent} from "./component/position-selection/position-selection.component";
+import {RatingComponent} from "./component/rating/rating.component";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -37,7 +38,8 @@ import {PositionSelectionComponent} from "./component/position-selection/positio
     RideRequestActiveComponent,
     FahrsimComponent,
     RideRequestSelectionComponent,
-    PositionSelectionComponent
+    PositionSelectionComponent,
+    RatingComponent
   ],
   bootstrap: [AppComponent],
   imports: [AppRoutingModule, BrowserModule,
