@@ -85,14 +85,13 @@ public class RideRequestController {
          return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
      }
 
-     //Liste
-
+     //Liste der Fahranfragen
     @GetMapping("/all")
     public ResponseEntity<List<RideRequestDTO>> getAllRideRequestDTO() {
         List<RideRequestDTO> rideRequestDto = rideRequestService.getAllRideRequestDTO();
         return ResponseEntity.ok(rideRequestDto);
-
     }
+
     @PostMapping("/submitRating")
     public ResponseEntity<String> submitRating(@RequestParam long id, @RequestParam int rating, Principal principal) {
 

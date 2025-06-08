@@ -199,26 +199,10 @@ public void endDrive(UserDTO user ){
         return repository.findById(id);
     }
 
-    //Distanz berechnen
-    public double calculateDistance(double startLat, double startLng, double endLat, double endLng) {
-
-        final int Radius = 6371;
-
-        double latDistance = Math.toRadians(endLat - startLat);
-        double lngDistance = Math.toRadians(endLng - startLng);
-
-        //Formel
-        double a = Math.pow(Math.sin(latDistance / 2), 2) +
-                Math.pow(Math.sin(lngDistance / 2), 2) *
-                        Math.cos(startLat) *
-                        Math.cos(endLat);
-
-        double c = 2 * Math.asin(Math.sqrt(a));
-        return Radius * c;
-    }
-
+    //Alle Fahranfragen ausgeben
     public List<RideRequest> findAll() { return repository.findAll(); }
 
+    //Nur aktive Fahranfragen als DTO ausgeben
     public List<RideRequestDTO> getAllRideRequestDTO() {
         List<RideRequestDTO> dtos = new ArrayList<>();
         List<RideRequest> rideRequests = repository.findAll();
