@@ -1,0 +1,14 @@
+<div class = rating-wrapper>
+  <h3>Fahrt bewerten!</h3>
+  <div class="star-wrapper">
+    <button class="star-button" *ngFor="let _ of [].constructor(filledCount); let i = index" (click)="rate(-(filledCount-i)+1)">
+      <img src='assets/goldMarioStar.svg' width="50">
+    </button>
+    <button class="star-button" *ngFor="let _ of [].constructor(emptyCount); let i = index" (click)="rate(i+1)">
+      <img src='assets/emptyMarioStar.svg' width="50">
+    </button>
+  </div>
+  <br>
+  <button class="app-button" (click)="saveRating()">Rating abschicken
+  </button>
+</div>
