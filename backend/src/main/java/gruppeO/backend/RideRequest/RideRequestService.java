@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -114,9 +115,9 @@ public class RideRequestService {
                 rate=2.0;
                 break;
             case DELUXE:
-                rate=12.0;
+                rate=10.0;
         }
-        return BigDecimal.valueOf(rate*distance);
+        return BigDecimal.valueOf(rate*distance).setScale(2, RoundingMode.HALF_UP);
     }
     //NEU
 public void submitRating(long id, int rating,UserDTO user){
