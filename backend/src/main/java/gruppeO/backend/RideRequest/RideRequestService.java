@@ -22,12 +22,14 @@ public class RideRequestService {
     private final RideRequestRepository repository;
     private final RideHistoryService rideHistoryService;
     private final AccountService accountService;
+    private final CalculateRating calculateRating;
 
-    public RideRequestService(RideRequestRepository repository,@Lazy RideHistoryService rideHistoryService, AccountService accountService){
+    public RideRequestService(RideRequestRepository repository,@Lazy RideHistoryService rideHistoryService, AccountService accountService, CalculateRating calculateRating){
     //TripPlanningService tripPlanningService
         this.repository = repository;
         this.rideHistoryService = rideHistoryService;
         this.accountService = accountService;
+        this.calculateRating = calculateRating;
     }
 
     public void createRideRequest(RideRequestDTO rideRequest, User user) {
@@ -124,14 +126,23 @@ public void submitRating(long id, int rating,UserDTO user){
         Optional<RideRequest> exists = this.repository.findById(id);
         if (exists.isPresent()) {
             RideRequest rideRequest = exists.get();
+
             if (user.getRole() == Role.DRIVER) {
+
                 rideRequest.setCustomerRating(rating);
+                calculateRating.addRating(rideRequest.getKundeRQ().getId(),rating);
 
             }
             else {
                 rideRequest.setDriverRating(rating);
+                calculateRating.addRating(rideRequest.getFahrerRQ().getId(),rating);
             }
+
             repository.save(rideRequest);
+
+           // endDrive(user);
+
+
         }
         else {
             throw new IllegalArgumentException("Ihre Fahranfrages konnte nicht gefunden werden.");
@@ -139,19 +150,31 @@ public void submitRating(long id, int rating,UserDTO user){
 
 }
 //NEU bezahlen
-public void pay(RideRequest rideRequest){
-        accountService.transfer(rideRequest.getKundeRQ().getId(),rideRequest.getFahrerRQ().getId(),rideRequest.getPrice());
+//public void pay(RideRequest rideRequest){
+    public void pay(long id){
+      Optional < RideRequest> rideRequest = this.repository.findById(id);
+      if(rideRequest.isPresent()) {
+          RideRequest toPayRideRequest = rideRequest.get();
+          accountService.transfer(toPayRideRequest.getKundeRQ().getId(),toPayRideRequest.getFahrerRQ().getId(),toPayRideRequest.getPrice());
+      }
+     else
+         throw new IllegalArgumentException("Die Fahranfrage wurde nicht gefunden");
 
 }
 //NEU beenden
 public void endDrive(UserDTO user ){
+
         Optional<RideRequest> exists = this.repository.findByUserAndActive(user.getId());
         if (exists.isPresent()) {
             RideRequest rideRequest = exists.get();
-            if (rideRequest.getStatus() == RideRequestStatus.BEENDET) {
+           if (rideRequest.getStatus() == RideRequestStatus.BEENDET) {
                 rideHistoryService.saveMethod(rideRequest);
                 repository.delete(rideRequest);
+
             }
+        }
+        else{
+            throw new IllegalArgumentException("Fahranfrage nicht gefunden");
         }
 }
 
@@ -161,7 +184,7 @@ public void endDrive(UserDTO user ){
     //aktive Fahranfrage prüfen
 
     public RideRequestDTO activeRideRequest(UserDTO user) {
-        Optional<RideRequest> exists = repository.findByUserAndActive(user.getId());
+        Optional<RideRequest> exists =  this.repository.findByUserAndActive(user.getId());
         if (exists.isPresent()) {
             RideRequest activeRideRequest = exists.get();
             RideRequestDTO activeRideRequestDTO =
@@ -207,7 +230,7 @@ public void endDrive(UserDTO user ){
         List<RideRequestDTO> dtos = new ArrayList<>();
         List<RideRequest> rideRequests = repository.findAll();
 
-        CalculateRating calculateRating = new CalculateRating();
+        //CalculateRating calculateRating = new CalculateRating();
 
         for (RideRequest ride : rideRequests) {
             if (ride.getStatus() == RideRequestStatus.AKTIV) {
@@ -218,7 +241,8 @@ public void endDrive(UserDTO user ){
                 dto.setId(ride.getId());
                 dto.setCreatedDateTimeDTO(ride.getCreatedDateTime());
                 dto.setUserDTO(new UserDTO(ride.getKundeRQ()));
-                dto.setCustomerRatingDTO(calculateRating.calculateCustomerRatings(kunde));
+               // dto.setCustomerRatingDTO(calculateRating.calculateCustomerRatings(kunde));
+                dto.setCustomerRatingDTO(kunde.getRating());
                 dto.setCarClassDTO(ride.getCarClass());
                 dto.setStartDTO(new double[]{ride.getStartLat(), ride.getStartLng()});
                 dto.setEndDTO(new double[]{ride.getEndLat(), ride.getEndLng()});
