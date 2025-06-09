@@ -1,12 +1,19 @@
 package gruppeO.backend.benutzerverwaltung;
 
+
+
+import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 import java.util.List;
-
+@Service
 public class CalculateRating {
+    private final UserRepository userRepository;
+    private final BewertungRepository bewertungRepository;
 
-    public CalculateRating() {
-
+    public CalculateRating( UserRepository userRepository, BewertungRepository bewertungRepository) {
+        this.userRepository = userRepository;
+        this.bewertungRepository = bewertungRepository;
     }
 
     public List<Integer> getAllRatingsPerPerson(User user) {
@@ -37,6 +44,49 @@ public class CalculateRating {
         return ratingsPerDriver;
     }
 
+    public void addRating(long id, int Rating) {
+      User user=userRepository.findById(id).get();
+      Bewertung bewertung=new Bewertung();
+      bewertung.setWert(Rating);
+      if(user.getRole() == Role.CUSTOMER) {
+          bewertung.setKunde(user);
+      }
+      else{
+          bewertung.setFahrer(user);
+      }
+      this.bewertungRepository.save(bewertung);
+      updateRating(id);
+
+
+    }
+
+    public void updateRating(long id){
+        User user=userRepository.findById(id).get();
+        List <Bewertung> userBewertung=new ArrayList<>();
+        if(user.getRole() == Role.CUSTOMER) {
+            userBewertung=bewertungRepository.findAllBykunde_Id(id);
+        }
+        else{
+            userBewertung=bewertungRepository.findAllByfahrer_Id(id);
+        }
+        double sum=0;
+
+        if(userBewertung.isEmpty()){
+            user.setRating(0);
+        }
+        else {
+            for (Bewertung bewertung : userBewertung) {
+                sum += bewertung.getWert();
+            }
+            sum = sum / userBewertung.size();
+
+            user.setRating(sum);
+        }
+        userRepository.save(user);
+        System.out.println(sum);
+    }
+
+/*
     public double calculateMeanRating(User user, Role role) {
         if (user.getRole() != role) {
             return 0;
@@ -53,6 +103,7 @@ public class CalculateRating {
             sum += bewertung.getWert();
         }
         return sum / bewertungen.size();
+
     }
 
     public double calculateCustomerRatings(User user) {
@@ -63,5 +114,6 @@ public class CalculateRating {
         return calculateMeanRating(user, Role.DRIVER);
     }
 
-
+*/
 }
+

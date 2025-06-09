@@ -12,7 +12,9 @@ public class Bewertung {
     private int wert;
 
     @ManyToOne
-    private User user;
+    private User fahrer;
+    @ManyToOne
+    private User kunde;
 
     public Bewertung() {}
 
@@ -31,6 +33,22 @@ public class Bewertung {
 
     public int getWert() {
         return wert;
+    }
+
+    public User getFahrer() {
+        return fahrer;
+    }
+
+    public void setFahrer(User fahrer) {
+        this.fahrer = fahrer;
+    }
+
+    public User getKunde() {
+        return kunde;
+    }
+
+    public void setKunde(User kunde) {
+        this.kunde = kunde;
     }
 
     public void setWert(int wert) {
