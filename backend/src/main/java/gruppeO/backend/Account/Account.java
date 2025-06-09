@@ -1,5 +1,6 @@
 package gruppeO.backend.Account;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import gruppeO.backend.benutzerverwaltung.User;
 import jakarta.persistence.*;
 
@@ -18,6 +19,7 @@ public class Account {
 
     @OneToOne
     @JoinColumn(name = "userid", nullable = false)
+    @JsonBackReference
     private User user;
 
     public Account() {}

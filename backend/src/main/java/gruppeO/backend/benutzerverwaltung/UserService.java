@@ -4,13 +4,11 @@ import gruppeO.backend.benutzerverwaltung.userprofile.Customer;
 import gruppeO.backend.benutzerverwaltung.userprofile.CustomerService;
 import gruppeO.backend.benutzerverwaltung.userprofile.Driver;
 import gruppeO.backend.benutzerverwaltung.userprofile.DriverService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 //Service Klasse (Business Layer)
 @Service

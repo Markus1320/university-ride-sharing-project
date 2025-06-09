@@ -1,6 +1,7 @@
 package gruppeO.backend.benutzerverwaltung;
 
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import gruppeO.backend.Account.Account;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import jakarta.persistence.*;
@@ -42,6 +43,7 @@ public class User {
 
     //Geldkonto
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @JsonManagedReference
     private Account account;
 
     //Bewertung

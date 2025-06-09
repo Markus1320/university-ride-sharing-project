@@ -134,5 +134,4 @@ public class UserDTO {
     public void setBalance(BigDecimal balance) {
         this.balance = balance;
     }
-
 }
