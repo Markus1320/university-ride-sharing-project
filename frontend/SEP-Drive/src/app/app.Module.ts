@@ -23,6 +23,7 @@ import { FahrsimComponent } from './component/fahrsim/fahrsim.component';
 import {RideRequestSelectionComponent} from "./component/ride-request-selection/ride-request-selection.component";
 import {PositionSelectionComponent} from "./component/position-selection/position-selection.component";
 import {RatingComponent} from "./component/rating/rating.component";
+import {RideOfferServiceService} from "./service/ride-offer-service.service";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -48,6 +49,7 @@ import {RatingComponent} from "./component/rating/rating.component";
     {provide: UserServiceService},
     {provide: RouteServiceService},
     {provide: RideRequestServiceService},
+    {provide: RideOfferServiceService},
     provideHttpClient(withInterceptorsFromDi())
   ]})
 export class AppModule {

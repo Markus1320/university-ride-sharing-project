@@ -78,6 +78,7 @@ export class RideRequestServiceService {
     Object.assign(rideRequest, rideRequestJSON);
 
     rideRequest.user = parseUser(rideRequestJSON.userDTO);
+    rideRequest.isActive = rideRequestJSON.active;
     rideRequest.start = rideRequestJSON.startDTO;
     rideRequest.end = rideRequestJSON.endDTO;
 

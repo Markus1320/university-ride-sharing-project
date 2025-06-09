@@ -21,6 +21,15 @@ export class RideOfferServiceService {
       }));
   }
 
+  public withdrawOffer(username : string, password : string, offerId : number) : Observable<string> {
+    const header = getAuthenticationHeader(username, password);
+
+    return this.http.delete(backendUrl + "/api/offer/withdraw?offerId=" + offerId, {
+      headers: header,
+      responseType: "text"
+    });
+  }
+
   private parseOffer(offerJSON : any) : RideOffer {
     let offer : RideOffer = new RideOffer();
 

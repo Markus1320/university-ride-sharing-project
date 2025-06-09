@@ -1,6 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
 :root {
-  --main-blue: #436cbf;
+  --app-blue: #436cbf;
+  --app-blue-hover: #6791e6;
+  --app-blue-active: #264d99;
+
+  --app-red: #bf4343;
+  --app-red-hover: #e66767;
+  --app-red-active: #992626;
+
+  --app-green: #45bf59;
+  --app-green-hover: #65e67b;
+  --app-green-active:#269739;
 }
 
 body {
@@ -80,6 +90,18 @@ body {
 
 .app-button:active{
   background-color: #264d99;
+}
+
+.app-button-red {
+  background-color: var(--app-red);
+}
+
+.app-button-red:hover {
+  background-color: var(--app-red-hover);
+}
+
+.app-button-red:active {
+  background-color: var(--app-red-active);
 }
 
 .app-button:disabled{
