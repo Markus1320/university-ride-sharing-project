@@ -21,7 +21,10 @@ public class AuthService {
     private final OtpUtil otpUtil;
     private final UserService userService;
 
-    public AuthService(UserRepository userRepository, EmailService emailService, OtpUtil otpUtil, UserService userService) {
+
+    public AuthService(UserRepository userRepository,
+                       EmailService emailService,
+                       OtpUtil otpUtil, UserService userService) {
         this.userRepository = userRepository;
         this.emailService = emailService;
         this.otpUtil = otpUtil;

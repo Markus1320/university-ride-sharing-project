@@ -11,7 +11,7 @@ public class RideOffer {
     private Long id;
 
     @ManyToOne
-    private User driver;
+    private User fahrerRQ;
 
     @ManyToOne
     private RideRequest rideRequest;
@@ -20,15 +20,15 @@ public class RideOffer {
     private OfferStatus status;
 
     public RideOffer() {}
-    public RideOffer(User driver, RideRequest rideRequest, OfferStatus status) {
-        this.driver = driver;
+    public RideOffer(User FahrerRQ, RideRequest rideRequest, OfferStatus status) {
+        this.fahrerRQ = FahrerRQ;
         this.rideRequest = rideRequest;
         this.status = status;
     }
 
     // Getter & Setter
     public Long getId() { return id; }
-    public User getDriver() { return driver; }
+    public User getFahrerRQ() { return fahrerRQ; }
     public RideRequest getRideRequest() { return rideRequest; }
     public OfferStatus getStatus() { return status; }
     public void setStatus(OfferStatus status) { this.status = status; }

@@ -1,11 +1,11 @@
 package gruppeO.backend.rideoffer;
 
+import gruppeO.backend.RideRequest.RideRequestRepository;
 import gruppeO.backend.RideRequest.RideRequestService;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.security.Principal;
 import java.util.List;
 
@@ -17,52 +17,46 @@ public class RideOfferController {
     private final RideRequestService rideRequestService;
     private final UserService userService;
 
-    public RideOfferController(RideOfferService rideOfferService, RideRequestService rideRequestService, UserService userService) {
+    public RideOfferController(final RideOfferService rideOfferService, UserService userService, RideRequestService rideRequestService) {
         this.rideOfferService = rideOfferService;
-        this.rideRequestService = rideRequestService;
         this.userService = userService;
+        this.rideRequestService = rideRequestService;
     }
 
-    // Angebot erstellen
     @PostMapping("/create")
     public ResponseEntity<?> createOffer(@RequestParam Long rideRequestId, Principal principal) {
-        User driver = userService.getUserByUsername(principal.getName()).orElseThrow();
+        User fahrerRQ = userService.getUserByUsername(principal.getName()).orElseThrow();
         var rideRequest = rideRequestService.getById(rideRequestId).orElseThrow();
-        RideOffer offer = rideOfferService.createOffer(driver, rideRequest);
-        return ResponseEntity.ok(offer);
+        RideOfferDTO dto = rideOfferService.createOffer(fahrerRQ, rideRequest);
+        return ResponseEntity.ok(dto);
     }
 
-    // Angebote zu einer Fahranfrage listen
     @GetMapping("/by-ride-request")
-    public ResponseEntity<List<RideOffer>> getOffers(@RequestParam Long rideRequestId) {
+    public ResponseEntity<List<RideOfferDTO>> getOffers(@RequestParam Long rideRequestId) {
         return ResponseEntity.ok(rideOfferService.getOffersByRideRequest(rideRequestId));
     }
 
-    // Angebot annehmen
     @PostMapping("/accept")
     public ResponseEntity<?> acceptOffer(@RequestParam Long offerId, Principal principal) {
-        User customer = userService.getUserByUsername(principal.getName()).orElseThrow();
-        RideOffer offer = rideOfferService.acceptOffer(offerId, customer);
-        return ResponseEntity.ok(offer);
+        User kundeRQ = userService.getUserByUsername(principal.getName()).orElseThrow();
+        RideOfferDTO dto = rideOfferService.acceptOffer(offerId, kundeRQ);
+        return ResponseEntity.ok(dto);
     }
 
-    // Angebot ablehnen
     @PostMapping("/reject")
     public ResponseEntity<?> rejectOffer(@RequestParam Long offerId, Principal principal) {
-        User customer = userService.getUserByUsername(principal.getName()).orElseThrow();
-        RideOffer offer = rideOfferService.rejectOffer(offerId, customer);
-        return ResponseEntity.ok(offer);
+        User kundeRQ = userService.getUserByUsername(principal.getName()).orElseThrow();
+        RideOfferDTO dto = rideOfferService.rejectOffer(offerId, kundeRQ);
+        return ResponseEntity.ok(dto);
     }
 
-    // Angebot zurückziehen
     @DeleteMapping("/withdraw")
     public ResponseEntity<?> withdrawOffer(@RequestParam Long offerId, Principal principal) {
-        User driver = userService.getUserByUsername(principal.getName()).orElseThrow();
-        rideOfferService.withdrawOffer(offerId, driver);
+        User fahrerRQ = userService.getUserByUsername(principal.getName()).orElseThrow();
+        rideOfferService.withdrawOffer(offerId, fahrerRQ);
         return ResponseEntity.ok("Angebot wurde zurückgezogen");
     }
 
-    // Status eines Angebots abfragen
     @GetMapping("/status")
     public ResponseEntity<?> getOfferStatus(@RequestParam Long offerId) {
         return ResponseEntity.ok(rideOfferService.getOfferStatus(offerId));

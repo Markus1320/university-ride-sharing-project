@@ -42,7 +42,7 @@ public class ScheduledDevTests {
         // System.out.println(Arrays.deepToString(routeInfo.getRouteCoords()));
         //
         RideRequest rideRequest = rideRequestRepository.findByUserAndActive(2).get();
-        System.out.println(rideRequest.getRouteInfo().getDistance());
+        //System.out.println(rideRequest.getRouteInfo().getDistance());
     }
 
 }

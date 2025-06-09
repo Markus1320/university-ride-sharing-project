@@ -9,5 +9,5 @@ import java.util.Optional;
 
 public interface RideOfferRepository extends JpaRepository<RideOffer, Long> {
     List<RideOffer> findByRideRequestId(Long rideRequestId);
-    Optional<RideOffer> findByDriverAndRideRequest(User driver, RideRequest rideRequest);
+    Optional<RideOffer> findByFahrerRQAndRideRequest(User fahrerRQ, RideRequest rideRequest);
 }

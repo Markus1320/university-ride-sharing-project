@@ -2,11 +2,12 @@ package gruppeO.backend.rideoffer;
 
 import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestRepository;
+import gruppeO.backend.RideRequest.RideRequestStatus;
 import gruppeO.backend.benutzerverwaltung.User;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class RideOfferService {
@@ -19,61 +20,72 @@ public class RideOfferService {
     }
 
     // Angebot erstellen
-    public RideOffer createOffer(User driver, RideRequest rideRequest) {
-        // Prüfen, ob schon ein aktives Angebot von diesem Fahrer existiert:
-        Optional<RideOffer> existingOffer = offerRepository.findByDriverAndRideRequest(driver, rideRequest);
+    public RideOfferDTO createOffer(User fahrerRQ, RideRequest rideRequest) {
+        Optional<RideOffer> existingOffer = offerRepository.findByFahrerRQAndRideRequest(fahrerRQ, rideRequest);
         if (existingOffer.isPresent()) {
             throw new IllegalStateException("Es existiert bereits ein Angebot für diese Fahranfrage von dir.");
         }
-        RideOffer offer = new RideOffer(driver, rideRequest, OfferStatus.PENDING);
-        return offerRepository.save(offer);
+        RideOffer offer = new RideOffer(fahrerRQ, rideRequest, OfferStatus.PENDING);
+        offer = offerRepository.save(offer);
+        return toDTO(offer);
     }
 
     // Angebote zu einer Fahranfrage listen
-    public List<RideOffer> getOffersByRideRequest(Long rideRequestId) {
-        return offerRepository.findByRideRequestId(rideRequestId);
+    public List<RideOfferDTO> getOffersByRideRequest(Long rideRequestId) {
+        List<RideOffer> offers = offerRepository.findByRideRequestId(rideRequestId);
+        return offers.stream().map(this::toDTO).toList();
     }
 
     // Angebot annehmen (Kunde nimmt Angebot eines Fahrers an)
-    public RideOffer acceptOffer(Long offerId, User customer) {
+    public RideOfferDTO acceptOffer(Long offerId, User kundeRQ) {
         RideOffer offer = offerRepository.findById(offerId)
                 .orElseThrow(() -> new IllegalArgumentException("Angebot nicht gefunden"));
 
-        if (!offer.getRideRequest().getKundeRQ().equals(customer)) {
+        // Nur der Kunde der Fahranfrage darf annehmen!
+        if (!offer.getRideRequest().getKundeRQ().equals(kundeRQ)) {
             throw new IllegalStateException("Du darfst dieses Angebot nicht annehmen.");
         }
 
+        // Status in RideOffer und RideRequest setzen
+        offer.setStatus(OfferStatus.ACCEPTED);
+
+        RideRequest request = offer.getRideRequest();
+        request.setStatus(RideRequestStatus.ANGENOMMEN);
+        request.setActive(true);
+        rideRequestRepository.save(request);
+
         // Alle anderen Angebote für diese Fahranfrage ablehnen
-        List<RideOffer> offers = offerRepository.findByRideRequestId(offer.getRideRequest().getId());
+        List<RideOffer> offers = offerRepository.findByRideRequestId(request.getId());
         for (RideOffer o : offers) {
             if (!o.getId().equals(offerId)) {
                 o.setStatus(OfferStatus.REJECTED);
                 offerRepository.save(o);
             }
         }
-        offer.setStatus(OfferStatus.ACCEPTED);
-        return offerRepository.save(offer);
+        offerRepository.save(offer);
+        return toDTO(offer);
     }
 
     // Angebot ablehnen
-    public RideOffer rejectOffer(Long offerId, User customer) {
+    public RideOfferDTO rejectOffer(Long offerId, User kundeRQ) {
         RideOffer offer = offerRepository.findById(offerId)
                 .orElseThrow(() -> new IllegalArgumentException("Angebot nicht gefunden"));
 
-        if (!offer.getRideRequest().getKundeRQ().equals(customer)) {
+        if (!offer.getRideRequest().getKundeRQ().equals(kundeRQ)) {
             throw new IllegalStateException("Du darfst dieses Angebot nicht ablehnen.");
         }
 
         offer.setStatus(OfferStatus.REJECTED);
-        return offerRepository.save(offer);
+        offerRepository.save(offer);
+        return toDTO(offer);
     }
 
     // Angebot zurückziehen (vom Fahrer)
-    public void withdrawOffer(Long offerId, User driver) {
+    public void withdrawOffer(Long offerId, User fahrerRQ) {
         RideOffer offer = offerRepository.findById(offerId)
                 .orElseThrow(() -> new IllegalArgumentException("Angebot nicht gefunden"));
 
-        if (!offer.getDriver().equals(driver)) {
+        if (!offer.getFahrerRQ().equals(fahrerRQ)) {
             throw new IllegalStateException("Du kannst nur deine eigenen Angebote zurückziehen.");
         }
 
@@ -85,5 +97,15 @@ public class RideOfferService {
         return offerRepository.findById(offerId)
                 .map(RideOffer::getStatus)
                 .orElse(null);
+    }
+
+    // --- WICHTIG: DTO-Konverter ---
+    public RideOfferDTO toDTO(RideOffer offer) {
+        return new RideOfferDTO(
+                offer.getId(),
+                offer.getRideRequest().getId(),
+                offer.getFahrerRQ().getUsername(),
+                offer.getStatus() == OfferStatus.ACCEPTED // active = true wenn angenommen
+        );
     }
 }

@@ -88,7 +88,7 @@ public class InitDatabaseTestData {
                 routeInfo.setDistance(TestRoute.distance);
                 routeInfo.setDuration(TestRoute.duration);
                 routeInfo.setRouteCoords(TestRoute.routeCoords);
-                annasRide.setRouteInfo(routeInfo);
+            //    annasRide.setRouteInfo(routeInfo);
                 rideRequestRepository.save(annasRide);
             }
 
@@ -166,6 +166,7 @@ public class InitDatabaseTestData {
                 // Jetzt nur den User speichern – dank Cascade wird auch Account gespeichert
                 userRepository.save(newUser);
             }
+
         };
     }
 }
