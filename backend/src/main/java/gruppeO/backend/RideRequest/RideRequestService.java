@@ -250,10 +250,6 @@ public void endDrive(UserDTO user ){
             }
         }
 
-        if (dtos.isEmpty()) {
-            throw new validateRideRequestException("Keine aktiven Fahranfragen vorhanden.");
-        }
-
         return dtos;
     }
 
