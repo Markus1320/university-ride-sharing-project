@@ -13,8 +13,8 @@
       </div>
       <label>Fahrzeugklasse</label>
       <p class="ride-request-active-info-field" [textContent]="rideRequest.carClass.toString()"></p>
-      <button (click)="onDeleteButtonClicked()" class="ride-request-active-info-field ride-request-active-button">Fahrtanfrage Löschen</button>
+      <button (click)="onDeleteButtonClicked()" class="app-button app-button-red">Fahrtanfrage Löschen</button>
     </div>
   </div>
-  <app-map class="ride-request-map" [route]="route.routeJSON"/>
+  <app-map class="ride-request-map" [showFahrSim]="true" [route]="route.routeJSON"/>
 </div>

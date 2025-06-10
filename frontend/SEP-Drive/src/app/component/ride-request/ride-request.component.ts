@@ -9,9 +9,11 @@ import {User} from "../../model/User";
 import {UserRole} from "../../model/UserRole";
 
 enum State {
+  LOADING,
   CREATION,
-  ACTIVE,
-  SELECTION
+  SELECTION,
+  OFFERS,
+  ACTIVE
 }
 
 @Component({
@@ -24,7 +26,7 @@ export class RideRequestComponent implements OnInit{
   hasActive : boolean = false;
   rideRequest : RideRequest = new RideRequest();
   hasRoute : boolean = false;
-  currentState : State = State.CREATION;
+  currentState : State = State.LOADING;
 
   currentRoute : any = null;
 
@@ -43,7 +45,7 @@ export class RideRequestComponent implements OnInit{
     const id = sessionStorage.getItem("id") as number | null;
 
     if(!username || !password || !id){
-      this.currentState = State.CREATION;
+      this.currentState = State.LOADING;
       this.hasActive = false;
       return;
     }
@@ -55,7 +57,7 @@ export class RideRequestComponent implements OnInit{
             console.log(rideRequest);
             if(rideRequest.isActive) {
               this.hasActive = true;
-              this.currentState = State.ACTIVE;
+              this.currentState = user.role == UserRole.CUSTOMER ? State.OFFERS : State.ACTIVE;
               this.rideRequest = rideRequest;
               this.onRouteChanged(new RouteChangedEvent(this.rideRequest.start, this.rideRequest.end));
             }
