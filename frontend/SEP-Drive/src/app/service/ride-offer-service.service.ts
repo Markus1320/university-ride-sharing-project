@@ -46,6 +46,18 @@ export class RideOfferServiceService {
       }));
   }
 
+  public acceptOffer(username : string, password : string, offerId : number) : Observable<any> {
+    const header = getAuthenticationHeader(username, password);
+
+    return this.http.post(backendUrl + "/api/offer/accept?offerId=" + offerId, {}, {headers: header});
+  }
+
+  public rejectOffer(username : string, password : string, offerId : number) : Observable<any> {
+    const header = getAuthenticationHeader(username, password);
+
+    return this.http.post(backendUrl + "/api/offer/reject?offerId=" + offerId, {}, {headers: header});
+  }
+
   private parseOffer(offerJSON : any) : RideOffer {
     let offer : RideOffer = new RideOffer();
 

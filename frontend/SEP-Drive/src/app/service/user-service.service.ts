@@ -22,6 +22,15 @@ export class UserServiceService {
       }));
   }
 
+  public getUserByUsername(username : string, password : string, userUsername : string): Observable<User> {
+    const header = getAuthenticationHeader(username, password);
+
+    return this.http.get(backendUrl + "/api/users/profile/" + userUsername, {headers: header})
+      .pipe(map((json) => {
+        return parseUser(json);
+      }))
+  }
+
   public getUsers(username: string, password: string) : Observable<User[]> {
     return this.http.get<User[]>(backendUrl + "/api/users/all", {headers: getAuthenticationHeader(username, password)}).pipe(map((usersJSON : any) => {
       let users : User[] = [];
