@@ -2,9 +2,9 @@ package gruppeO.backend.RideHistory;
 
 //import gruppeO.backend.Fahrsim.Fahrsim;
 import gruppeO.backend.RideRequest.RideRequest;
-import gruppeO.backend.RideRequest.RideRequestService;
 import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserRepository;
 import org.springframework.stereotype.Service;
 
 
@@ -15,20 +15,22 @@ import java.util.List;
 @Service
 public class RideHistoryService {
 private final RideHistoryRepository repository;
+private final UserRepository userRepository;
 
-public RideHistoryService(RideHistoryRepository repository) {
+public RideHistoryService(RideHistoryRepository repository,  UserRepository userRepository) {
     this.repository = repository;
+    this.userRepository = userRepository;
 }
 
 public void saveMethod(RideRequest rideRequest) {
 
     RideHistory rideHistory = new RideHistory();
     //kunde
-rideHistory.setKunde(rideRequest.getKundeRQ());
-rideHistory.setBenutzernameKunde(rideRequest.getKundeRQ().getUsername());
-rideHistory.setFirstnameKunde(rideRequest.getKundeRQ().getFirstName());
-rideHistory.setLastNameKunde(rideRequest.getKundeRQ().getLastName());
-rideHistory.setBewertungKunde(rideRequest.getCustomerRating());
+    rideHistory.setKunde(rideRequest.getKundeRQ());
+    rideHistory.setBenutzernameKunde(rideRequest.getKundeRQ().getUsername());
+    rideHistory.setFirstnameKunde(rideRequest.getKundeRQ().getFirstName());
+    rideHistory.setLastNameKunde(rideRequest.getKundeRQ().getLastName());
+    rideHistory.setBewertungKunde(rideRequest.getCustomerRating());
     //fahrer
     rideHistory.setFahrer(rideRequest.getFahrerRQ());
     rideHistory.setBenutzernameFahrer(rideRequest.getFahrerRQ().getUsername());
@@ -41,7 +43,17 @@ rideHistory.setBewertungKunde(rideRequest.getCustomerRating());
     rideHistory.setDuration(rideRequest.getDurationRQ());
     rideHistory.setDistance(rideRequest.getDistanceRQ());
 
+    //GesamtFahrten addieren
+  User kunde=rideRequest.getKundeRQ();
+  kunde.setTotalRides(kunde.getTotalRides() + 1);
+
+  User fahrer=rideRequest.getFahrerRQ();
+  fahrer.setTotalRides(fahrer.getTotalRides() + 1);
+ //speichern der neuen Anzahl der Gesamtfahrten
+  userRepository.save(kunde);
+  userRepository.save(fahrer);
     //speichern
+
     repository.save(rideHistory);
 
 
