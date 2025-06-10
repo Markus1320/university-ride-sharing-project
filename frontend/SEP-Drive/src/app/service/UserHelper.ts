@@ -8,6 +8,8 @@ export function parseUser(userJSON : any) : User
   user.role = userJSON.role.toString() == 'CUSTOMER' ? UserRole.CUSTOMER : UserRole.DRIVER;
   user.profilePictureURL = "assets/ProfilePictureDummy.png";
   user.birthDate = new Date(userJSON.birthDate).toLocaleDateString();
+  let rawRating = Math.floor(user.rating * 10);
+  user.rating = rawRating / 10;
 
   if(userJSON.profilePictureFile != ''){
     user.profilePictureURL = userJSON.profilePictureFile;
