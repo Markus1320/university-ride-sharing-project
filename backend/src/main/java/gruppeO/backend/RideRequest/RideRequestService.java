@@ -123,6 +123,9 @@ public class RideRequestService {
     }
     //NEU
 public void submitRating(long id, int rating,UserDTO user){
+        if(rating<0||rating>5){
+            throw new IllegalArgumentException("Rating muss zwischen 0 und 5 sein");
+        }
         Optional<RideRequest> exists = this.repository.findById(id);
         if (exists.isPresent()) {
             RideRequest rideRequest = exists.get();
@@ -189,6 +192,7 @@ public void endDrive(UserDTO user ){
             RideRequest activeRideRequest = exists.get();
             RideRequestDTO activeRideRequestDTO =
                     new RideRequestDTO(
+                            activeRideRequest.getId(),
                     new double[]{activeRideRequest.getStartLat(), activeRideRequest.getStartLng()},
                     new double[]{activeRideRequest.getEndLat(), activeRideRequest.getEndLng()},
                    activeRideRequest.isActive(),

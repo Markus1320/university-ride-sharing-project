@@ -133,7 +133,8 @@ public class RideRequestDTO {
 
     public RideRequestDTO() {
     }
-    public RideRequestDTO(double [] startDTO, double [] endDTO,boolean active, CarClass carClassDTO, UserDTO userDTO,RideRequestStatus status) {
+    public RideRequestDTO(long id,double [] startDTO, double [] endDTO,boolean active, CarClass carClassDTO, UserDTO userDTO,RideRequestStatus status) {
+        this.id=id;
         this.startDTO = startDTO;
         this.endDTO = endDTO;
         this.active = active;
