@@ -83,6 +83,12 @@ export class UserServiceService {
     });
   }
 
+  public getHistory(username: string, password: string) {
+    return this.http.get(backendUrl + '/api/RideHistory/history', {
+      headers: getAuthenticationHeader(username, password)
+    });
+  }
+
   public logout(username : string, password : string){
     return this.http.post(backendUrl + '/api/auth/logout', {}, {
       headers: getAuthenticationHeader(username, password), responseType: "text"

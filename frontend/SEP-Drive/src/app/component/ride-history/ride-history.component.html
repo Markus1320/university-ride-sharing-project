@@ -1,0 +1,39 @@
+<div class="history-card">
+  <div class="table-header">
+    <h2>Fahrthistorie</h2>
+    <table class="table-group">
+      <tr>
+        <th (click)="sortBy('id')">Fahrt-Id</th>
+        <th (click)="sortBy('endtime')">Datum / Uhrzeit</th>
+        <th (click)="sortBy('distance')">Distanz</th>
+        <th (click)="sortBy('duration')">Fahrtdauer</th>
+        <th (click)="sortBy('price')">Zahlung</th>
+        <th *ngIf="driver" (click)="sortBy('kundeName')">Kunde</th>
+        <th *ngIf="driver" (click)="sortBy('benutzernameKunde')">Nutzername</th>
+        <th (click)="sortBy('bewertungKunde')">Kunden-Rating</th>
+        <th *ngIf="!driver" (click)="sortBy('fahrerName')">Fahrer</th>
+        <th *ngIf="!driver" (click)="sortBy('benutzerNameFahrer')">Nutzername</th>
+        <th (click)="sortBy('bewertungFahrer')">Fahrer-Rating</th>
+      </tr>
+    </table>
+  </div>
+  <div class="table-content">
+    <table class="table-group">
+      <tbody>
+      <tr *ngFor="let drive of rideHistory">
+        <td>{{ drive.id }}</td>
+        <td>{{ formateDateTime(drive.endtime) }}</td>
+        <td>{{ drive.distance }}km</td>
+        <td>{{ drive.duration }}min</td>
+        <td>{{ drive.price }} €</td>
+        <td *ngIf="driver">{{ drive.kundeName }}</td>
+        <td *ngIf="driver">{{ drive.benutzernameKunde }}</td>
+        <td>{{ drive.bewertungKunde }}/5</td>
+        <td *ngIf="!driver">{{ drive.fahrerName }}</td>
+        <td *ngIf="!driver">{{ drive.benutzerNameFahrer }}</td>
+        <td>{{ drive.bewertungFahrer }}/5</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

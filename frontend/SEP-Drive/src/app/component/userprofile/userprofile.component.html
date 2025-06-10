@@ -95,46 +95,6 @@
 
   </div>
 
-  <div *ngIf="ownProfile" class="history-card">
-    <div class="table-header">
-      <h2>Fahrthistorie</h2>
-      <table class="table-group">
-        <tr>
-          <th (click)="sortBy('id')">Fahrt-Id</th>
-          <th (click)="sortBy('date')">Datum</th>
-          <th (click)="sortBy('time')">Uhrzeit</th>
-          <th (click)="sortBy('distance')">Distanz</th>
-          <th (click)="sortBy('duration')">Fahrtdauer</th>
-          <th (click)="sortBy('price')">Zahlung</th>
-          <th *ngIf="user.role==UserRole.DRIVER" (click)="sortBy('customer')">Kunde</th>
-          <th *ngIf="user.role==UserRole.DRIVER" (click)="sortBy('usernameC')">Nutzername</th>
-          <th (click)="sortBy('ratingC')">Kunden-Rating</th>
-          <th *ngIf="user.role==UserRole.CUSTOMER" (click)="sortBy('driver')">Fahrer</th>
-          <th *ngIf="user.role==UserRole.CUSTOMER" (click)="sortBy('usernameD')">Nutzername</th>
-          <th (click)="sortBy('ratingD')">Fahrer-Rating</th>
-        </tr>
-      </table>
-    </div>
-    <div class="table-content">
-      <table class="table-group">
-        <tbody>
-        <tr *ngFor="let drive of history">
-          <td>{{ drive.id }}</td>
-          <td>{{ drive.date.toLocaleDateString() }}</td>
-          <td>{{ drive.time }}</td>
-          <td>{{ drive.distance }}km</td>
-          <td>{{ drive.duration }}min</td>
-          <td>{{ drive.price }} €</td>
-          <td *ngIf="user.role==UserRole.DRIVER">{{ drive.customer }}</td>
-          <td *ngIf="user.role==UserRole.DRIVER">{{ drive.usernameC }}</td>
-          <td>{{ drive.ratingC }}/5</td>
-          <td *ngIf="user.role==UserRole.CUSTOMER">{{ drive.driver }}</td>
-          <td *ngIf="user.role==UserRole.CUSTOMER">{{ drive.usernameD }}</td>
-          <td>{{ drive.ratingD }}/5</td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <app-ride-history *ngIf="ownProfile" />
 
 </div>

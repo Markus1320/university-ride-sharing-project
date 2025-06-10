@@ -19,6 +19,7 @@ export class LoginComponent {
   username='';
   password='';
   userid = '';
+  userrole = '';
 
   loginsuccess = false;
   authentication_code = '';
@@ -31,6 +32,7 @@ export class LoginComponent {
         this.userid = user.id.toString();
         this.errorMessage = '';
         this.loginsuccess = true;
+        this.userrole = user.role;
       },
 
       error: (err) => {
@@ -52,6 +54,7 @@ export class LoginComponent {
         sessionStorage.setItem('username', this.username);
         sessionStorage.setItem('password', this.password);
         sessionStorage.setItem('id', this.userid);
+        sessionStorage.setItem('role', this.userrole)
         this.router.navigate(['ride-request'])},
       error: () => {this.errorMessage = 'Überprüfungscode ungültig'; this.successMessage = ''}
     })
