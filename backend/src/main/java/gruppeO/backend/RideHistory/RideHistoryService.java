@@ -77,13 +77,15 @@ public void saveMethod(RideRequest rideRequest) {
         dto.setEndtime(trip.getEndTime());
        //Kunde
         dto.setBenutzernameKunde(trip.getBenutzernameKunde());
-        dto.setFirstnameKunde(trip.getFirstnameKunde());
-        dto.setLastnameKunde(trip.getLastNameKunde());
+      //  dto.setFirstnameKunde(trip.getFirstnameKunde());
+       // dto.setLastnameKunde(trip.getLastNameKunde());
+        dto.setKundeName(trip.getFirstnameKunde()+" "+trip.getLastNameKunde());
         dto.setBewertungKunde(trip.getBewertungKunde());
         //Fahrer
         dto.setBenutzerNameFahrer(trip.getBenutzernameFahrer());
-        dto.setFirstnameFahrer(trip.getFirstNameFahrer());
-        dto.setLastnameFahrer(trip.getLastNameFahrer());
+        //dto.setFirstnameFahrer(trip.getFirstNameFahrer());
+       // dto.setLastnameFahrer(trip.getLastNameFahrer());
+        dto.setFahrerName(trip.getFirstNameFahrer()+" "+trip.getLastNameFahrer());
         dto.setBewertungFahrer(trip.getBewertungFahrer());
 
         dtos.add(dto);

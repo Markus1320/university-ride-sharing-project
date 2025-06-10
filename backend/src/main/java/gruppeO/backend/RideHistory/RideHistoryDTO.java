@@ -11,12 +11,14 @@ private double duration;
 private BigDecimal price;
 private int bewertungFahrer;
 private int bewertungKunde;
-private String firstnameKunde;
-private String lastnameKunde;
+//private String firstnameKunde;
+//private String lastnameKunde;
+private String kundeName;
+private String fahrerName;
 private String benutzernameKunde;
 private String benutzerNameFahrer;
-private String firstnameFahrer;
-private String lastnameFahrer;
+//private String firstnameFahrer;
+//private String lastnameFahrer;
 //private String
 
 public RideHistoryDTO() {}
@@ -76,7 +78,7 @@ public RideHistoryDTO() {}
     public void setBewertungKunde(int bewertungKunde) {
         this.bewertungKunde = bewertungKunde;
     }
-
+/*
     public String getFirstnameKunde() {
         return firstnameKunde;
     }
@@ -92,7 +94,7 @@ public RideHistoryDTO() {}
     public void setLastnameKunde(String lastnameKunde) {
         this.lastnameKunde = lastnameKunde;
     }
-
+*/
     public String getBenutzernameKunde() {
         return benutzernameKunde;
     }
@@ -108,7 +110,7 @@ public RideHistoryDTO() {}
     public void setBenutzerNameFahrer(String benutzerNameFahrer) {
         this.benutzerNameFahrer = benutzerNameFahrer;
     }
-
+/*
     public String getFirstnameFahrer() {
         return firstnameFahrer;
     }
@@ -123,5 +125,21 @@ public RideHistoryDTO() {}
 
     public void setLastnameFahrer(String lastnameFahrer) {
         this.lastnameFahrer = lastnameFahrer;
+    }*/
+
+    public String getKundeName() {
+        return kundeName;
+    }
+
+    public void setKundeName(String kundeName) {
+        this.kundeName = kundeName;
+    }
+
+    public String getFahrerName() {
+        return fahrerName;
+    }
+
+    public void setFahrerName(String fahrerName) {
+        this.fahrerName = fahrerName;
     }
 }
