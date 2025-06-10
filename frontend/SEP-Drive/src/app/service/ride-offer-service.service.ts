@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
-import {map, Observable} from "rxjs";
+import {map, Observable, of} from "rxjs";
 import {RideOffer} from "../model/RideOffer";
 import {getAuthenticationHeader} from "./HeaderHelper";
 import {backendUrl} from "../../environments/environment";
@@ -28,6 +28,22 @@ export class RideOfferServiceService {
       headers: header,
       responseType: "text"
     });
+  }
+
+  public getOffers(username : string, password : string, requestId : number) : Observable<RideOffer[]> {
+    const header = getAuthenticationHeader(username, password);
+
+    return this.http.get(backendUrl + "/api/offer/by-ride-request?rideRequestId=" + requestId, {headers: header, responseType:"json"})
+      .pipe(map((json : any) => {
+        let offers : RideOffer[] = [];
+        Object.assign(offers, json);
+
+        for(let i : number = 0; i < offers.length; i++) {
+          offers[i] = this.parseOffer(offers[i]);
+        }
+
+        return offers;
+      }));
   }
 
   private parseOffer(offerJSON : any) : RideOffer {
