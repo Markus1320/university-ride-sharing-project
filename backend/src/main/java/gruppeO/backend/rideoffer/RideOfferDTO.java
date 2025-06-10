@@ -1,8 +1,11 @@
 package gruppeO.backend.rideoffer;
+
+import gruppeO.backend.benutzerverwaltung.UserDTO;
+
 public class RideOfferDTO {
     private Long offerId;
     private Long rideRequestId;
-    private String driverUsername;
+    private UserDTO driver;
     private boolean active;
 
     // Default constructor
@@ -11,7 +14,7 @@ public class RideOfferDTO {
     public RideOfferDTO(Long offerId, Long rideRequestId, String driverUsername, boolean active) {
         this.offerId = offerId;
         this.rideRequestId = rideRequestId;
-        this.driverUsername = driverUsername;
+        this.driver = driver;
         this.active = active;
     }
 
@@ -22,8 +25,8 @@ public class RideOfferDTO {
     public Long getRideRequestId() { return rideRequestId; }
     public void setRideRequestId(Long rideRequestId) { this.rideRequestId = rideRequestId; }
 
-    public String getDriverUsername() { return driverUsername; }
-    public void setDriverUsername(String driverUsername) { this.driverUsername = driverUsername; }
+    public UserDTO getDriver() { return driver; }
+    public void setDriver(UserDTO driver) { this.driver = driver; }
 
     public boolean isActive() { return active; }
     public void setActive(boolean active) { this.active = active; }
