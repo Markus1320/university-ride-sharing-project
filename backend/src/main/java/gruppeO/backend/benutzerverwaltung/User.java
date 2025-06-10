@@ -37,6 +37,7 @@ public class User {
     private int totalRides;
     private CarClass carClass;
     private double totalRatings;
+    private double distanceDriver;
     // Als Base64 encodiert
     @Lob
     private String profilePictureFile;
@@ -207,5 +208,11 @@ public class User {
         bewertungen.add(bewertung);
     }
 
+    public double getDistanceDriver() {
+        return distanceDriver;
+    }
 
+    public void setDistanceDriver(double distanceDriver) {
+        this.distanceDriver = distanceDriver;
+    }
 }
