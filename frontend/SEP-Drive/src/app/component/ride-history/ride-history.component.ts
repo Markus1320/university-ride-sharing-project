@@ -45,17 +45,25 @@ export class RideHistoryComponent implements OnInit{
       this.field = field;
       this.direction = true;
     }
-    console.log("sorting by: " + this.field)
-    console.log(this.rideHistory)
+    console.log("Sortiere: " + this.field)
+    console.log("Richtung: " + (this.direction ? "aufsteigend" : "absteigend"));
 
     // Sortieren
     this.rideHistory.sort((a, b) => {
-      const aVal = (a as any)[field];
-      const bVal = (b as any)[field];
+      let aVal: any;
+      let bVal: any;
+      // DateTimeString parsen
+      if (field == "endtime") {
+        aVal = new Date((a as any)[field].substring(0, 23));
+        bVal = new Date((b as any)[field].substring(0, 23));
+      } else {
+        aVal = (a as any)[field];
+        bVal = (b as any)[field];
+      }
 
       // strings vergleichen
       if(typeof aVal == "string"){
-        console.log("Vergleiche strings")
+        console.log("Vergleiche: strings")
         if(this.direction){
           return aVal.localeCompare(bVal)
         }
@@ -66,7 +74,7 @@ export class RideHistoryComponent implements OnInit{
 
       // numbers vergleichen
       else{
-        console.log("Vergleiche numbers")
+        console.log("Vergleiche: numbers")
         if(this.direction){
           return aVal - bVal;
         }
@@ -78,8 +86,8 @@ export class RideHistoryComponent implements OnInit{
   }
 
   formateDateTime(dateTimeString: string){
-    const date = new Date(dateTimeString.split('T')[0]).toLocaleDateString()
-    const time = dateTimeString.split(/:(?=.*:)/)[1].split('.')[0]
+    const date = new Date(dateTimeString).toLocaleDateString()
+    const time = dateTimeString.substring(11, 16)
     return date + " " + time
   }
 }
