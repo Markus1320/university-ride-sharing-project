@@ -1,9 +1,11 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {HttpClient} from "@angular/common/http";
-import {map, Observable, of} from "rxjs";
+import {map, Observable} from "rxjs";
 import {RideOffer} from "../model/RideOffer";
 import {getAuthenticationHeader} from "./HeaderHelper";
 import {backendUrl} from "../../environments/environment";
+import {parseUser} from "./UserHelper";
+import {OfferStatus} from "../model/OfferStatus";
 
 @Injectable({
   providedIn: 'root'
@@ -37,7 +39,7 @@ export class RideOfferServiceService {
       .pipe(map((json : any) => {
         let offers : RideOffer[] = [];
         Object.assign(offers, json);
-
+        console.log(json);
         for(let i : number = 0; i < offers.length; i++) {
           offers[i] = this.parseOffer(offers[i]);
         }
@@ -63,7 +65,11 @@ export class RideOfferServiceService {
 
     Object.assign(offer, offerJSON);
     offer.id = offerJSON.offerId;
+    offer.driver = parseUser(offerJSON.driver);
 
+    const statusString : string = offerJSON.status.toString();
+    console.log(statusString);
+    offer.status = statusString == "PENDING" ? OfferStatus.PENDING : statusString == "ACCEPTED" ? OfferStatus.ACCEPTED : OfferStatus.REJECTED;
     return offer;
   }
 }

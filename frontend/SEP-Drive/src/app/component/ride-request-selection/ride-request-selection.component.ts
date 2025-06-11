@@ -2,19 +2,21 @@ import {Component, OnInit} from '@angular/core';
 import {RideRequest} from "../../model/RideRequest";
 import {CarClass} from "../../model/CarClass";
 import {PositionSelectionOption} from "../../model/PositionSelectionOption";
-import {Address} from "../../model/Address";
 import {PointOfInterest} from "../../model/PointOfInterest";
-import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {RouteServiceService} from "../../service/route-service.service";
-import {User} from "../../model/User";
+import {RideRequestServiceService} from "../../service/ride-request-service.service";
+import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
+import {RideOfferServiceService} from "../../service/ride-offer-service.service";
+import {RideOffer} from "../../model/RideOffer";
+import {Route} from "../../model/Route";
 
-enum SearchOption {
-  ID,
-  CREATIONDATE,
-  DISTANCE,
-  NAME,
-  RATING,
-  CARCLASS
+enum SortOption {
+  ID = "ID",
+  CREATIONDATE = "Erstellungsdatum",
+  DISTANCE = "Distanz",
+  NAME = "Name",
+  RATING = "Bewertung",
+  CARCLASS = "Fahrzeugklasse"
 }
 
 @Component({
@@ -26,17 +28,15 @@ enum SearchOption {
 export class RideRequestSelectionComponent implements OnInit {
 
   rideRequests: RideRequest[] = [];
-  currentStartSelectionOption: PositionSelectionOption = PositionSelectionOption.CURRENTPOSITION;
-  startAddress: Address = new Address();
-  pois : Map<string, PointOfInterest> = new Map<string, PointOfInterest>();
-  currentStartPoi : string = "";
   coordinates : [number, number] = [0, 0];
   currentSelectedRideRequest : RideRequest | null = null;
-  currentSearchOption : SearchOption = SearchOption.ID;
+  currentSearchOption : SortOption = SortOption.ID;
   isAsc : boolean = false;
   startPosition : [number, number] = [NaN, NaN];
+  currentOffer : RideOffer | null = null;
+  currentRoute : Route = new Route(null);
 
-  constructor(private routeService : RouteServiceService) {
+  constructor(private routeService : RouteServiceService, private rideRequestService : RideRequestServiceService, private offerService : RideOfferServiceService) {
   }
 
   ngOnInit() {
@@ -46,91 +46,51 @@ export class RideRequestSelectionComponent implements OnInit {
 
     if(!username || !password) return;
 
-    //TODO Fahrtanfragen vom Backend abfragen
-    this.rideRequests = [
-      Object.assign(new RideRequest(), {
-        id: 1,
-        creationDate: new Date('2023-01-02T15:30:00'),
-        start: [5,6],
-        end: [6,7],
-        carClass: CarClass.MEDIUM,
-        isActive: true,
-        user: Object.assign(new User(), {
-          firstName: "Erika",
-          lastName: "Mustermann",
-          rating: 2.5
-        })
-      }),
-      Object.assign(new RideRequest(), {
-        id: 2,
-        creationDate: new Date('2023-01-01T10:00:00'),
-        start: [3,4],
-        end: [7,9],
-        carClass: CarClass.DELUXE,
-        isActive: true,
-        user: Object.assign(new User(), {
-          firstName: "Max",
-          lastName: "Mustermann",
-          rating: 2.4
-        })
-      }),
-    ]
+    this.rideRequestService.getRideRequests(username, password).subscribe({
+      next: (rideRequests : RideRequest[]) => {
+        this.rideRequests = rideRequests;
+        console.log(rideRequests);
+        this.sortRideRequests(this.currentSearchOption);
+      },
 
-    this.routeService.getPOIs().subscribe({
-      next:
-        (value) => {
-          this.registerPOIs(value);
-        },
-      error:
-        (error : HttpErrorResponse) => {
-          this.registerPOIs(this.routeService.getDefaultPOIs());
-        }
-    });
-    this.sortRideRequests(this.currentSearchOption);
-  }
-
-  registerPOIs(value : any)
-  {
-    if(value.features.length == 0) console.log('No POIs');
-    for(let feature of value.features)
-    {
-      if(!feature.properties.osm_tags) return;
-
-      let poi = new PointOfInterest();
-      poi.coordinates = feature.geometry.coordinates;
-      poi.name = feature.properties.osm_tags.name;
-
-      this.pois.set(poi.name, poi);
-    }
-  }
-
-  getPOIs() {
-    return this.pois.keys();
-  }
-
-  getStartOptions() {
-    return Object.values(PositionSelectionOption);
-  }
-
-  updateStart() {
-    console.log(this.startAddress.city);
+      error: (error : HttpErrorResponse) => {
+        console.log(error.error);
+      }
+    })
   }
 
   onRideRequestClicked(rideRequest : RideRequest) {
-    console.log(rideRequest.user.firstName);
+    if(this.isRideRequestDisabled(rideRequest)) return;
+
     this.currentSelectedRideRequest = rideRequest;
+    this.getRoute();
   }
 
-  sortRideRequests(searchOption : SearchOption) {
-    if (this.currentSearchOption == searchOption) {
+  getRoute() {
+    if(isNaN(this.startPosition[0]) || this.currentSelectedRideRequest == null) {
+      this.currentRoute = new Route(null);
+      return;
+    }
+    this.routeService.getRoute(this.startPosition, this.currentSelectedRideRequest.start).subscribe({
+      next: (value: Route) => {
+        this.currentRoute = value;
+      },
+      error: () => this.currentRoute = new Route(null)
+    });
+  }
+
+  sortRideRequests(sortOptionString : string) {
+    const sortOption = sortOptionString as SortOption;
+
+    if (this.currentSearchOption == sortOption) {
       this.isAsc = !this.isAsc;
     } else {
       this.isAsc = true;
-      this.currentSearchOption = searchOption;
+      this.currentSearchOption = sortOption;
     }
 
-    switch (searchOption) {
-      case SearchOption.ID: {
+    switch (sortOption) {
+      case SortOption.ID: {
         this.rideRequests.sort((a, b) => {
           if(this.isAsc)
             return this.compare(a.id, b.id);
@@ -139,7 +99,7 @@ export class RideRequestSelectionComponent implements OnInit {
         })
         break;
       }
-      case SearchOption.CREATIONDATE: {
+      case SortOption.CREATIONDATE: {
         this.rideRequests.sort((a, b) => {
           if(this.isAsc)
             return this.compare(a.creationDate, b.creationDate);
@@ -148,7 +108,7 @@ export class RideRequestSelectionComponent implements OnInit {
         })
         break;
       }
-      case SearchOption.DISTANCE: {
+      case SortOption.DISTANCE: {
         this.rideRequests.sort((a, b) => {
           if(this.isAsc)
             return this.compare(this.getDistance(a), this.getDistance(b));
@@ -157,7 +117,7 @@ export class RideRequestSelectionComponent implements OnInit {
         })
         break;
       }
-      case SearchOption.NAME: {
+      case SortOption.NAME: {
         this.rideRequests.sort((a, b) => {
           if(this.isAsc)
             return a.user.getName().localeCompare(b.user.getName());
@@ -166,7 +126,7 @@ export class RideRequestSelectionComponent implements OnInit {
         })
         break;
       }
-      case SearchOption.RATING: {
+      case SortOption.RATING: {
         this.rideRequests.sort((a, b) => {
           if(this.isAsc)
             return this.compare(a.user.rating, b.user.rating);
@@ -175,7 +135,7 @@ export class RideRequestSelectionComponent implements OnInit {
 
         break;
       }
-      case SearchOption.CARCLASS: {
+      case SortOption.CARCLASS: {
         this.rideRequests.sort((a, b) => {
           if(this.isAsc)
             return this.compare(this.getCarClassValue(a.carClass), this.getCarClassValue(b.carClass));
@@ -191,7 +151,7 @@ export class RideRequestSelectionComponent implements OnInit {
     return a > b ? 1 : a < b ? -1 : 0;
   }
 
-  getSortSymbol(searchOption : SearchOption): string {
+  getSortSymbol(searchOption : string): string {
     if(this.currentSearchOption == searchOption) {
       return this.isAsc ? "↑" : "↓";
     }
@@ -218,20 +178,70 @@ export class RideRequestSelectionComponent implements OnInit {
 
   onPositionChanged(coordinates : [number, number]) {
     this.startPosition = coordinates;
+    this.getRoute();
   }
 
   onPositionError(message : string) {
     this.startPosition = [NaN, NaN];
+    this.getRoute();
   }
 
-  canRequest() : boolean {
+  canOffer() : boolean {
     return this.currentSelectedRideRequest != null && !isNaN(this.startPosition[0]);
   }
 
+  sendOffer() {
 
+    if(this.currentSelectedRideRequest == null) return;
 
-  protected readonly PointSelectionOption = PositionSelectionOption;
-  protected readonly SearchOption = SearchOption;
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
+
+    const id: number = this.currentSelectedRideRequest.id;
+
+    this.offerService.sendOffer(username, password, id).subscribe({
+      next: (offer) => {
+        this.currentOffer = offer;
+        console.log(offer);
+      },
+      error: (error : HttpErrorResponse) => {
+        console.log(error.error);
+      }
+    })
+  }
+
+  withdrawOffer() {
+
+    if(this.currentOffer == null) return;
+
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
+
+    const id: number = this.currentOffer.id;
+
+    this.offerService.withdrawOffer(username, password, id).subscribe({
+      next: (value) => {
+        this.currentOffer = null;
+      },
+      error: (value : HttpErrorResponse) => {
+        console.log(value.error);
+      }
+    });
+  }
+
+  isRideRequestDisabled(rideRequest : RideRequest): boolean {
+    return this.currentOffer != null && this.currentSelectedRideRequest != rideRequest;
+  }
+
+  getSortOptions() {
+    return Object.values(this.SortOption);
+  }
+
+  protected readonly SortOption = SortOption;
 }
 
 

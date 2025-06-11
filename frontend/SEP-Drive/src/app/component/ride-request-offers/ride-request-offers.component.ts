@@ -1,0 +1,194 @@
+import {Component, Input, OnInit, output} from '@angular/core';
+import {RideRequest} from "../../model/RideRequest";
+import {RideOffer} from "../../model/RideOffer";
+import {RideOfferServiceService} from "../../service/ride-offer-service.service";
+import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
+import {UserRole} from "../../model/UserRole";
+import {OfferStatus} from "../../model/OfferStatus";
+import {DomEvent} from "leaflet";
+import off = DomEvent.off;
+import {of} from "rxjs";
+import {RideRequestServiceService} from "../../service/ride-request-service.service";
+
+enum SortOption {
+  USERNAME= "Nutzername",
+  RATING = "Bewertung",
+  TOTALRIDES = "Fahrten",
+  TOTALDISTANCE = "Distanz"
+}
+
+@Component({
+  selector: 'app-ride-request-offers',
+  standalone: false,
+  templateUrl: './ride-request-offers.component.html',
+  styleUrl: './ride-request-offers.component.css'
+})
+export class RideRequestOffersComponent implements OnInit {
+
+  @Input()
+  rideRequest : RideRequest = new RideRequest();
+  offers : RideOffer[] = [];
+  offerAccepted = output<void>();
+  rideRequestDeleted = output<void>();
+  currentSelectedOffer : RideOffer | null = null;
+  currentSearchOption : SortOption = SortOption.USERNAME;
+  isAsc : boolean = false;
+
+  constructor(private offerService : RideOfferServiceService, private rideRequestService : RideRequestServiceService) {
+  }
+
+  ngOnInit(): void {
+    this.getOffers();
+  }
+
+  acceptOffer() {
+
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
+    if(this.currentSelectedOffer == null) return;
+
+    this.offerService.acceptOffer(username, password, this.currentSelectedOffer.id).subscribe({
+      next: (value) => {
+        this.getOffers();
+        this.offerAccepted.emit();
+      },
+      error: (error : HttpErrorResponse) => {
+        console.log(error.error);
+      }
+    })
+  }
+
+  rejectOffer() {
+
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
+    if(this.currentSelectedOffer == null) return;
+
+    this.offerService.rejectOffer(username, password, this.currentSelectedOffer.id).subscribe({
+      next: (value) => {
+        this.getOffers();
+      },
+      error: (error : HttpErrorResponse) => {
+        console.log(error.error);
+      }
+    })
+  }
+
+  getOffers() {
+
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
+
+    console.log(this.rideRequest);
+
+    this.offerService.getOffers(username, password, this.rideRequest.id).subscribe({
+      next: (value: RideOffer[]) => {
+        this.offers = value.filter((offer : RideOffer) => offer.status == OfferStatus.PENDING);
+        console.log(value);
+      },
+      error: (error : HttpErrorResponse) => {
+        console.log(error.error);
+      }
+    });
+  }
+
+  sortRideRequests(sortOptionString : string) {
+    const sortOption = sortOptionString as SortOption;
+
+    if (this.currentSearchOption == sortOption) {
+      this.isAsc = !this.isAsc;
+    } else {
+      this.isAsc = true;
+      this.currentSearchOption = sortOption;
+    }
+
+    switch (sortOption) {
+      case SortOption.USERNAME: {
+        this.offers.sort((a, b) => {
+          if(this.isAsc)
+            return this.compare(a.driver.username, b.driver.username);
+
+          return this.compare(b.driver.username, a.driver.username);
+        })
+        break;
+      }
+
+      case SortOption.RATING: {
+        this.offers.sort((a, b) => {
+          if(this.isAsc)
+            return this.compare(a.id, b.id);
+
+          return this.compare(b.id, a.id);
+        })
+        break;
+      }
+      case SortOption.TOTALRIDES: {
+        this.offers.sort((a, b) => {
+          if(this.isAsc)
+            return this.compare(a.driver.totalRides, b.driver.totalRides);
+
+          return this.compare(b.driver.totalRides, a.driver.totalRides);
+        })
+        break;
+      }
+      case SortOption.TOTALDISTANCE: {
+        this.offers.sort((a, b) => {
+          if(this.isAsc)
+            return this.compare(5, 5);
+
+          return this.compare(5, 5);
+        })
+        break;
+      }
+    }
+  }
+
+  getSortSymbol(searchOption : string): string {
+    if(this.currentSearchOption == searchOption) {
+      return this.isAsc ? "↑" : "↓";
+    }
+    return "↑";
+  }
+
+  onOfferClicked(offer : RideOffer) {
+    if(this.isOfferDisabled(offer)) return;
+
+    this.currentSelectedOffer = offer;
+  }
+
+  getSortOptions() {
+    return Object.values(this.SortOption);
+  }
+
+  isOfferDisabled(offer : RideOffer): boolean {
+    return this.currentSelectedOffer != null && this.currentSelectedOffer != offer;
+  }
+
+  deleteRideRequest() {
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
+
+    this.rideRequestService.deleteActive(username, password).subscribe({
+      next: (value) => {
+        this.rideRequestDeleted.emit();
+      },
+      error: (error : HttpErrorResponse) => {
+        console.log(error.error);
+      }
+    });
+  }
+
+  compare(a : any, b : any) : number {
+    return a > b ? 1 : a < b ? -1 : 0;
+  }
+
+  protected readonly SortOption = SortOption;
+}

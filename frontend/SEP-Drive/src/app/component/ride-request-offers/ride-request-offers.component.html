@@ -1,0 +1,30 @@
+<body class="ride-request-offers">
+  <div class="offer-container">
+    <table class="offer-table">
+      <tr class="offer-table-headers">
+        <th *ngFor="let sortOption of getSortOptions()" (click)="sortRideRequests(sortOption)">
+          <div class="offer-table-header">
+            <span [textContent]="sortOption"></span>
+            <div class="offer-table-header-gap"></div>
+            <span [textContent]="getSortSymbol(sortOption)"
+                  [class.hidden-sort-symbol]="currentSearchOption != sortOption"></span>
+          </div>
+        </th>
+      </tr>
+      <tr class="offer-table-rows" *ngFor="let offer of offers"
+          (click)="onOfferClicked(offer)" [class.selected]="currentSelectedOffer == offer" [class.table-row-disabled]="isOfferDisabled(offer)">
+        <td [textContent]="offer.driver.username"></td>
+        <td [textContent]="offer.driver.rating"></td>
+        <td [textContent]="offer.driver.totalRides"></td>
+        <td [textContent]="5"></td>
+      </tr>
+    </table>
+
+    <div class="offer-buttons-container">
+      <button (click)="deleteRideRequest()" class="app-button app-button-red offer-button">Löschen</button>
+      <div class="offer-buttons-gap"></div>
+      <button [disabled]="currentSelectedOffer == null" (click)="acceptOffer()" class="app-button app-button-green offer-button">Annehmen</button>
+      <button [disabled]="currentSelectedOffer == null" (click)="rejectOffer()" class="app-button app-button-red offer-button">Ablehnen</button>
+    </div>
+  </div>
+</body>

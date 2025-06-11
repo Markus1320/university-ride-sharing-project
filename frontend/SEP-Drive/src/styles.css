@@ -104,9 +104,28 @@ body {
   background-color: var(--app-red-active);
 }
 
+.app-button-green {
+  background-color: var(--app-green);
+}
+
+.app-button-green:hover {
+  background-color: var(--app-green-hover);
+}
+
+.app-button-green:active {
+  background-color: var(--app-green-active);
+}
 .app-button:disabled{
   background-color: rgba(103, 145, 230, 0.2);
   color: rgba(0,0,0, 0.2);
   border-color: rgba(0,0,0, 0.2);
   cursor: default;
+}
+
+.app-button-green:disabled {
+  background-color: rgba(69, 191, 89, 0.3);
+}
+
+.app-button-red:disabled {
+  background-color: rgba(191, 67, 67, 0.3);
 }
