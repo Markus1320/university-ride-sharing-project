@@ -25,11 +25,13 @@ public class InitDatabaseTestData {
     private final PasswordEncoder passwordEncoder;
     private final UserService userservice;
     private final RideRequestRepository rideRequestRepository;
+    private final RideHistoryTestData rideHistoryTestData;
 
-    public InitDatabaseTestData(PasswordEncoder passwordEncoder, UserService userservice, RideRequestRepository rideRequestRepository) {
+    public InitDatabaseTestData(PasswordEncoder passwordEncoder, UserService userservice, RideRequestRepository rideRequestRepository, RideHistoryTestData rideHistoryTestData) {
         this.passwordEncoder = passwordEncoder;
         this.userservice = userservice;
         this.rideRequestRepository = rideRequestRepository;
+        this.rideHistoryTestData = rideHistoryTestData;
     }
 
     @Bean
@@ -166,6 +168,8 @@ public class InitDatabaseTestData {
                 // Jetzt nur den User speichern – dank Cascade wird auch Account gespeichert
                 userRepository.save(newUser);
             }
+
+            rideHistoryTestData.createTestData();
         };
     }
 }

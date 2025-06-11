@@ -16,17 +16,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class FahrsimController {
 
 	private final SimpMessagingTemplate simpMessagingTemplate;
-	private final FahrSim fahrSim;
+	// private final FahrSim fahrSim;
 
 	public FahrsimController(SimpMessagingTemplate simpMessagingTemplate) {
 		this.simpMessagingTemplate = simpMessagingTemplate;
-		this.fahrSim = new FahrSim(simpMessagingTemplate);
+		// this.fahrSim = new FahrSim(simpMessagingTemplate);
 	}
 
 	@PostMapping("/api/fahrsim/register")
 	public ResponseEntity<String> startFahrsim(Principal principal) {
 		System.out.println("Fahrsim registered for " + principal.getName());
-		fahrSim.incrementRegisteredUsers();
+		// fahrSim.incrementRegisteredUsers();
 		return ResponseEntity.ok("Success");
 	}
 
@@ -45,15 +45,13 @@ public class FahrsimController {
 		System.out.println(message.equals("START"));
 		if (message.equals("START")) {
 			System.out.println(principal.getName() + ": Inside if" + message);
-			fahrSim.startSim();	
-		}
-		else if (message.equals("PAUSE")) {
-			fahrSim.pauseSim();
-		}
-		else if (message.startsWith("SPEED:")) {
-			String split[] = message.split(":");	
+			// fahrSim.startSim();
+		} else if (message.equals("PAUSE")) {
+			// fahrSim.pauseSim();
+		} else if (message.startsWith("SPEED:")) {
+			String split[] = message.split(":");
 			int speed = Integer.valueOf(split[1]);
-			fahrSim.updateSpeed(speed);
+			// fahrSim.updateSpeed(speed);
 		}
 		return message;
 	}

@@ -5,35 +5,52 @@ import java.util.Map;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.util.UriBuilder;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import gruppeO.backend.RideRequest.RequestTemplates.RouteRequest;
+import gruppeO.backend.benutzerverwaltung.Role;
+import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserRepository;
+import gruppeO.backend.benutzerverwaltung.UserService;
+
 @Service
 public class RouteService {
+    // private final UriBuilder uriBuilder;
+    private final RideRequestService rideRequestService;
+    private final UserService userService;
+    private final UserRepository userRepository;
+
     private String apiKey = "5b3ce3597851110001cf624855cb912352414f98b6b40f68a39b374d";
     private RestClient restClient;
     private ObjectMapper objectMapper;
 
-    public record RouteRequest(
-            double[][] coordinates) {
-    };
-
-    public RouteService() {
+    public RouteService(RideRequestService rideRequestService, UserService userService, UserRepository userRepository) {
+        this.rideRequestService = rideRequestService;
         this.restClient = RestClient.create();
         this.objectMapper = new ObjectMapper();
+        this.userService = userService;
+        this.userRepository = userRepository;
+        // this.uriBuilder = uriBuilder;
     }
 
-    public RouteInfo getRoute(double[] start, double[] end) {
-        RouteRequest routeRequest = new RouteRequest(new double[][] { start, end });
+    public String getRoute(RouteRequest coordinates, long userId) {
+        // RouteRequest routeRequest = new RouteRequest(new double[][] { start, end });
 
         String response = restClient.post()
                 .uri("https://api.openrouteservice.org/v2/directions/driving-car/geojson")
                 .header("Authorization", apiKey)
                 .header("Content-Type", "application/json")
-                .body(routeRequest)
+                .body(coordinates)
                 .retrieve()
                 .body(String.class);
+
+        User user = userRepository.findById(userId).orElseThrow();
+        if (user.getRole() == Role.DRIVER) {
+            return response;
+        }
 
         try {
 
@@ -49,12 +66,47 @@ public class RouteService {
             routeInfo.setDistance(distance);
             routeInfo.setDuration(duration);
             routeInfo.setRouteCoords(routeCoords);
+            routeInfo.setRouteGeoJson(response);
 
-            return routeInfo;
+            rideRequestService.createOrUpdateTemporaryRideRequest(routeInfo, userId);
         } catch (Exception e) {
             throw new RuntimeException("Couldn't parse json");
         }
 
+        return response;
+    }
+
+    public String getPOIs(String request) {
+        // RouteRequest routeRequest = new RouteRequest(new double[][] { start, end });
+
+        String response = restClient.post()
+                .uri("https://api.openrouteservice.org/pois")
+                .header("Authorization", apiKey)
+                .header("Content-Type", "application/json")
+                .body(request)
+                .retrieve()
+                .body(String.class);
+
+        return response;
+    }
+
+    public String getAddressCoordinates(String address) {
+        // RouteRequest routeRequest = new RouteRequest(new double[][] { start, end });
+
+        System.out.println("inside getAddress");
+        String response = restClient.get()
+                .uri("https://api.openrouteservice.org/geocode/search?api_key=" + apiKey + "&text=" + address)
+                // .path("https://api.openrouteservice.org/geocode/search")
+                // .queryParam("api_key", apiKey)
+                // .queryParam("text", address)
+                // .build())
+                .header("Authorization", apiKey)
+                .header("Content-Type", "application/json")
+                .retrieve()
+                .body(String.class);
+
+        System.out.println("reponse is:" + response);
+        return response;
     }
 
 }

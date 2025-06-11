@@ -15,6 +15,8 @@ public interface RideRequestRepository extends JpaRepository<RideRequest, Long> 
    Optional<RideRequest> findByUserAndActive(@Param("userId")long userId);
    @Query("SELECT r FROM RideRequest r where r.FahrerRQ.id = :userId AND r.active=true")
    Optional<RideRequest> findByUserAndActiveDriver(@Param("userId")long userId);
+   @Query("SELECT r FROM RideRequest r where r.KundeRQ.id = :userId")
+   Optional<RideRequest> findByUserId(@Param("userId") long userId);
    List<RideRequest> findAll();
 
 }

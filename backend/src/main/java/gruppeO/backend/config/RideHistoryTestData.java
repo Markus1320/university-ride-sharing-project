@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Component
-public class RideHistoryTestData implements CommandLineRunner {
+public class RideHistoryTestData {
 
     private final RideHistoryService rideHistoryService;
     private final UserRepository userRepository;
@@ -31,8 +31,7 @@ public class RideHistoryTestData implements CommandLineRunner {
         this.rideRequestRepository = rideRequestRepository;
     }
 
-    @Override
-    public void run(String... args) throws Exception {
+    public void createTestData() throws Exception {
         if (!rideHistoryRepository.findAll().isEmpty()) {
             System.out.println(" Daten schon vorhanden, insert wird übersprungen.");
             return;

@@ -4,6 +4,7 @@ public class RouteInfo {
     private double[][] routeCoords;
     private double distance;
     private double duration;
+    private String routeGeoJson;
 
     public double[][] getRouteCoords() {
         return routeCoords;
@@ -15,6 +16,14 @@ public class RouteInfo {
 
     public double getDuration() {
         return duration;
+    }
+
+    public String getRouteGeoJson() {
+        return routeGeoJson;
+    }
+
+    public void setRouteGeoJson(String routeGeoJson) {
+        this.routeGeoJson = routeGeoJson;
     }
 
     public void setRouteCoords(double[][] coords) {

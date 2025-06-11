@@ -7,6 +7,8 @@ import gruppeO.backend.benutzerverwaltung.CalculateRating;
 import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
+import gruppeO.backend.benutzerverwaltung.UserRepository;
+
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
@@ -22,18 +24,41 @@ public class RideRequestService {
     private final RideRequestRepository repository;
     private final RideHistoryService rideHistoryService;
     private final AccountService accountService;
+    private final UserRepository userRepository;
     private final CalculateRating calculateRating;
 
-    public RideRequestService(RideRequestRepository repository,@Lazy RideHistoryService rideHistoryService, AccountService accountService, CalculateRating calculateRating){
+    public RideRequestService(RideRequestRepository repository,@Lazy RideHistoryService rideHistoryService, AccountService accountService, CalculateRating calculateRating, UserRepository userRepository){
     //TripPlanningService tripPlanningService
         this.repository = repository;
         this.rideHistoryService = rideHistoryService;
         this.accountService = accountService;
+        this.userRepository = userRepository;
         this.calculateRating = calculateRating;
     }
 
     public void createRideRequest(RideRequestDTO rideRequest, User user) {
 
+        //Check if temp Riderequest is available and then update its status
+        Optional<RideRequest> OptTempRideRequest = this.repository.findByUserId(user.getId());
+        if (OptTempRideRequest.isPresent()) {
+            RideRequest tempRideRequest = OptTempRideRequest.get();
+            if (tempRideRequest.getStatus() == RideRequestStatus.UNAKTIV) {
+                tempRideRequest.setStatus(RideRequestStatus.AKTIV);
+                tempRideRequest.setActive(true);
+                tempRideRequest.setCarClass(rideRequest.getCarClassDTO());
+                tempRideRequest.setCreatedDateTime(LocalDateTime.now());
+
+                BigDecimal price=(calculatePrice(rideRequest, tempRideRequest.getDistanceRQ()));
+                tempRideRequest.setPrice(price);
+
+                this.repository.save(tempRideRequest);
+                return;
+            }
+            else {
+                throw new validateRideRequestException("Sie haben bereits eine aktive Fahranfrage");
+            }
+        }
+        
         Optional<RideRequest> exists = this.repository.findByUserAndActive(user.getId());
         //Rolle überprüfen
         if (user.getRole() == Role.DRIVER) {
@@ -58,12 +83,12 @@ public class RideRequestService {
         newRideRequest.setActive(true);
         newRideRequest.setKundeRQ(user);
         newRideRequest.setCreatedDateTime(LocalDateTime.now());
-        RouteService routeService = new RouteService();
-        newRideRequest.setDurationRQ(routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDuration());
-        newRideRequest.setDistanceRQ(routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDistance());
+        // RouteService routeService = new RouteService();
+        // newRideRequest.setDurationRQ(routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDuration());
+        // newRideRequest.setDistanceRQ(routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDistance());
 
-       BigDecimal price=(calculatePrice(rideRequest,routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDistance()));
-        newRideRequest.setPrice(price);
+       // BigDecimal price=(calculatePrice(rideRequest,routeService.getRoute(rideRequest.getStartDTO(),rideRequest.getEndDTO()).getDistance()));
+        // newRideRequest.setPrice(price);
         //Fahrplanung
 
   /*
@@ -79,8 +104,41 @@ public class RideRequestService {
 
 
     }
+    
+    public RideRequest createOrUpdateTemporaryRideRequest(RouteInfo routeInfo, long userId) {
 
+        RideRequest rideRequest;
+        Optional<RideRequest> OptRideRequest = repository.findByUserId(userId);
+        if (OptRideRequest.isEmpty()) {
+            rideRequest = new RideRequest();
+            User user = userRepository.findById(userId).orElseThrow();
 
+            if (user.getRole() == Role.DRIVER) {
+                throw new validateRideRequestException("Fahrer dürfen keine Fahranfrage stellen");
+             }
+
+            rideRequest.setKundeRQ(user);
+        }
+        else {
+            rideRequest = OptRideRequest.get();
+        }
+
+        double[][] routeCoords = routeInfo.getRouteCoords();
+        rideRequest.setRouteGeoJson(routeInfo.getRouteGeoJson());
+        rideRequest.setStartLat(routeCoords[0][1]);
+        rideRequest.setStartLng(routeCoords[0][0]);
+        rideRequest.setEndLat(routeCoords[routeCoords.length - 1][1]);
+        rideRequest.setEndLng(routeCoords[routeCoords.length - 1][0]);
+
+        rideRequest.setDistanceRQ(routeInfo.getDistance());
+        rideRequest.setDurationRQ(routeInfo.getDuration());
+
+        rideRequest.setStatus(RideRequestStatus.UNAKTIV);
+
+        repository.save(rideRequest);
+        return rideRequest;
+
+    }
 
 //prüfen der Eingaben der Fahranfrage
     public void validateRideRequest(RideRequestDTO rideRequest){

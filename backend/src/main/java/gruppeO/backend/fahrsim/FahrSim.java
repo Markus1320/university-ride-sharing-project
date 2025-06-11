@@ -2,12 +2,15 @@ package gruppeO.backend.fahrsim;
 
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
+import gruppeO.backend.RideRequest.RideRequest;
+
 // import gruppeO.backend.benutzerverwaltung.User;
 
 public class FahrSim extends Thread {
 
 	private final SimpMessagingTemplate simpMessagingTemplate;
 
+	private RideRequest rideRequest;
 	private double[][] routeCoords = TestRouteCoords.routeCoords;
 	private String customerName = "Anna";
 	private String driverName = "Max";
@@ -17,8 +20,12 @@ public class FahrSim extends Thread {
 	private int simSpeed = 100;
 	private int registeredUsers = 0;
 
-	public FahrSim(SimpMessagingTemplate simpMessagingTemplate) {
+	public FahrSim(SimpMessagingTemplate simpMessagingTemplate, RideRequest rideRequest) {
 		this.simpMessagingTemplate = simpMessagingTemplate;
+		this.rideRequest = rideRequest;
+		this.customerName = rideRequest.getKundeRQ().getUsername();
+		this.driverName = rideRequest.getFahrerRQ().getUsername();
+		this.routeCoords = rideRequest.getRouteCoords();
 	}
 
 	@Override

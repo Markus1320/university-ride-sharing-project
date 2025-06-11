@@ -5,13 +5,13 @@ import {Address} from "../model/Address";
 import {Route} from "../model/Route";
 import {PointOfInterest} from "../model/PointOfInterest";
 import {getDistance} from "geolib";
+import { backendUrl } from '../../environments/environment';
+import { getAuthenticationHeader } from './HeaderHelper';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RouteServiceService {
-
-  private readonly apiKey = "5b3ce3597851110001cf624855cb912352414f98b6b40f68a39b374d";
 
   constructor(private http : HttpClient) { }
 
@@ -22,12 +22,12 @@ export class RouteServiceService {
 
   public getRoute(start : [number, number], end : [number, number]): Observable<Route>
   {
-    const url = "https://api.openrouteservice.org/v2/directions/driving-car/geojson";
+    const url = backendUrl + "/api/routing/getRoute";
 
-    const header = new HttpHeaders({
-      'Authorization': this.apiKey,
-      'Content-Type': 'application/json'
-    });
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    const header = getAuthenticationHeader(username!, password!);
 
     const body = {
       coordinates: [
@@ -59,11 +59,16 @@ export class RouteServiceService {
 
   public getAddressCoordinates(address : Address): Observable<[number, number]>
   {
-    const url = "https://api.openrouteservice.org/geocode/search";
+    const url = backendUrl + "/api/routing/getAddressCoordinates";
 
-    let params = new HttpParams().set('api_key', this.apiKey).set('text', address.toString());
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
 
-    return this.http.get(url, { params }).pipe(map((json : any) => {
+    const header = getAuthenticationHeader(username!, password!);
+
+    let params = new HttpParams().set('text', address.toString());
+
+    return this.http.get(url, { headers: header, params }).pipe(map((json : any) => {
       if(json.features.length == 0) {
         throw new Error("Adresse ist nicht gültig!");
       }
@@ -73,12 +78,12 @@ export class RouteServiceService {
 
   public getPOIs() : Observable<PointOfInterest[]>
   {
-    const url = "https://api.openrouteservice.org/pois";
+    const url = backendUrl + "/api/routing/getPOIs";
 
-    const header = new HttpHeaders({
-      'Authorization': this.apiKey,
-      'Content-Type': 'application/json'
-    });
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    const header = getAuthenticationHeader(username!, password!);
 
     const body = {
       request: 'pois',

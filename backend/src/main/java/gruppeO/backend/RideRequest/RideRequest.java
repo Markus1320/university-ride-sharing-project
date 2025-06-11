@@ -47,6 +47,9 @@ public class RideRequest {
   //RouteInfo
     private double distanceRQ;
     private double durationRQ;
+    private double[][] routeCoords;
+    @Lob
+    private String routeGeoJson;
 
     //kostruktor
     //Default
@@ -226,6 +229,22 @@ public class RideRequest {
 
     public void setDurationRQ(double durationRQ) {
         this.durationRQ = durationRQ;
+    }
+    
+    public double[][] getRouteCoords() {
+        return routeCoords;
+    }
+
+    public void setRouteCoords(double[][] routeCoords) {
+        this.routeCoords = routeCoords;
+    }
+
+    public String getRouteGeoJson() {
+        return routeGeoJson;
+    }
+
+    public void setRouteGeoJson(String routeGeoJson) {
+        this.routeGeoJson = routeGeoJson;
     }
 }
 
