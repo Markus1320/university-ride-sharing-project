@@ -122,12 +122,20 @@ public class RideRequestService {
         return BigDecimal.valueOf(rate*distance).setScale(2, RoundingMode.HALF_UP);
     }
     //NEU
-public void submitRating(long id, int rating,UserDTO user){
+public void submitRating( int rating,UserDTO user){
         if(rating<0||rating>5){
             throw new IllegalArgumentException("Rating muss zwischen 0 und 5 sein");
         }
-        Optional<RideRequest> exists = this.repository.findById(id);
+        Optional<RideRequest>exists;
+        if(user.getRole()==Role.DRIVER){
+            exists=this.repository.findByUserAndActiveDriver(user.getId());
+        }else {
+
+            exists = this.repository.findByUserAndActive(user.getId());
+        }
+
         if (exists.isPresent()) {
+
             RideRequest rideRequest = exists.get();
 
             if (user.getRole() == Role.DRIVER) {
@@ -142,10 +150,6 @@ public void submitRating(long id, int rating,UserDTO user){
             }
 
             repository.save(rideRequest);
-
-           // endDrive(user);
-
-
         }
         else {
             throw new IllegalArgumentException("Ihre Fahranfrages konnte nicht gefunden werden.");

@@ -95,8 +95,8 @@ public class RideRequestController {
     }
 
     @PostMapping("/submitRating")
-    public ResponseEntity<String> submitRating(@RequestParam long id, @RequestParam int rating, Principal principal) {
-
+    public ResponseEntity<String> submitRating( @RequestParam int rating, Principal principal) {
+//@RequestParam long id,
         Optional<User> userOpt = userservice.getUserByUsername(principal.getName());
         if (userOpt.isEmpty()) {
             return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
@@ -104,7 +104,7 @@ public class RideRequestController {
         try {
             User user = userOpt.get();
             UserDTO userDTO = userservice.toDTO(user);
-            rideRequestService.submitRating(id, rating, userDTO);
+            rideRequestService.submitRating( rating, userDTO);
             return new ResponseEntity<>("Erfolgreich bewertet", HttpStatus.OK);
         }
         catch (Exception e) {
