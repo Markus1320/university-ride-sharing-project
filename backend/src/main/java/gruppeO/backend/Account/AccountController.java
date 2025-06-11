@@ -1,11 +1,14 @@
 package gruppeO.backend.Account;
 
+import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.security.Principal;
+import java.util.Optional;
 
 
 @RestController
@@ -13,9 +16,11 @@ import java.security.Principal;
 public class AccountController {
 
     private final AccountService accountService;
+    private final UserService userService;
 
-    public AccountController(AccountService accountService) {
+    public AccountController(AccountService accountService, UserService userService) {
         this.accountService = accountService;
+        this.userService = userService;
     }
 
     @PostMapping("/{userId}/deposit/{amount}")
@@ -28,12 +33,20 @@ public class AccountController {
     }
 
     @PostMapping("/transfer/{toUserId}")
-    public ResponseEntity<String> transfer(Principal principal, @RequestBody long fromUserId, @PathVariable long toUserId, @RequestBody BigDecimal amount) {
+    public ResponseEntity<String> transfer(Principal principal,
+                                           @PathVariable long toUserId,
+                                           @RequestBody TransferRequestDTO transferRequestDTO) {
         if (principal == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        boolean success = accountService.transfer(fromUserId, toUserId, amount);
+        Optional<User> currentUser = userService.getUserByUsername(principal.getName());
+
+        if (currentUser.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        boolean success = accountService.transfer(currentUser.get().getId(), toUserId, transferRequestDTO.getAmount());
         if (success) {
             return ResponseEntity.ok("Transfer erfolgreich!");
         }
