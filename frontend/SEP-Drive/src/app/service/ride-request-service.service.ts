@@ -89,4 +89,13 @@ export class RideRequestServiceService {
       CarClass.DELUXE;
     return rideRequest;
   }
+
+  submitRating(username: any, password: any, rating: any) {
+    return this.http.post(backendUrl + "/api/RideRequest/submitRating?rating=" + rating, {}, {
+      headers: getAuthenticationHeader(username, password),
+      responseType: "text"
+    });
+  }
 }
+
+

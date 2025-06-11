@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import {icon} from "leaflet";
+import {RideRequestServiceService} from "../../service/ride-request-service.service";
 
 @Component({
   selector: 'app-rating',
@@ -8,6 +9,8 @@ import {icon} from "leaflet";
   standalone: false,
 })
 export class RatingComponent {
+
+  constructor(private rideRequestService: RideRequestServiceService) {}
 
   private staricon = icon({
     iconUrl: 'assets/emptyStar.svg',
@@ -18,7 +21,8 @@ export class RatingComponent {
   emptyCount = 5
   filledCount = 0
 
-  userID = sessionStorage.getItem("id")
+  username = sessionStorage.getItem('username')
+  password = sessionStorage.getItem('password')
 
   rate(i: number) {
     this.emptyCount -= i
@@ -26,8 +30,15 @@ export class RatingComponent {
   }
 
   saveRating() {
-    console.log(this.userID)
-    console.log(this.filledCount)
+    console.log(this.username)
+    console.log(this.password)
+    console.log("Bewertung: " + this.filledCount)
+    this.rideRequestService.submitRating(this.username, this.password, this.filledCount).subscribe(
+      {
+      next: () => {console.log("Erfolgreich gesendet")},
+      error: error => {console.log(error.error)}
+      }
+    )
   }
 
 }
