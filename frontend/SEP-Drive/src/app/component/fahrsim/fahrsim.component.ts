@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { LatLngTuple, Map, Marker, Point, icon, marker } from 'leaflet';
-import {Position} from 'geojson';
+import { Position } from 'geojson';
+import { Client } from '@stomp/stompjs';
 
 @Component({
   selector: 'app-fahrsim',
@@ -17,20 +18,44 @@ export class FahrsimComponent {
   protected simSpeed: number = 100;
 
   private carIcon = icon({
-      iconUrl: 'assets/car-svgrepo-com.svg',
-      iconSize: [41, 41],
-      popupAnchor: [1, -34],
-    });
+    iconUrl: 'assets/car-svgrepo-com.svg',
+    iconSize: [41, 41],
+    popupAnchor: [1, -34],
+  });
 
   private carMarker!: Marker;
 
+  protected message: String = ""
+
+  private client!: Client;
+
+  constructor() { }
+
   ngAfterViewInit() {
-    this.carMarker = marker([this.routeCoords[0][1], this.routeCoords[0][0]], {icon: this.carIcon, opacity: 0})
+    this.carMarker = marker([this.routeCoords[0][1], this.routeCoords[0][0]], { icon: this.carIcon, opacity: 0 })
     this.carMarker.addTo(this.map);
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+    const credentials = encodeURI(`${username}:${password}`)
+    this.client = new Client({
+      brokerURL: 'ws://localhost:8080/ws?' + credentials,
+      onConnect: () => {
+        this.client.subscribe('/user/topic/listen', message => {
+          console.log(`Received: ${message.body}`);
+          this.parse(message.body);
+          this.message = message.body;
+        }
+        );
+        this.client.publish({ destination: '/app/send', body: 'REGISTER' });
+      },
+    });
+
+    this.client.activate();
   }
 
   onSliderChange(event: any) {
-    this.simSpeed = 200*(1 - (event.target.value / 100));
+    let speed: number = event.target.value;
+    this.client.publish({ destination: '/app/send', body: 'SPEED:' + speed });
   }
 
   async startSim() {
@@ -44,27 +69,49 @@ export class FahrsimComponent {
 
     this.carMarker.setOpacity(1);
 
-    for(let point of this.routeCoords) {
-
-      while(this.isSimPaused) {
-        await this.sleep(this.simSpeed);
-      }
-
-      let coord: LatLngTuple = [point[1], point[0]];
-      this.carMarker.setLatLng(coord);
-      this.map.setView(coord);
-
-      await this.sleep(this.simSpeed);
-    }
-
-    this.isSimRunning = false;
-}
+  }
 
   pauseSim() {
-      this.isSimPaused = true;
+    this.isSimPaused = true;
   }
 
   sleep(ms: number) {
-    return new Promise( resolve => setTimeout(resolve, ms) );
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  buttonStartSim() {
+    this.client.publish({ destination: '/app/send', body: 'START' });
+  }
+
+  buttonPauseSim() {
+    this.client.publish({ destination: '/app/send', body: 'PAUSE' });
+  }
+
+  parse(message: String) {
+    if (message === "START") {
+      this.startSim();
+    }
+    if (message === "PAUSE") {
+      this.pauseSim();
+    }
+    if (message.startsWith("UPDATE:")) {
+      let coords = message.split(":");
+      let lng: number = +coords[1];
+      let lat: number = +coords[2]
+      this.updateMap(lat, lng);
+    }
+    if (message.startsWith("SPEED:")) {
+      let split = message.split(":");
+      let speed = +split[1];
+      this.simSpeed = speed;
+    }
+  }
+
+  updateMap(lat: number, lng: number) {
+
+    let coord: LatLngTuple = [lat, lng];
+    this.carMarker.setLatLng(coord);
+    this.map.setView(coord);
+
   }
 }

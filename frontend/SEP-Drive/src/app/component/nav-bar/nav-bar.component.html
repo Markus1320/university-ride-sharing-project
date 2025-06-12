@@ -1,6 +1,7 @@
 <nav class="nav-bar">
   <a class="nav-bar-button" routerLink="ride-request">Fahrtanfrage</a>
   <a class="nav-bar-button" routerLink="user-profiles">Benutzer</a>
+  <a class="nav-bar-button" routerLink="ride-progress">Fahrt</a>
   <div class="nav-bar-gap"></div>
   <!-- Später muss der aktuell eingeloggte User abgefragt werden -->
   <a *ngIf="user != null" class="nav-bar-button" [routerLink]="'userprofile/' + user.id" [textContent]="user?.username"></a>

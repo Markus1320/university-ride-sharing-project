@@ -11,14 +11,16 @@ public class FahrSim extends Thread {
 	private final SimpMessagingTemplate simpMessagingTemplate;
 
 	private RideRequest rideRequest;
-	private double[][] routeCoords = TestRouteCoords.routeCoords;
-	private String customerName = "Anna";
-	private String driverName = "Max";
+	private double[][] routeCoords;
+	private String customerName;
+	private String driverName;
+
+	private boolean isCustomerRegistered = false;
+	private boolean isDriverRegistered = false;
 
 	private boolean isSimRunning = false;
 	private boolean isSimPaused = false;
 	private int simSpeed = 100;
-	private int registeredUsers = 0;
 
 	public FahrSim(SimpMessagingTemplate simpMessagingTemplate, RideRequest rideRequest) {
 		this.simpMessagingTemplate = simpMessagingTemplate;
@@ -46,6 +48,17 @@ public class FahrSim extends Thread {
 	}
 
 	public void startSim() {
+		
+		if (!isCustomerRegistered) {
+			sendToUsers("Der Kunde ist noch nicht da!");
+			return;
+		}
+
+		if (!isDriverRegistered) {
+			sendToUsers("Der Fahrer ist noch nicht da!");
+			return;
+		}
+
 		if (!isSimRunning) {
 			start();
 
@@ -74,19 +87,21 @@ public class FahrSim extends Thread {
 		sendToUsers("SPEED:" + speed);
 	}
 
-	public void incrementRegisteredUsers() {
-		this.registeredUsers += 1;
-	}
-
-	public int getRegisteredUsers() {
-		return registeredUsers;
-	}
-
 	private void sendToUsers(String command) {
 
 		simpMessagingTemplate.convertAndSendToUser(customerName, "/topic/listen", command);
 		simpMessagingTemplate.convertAndSendToUser(driverName, "/topic/listen", command);
 
+	}
+
+	public void registerCustomer() {
+		isCustomerRegistered = true;
+		sendToUsers(customerName + " ist eingestiegen!");
+	}
+
+	public void registerDriver() {
+		isDriverRegistered = true;
+		sendToUsers(driverName + " ist eingestiegen!");
 	}
 
 	private void _sleep(int ms) {

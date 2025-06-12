@@ -4,6 +4,8 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.web.context.annotation.ApplicationScope;
 
 import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestRepository;
@@ -13,13 +15,15 @@ import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
 import gruppeO.backend.benutzerverwaltung.UserService;
 
+@Service
+@ApplicationScope
 public class FahrSimContainer {
 
 	private final SimpMessagingTemplate simpMessagingTemplate;
 	private final RideRequestRepository rideRequestRepository;
 	private final UserRepository userRepository;
 
-	private static final ConcurrentHashMap<Long, FahrSim> rideIdToFahrSimMap = new ConcurrentHashMap<>();
+	private final ConcurrentHashMap<Long, FahrSim> rideIdToFahrSimMap = new ConcurrentHashMap<>();
 
 	public FahrSimContainer(SimpMessagingTemplate simpMessagingTemplate, RideRequestRepository rideRequestRepository,
 			UserRepository userRepository) {
@@ -28,30 +32,43 @@ public class FahrSimContainer {
 		this.userRepository = userRepository;
 	}
 
-	FahrSim getFahrSimByUserId(long userId) {
-		User user = userRepository.findById(userId).orElseThrow();
+	public FahrSim getFahrSimByUserId(long userId) {
+
+		User user = userRepository.findById(userId).orElseThrow(() -> new IllegalArgumentException("User not found!"));
 		if (user.getRole() == Role.CUSTOMER) {
 
-			Optional<RideRequest> optActiveRideRequest = rideRequestRepository.findByUserAndActive(userId);
-			if (optActiveRideRequest.isPresent()) {
-				RideRequest activeRideRequest = optActiveRideRequest.get();
-				if (activeRideRequest.getStatus() != RideRequestStatus.ANGENOMMEN) {
-					throw new IllegalArgumentException("Keine aktive Fahranfrage!");
-				}
-				long rideId = activeRideRequest.getId();
-				rideIdToFahrSimMap.get(rideId);
-			} else {
-				throw new IllegalArgumentException("Keine aktive Fahranfrage!");
+			RideRequest activeRideRequest = rideRequestRepository.findByUserAndActive(userId).orElseThrow(() -> new IllegalArgumentException("Riderequest not found!"));
+			if (activeRideRequest.getStatus() != RideRequestStatus.ANGENOMMEN) {
+				throw new IllegalArgumentException("Riderequest not accepted!");
 			}
+
+			long rideId = activeRideRequest.getId();
+			FahrSim fahrSim = rideIdToFahrSimMap.get(rideId);
+			if (fahrSim == null) {
+				fahrSim = new FahrSim(simpMessagingTemplate, activeRideRequest);
+				rideIdToFahrSimMap.put(activeRideRequest.getId(), fahrSim);
+			}
+
+			return fahrSim;
+
 		} else if (user.getRole() == Role.DRIVER) {
 
-			Optional<RideRequest> activeRideRequest = rideRequestRepository.findByUserAndActiveDriver(userId);
-			if (activeRideRequest.isPresent()) {
-
-			} else {
-				throw new IllegalArgumentException("Keine aktive Fahranfrage!");
+			RideRequest activeRideRequest = rideRequestRepository.findByUserAndActiveDriver(userId).orElseThrow(() -> new IllegalArgumentException("Riderequest not found!"));
+			if (activeRideRequest.getStatus() != RideRequestStatus.ANGENOMMEN) {
+				throw new IllegalArgumentException("Riderequest not accepted!");
 			}
 
+			long rideId = activeRideRequest.getId();
+			FahrSim fahrSim = rideIdToFahrSimMap.get(rideId);
+			if (fahrSim == null) {
+				fahrSim = new FahrSim(simpMessagingTemplate, activeRideRequest);
+				rideIdToFahrSimMap.put(activeRideRequest.getId(), fahrSim);
+			}
+
+			return fahrSim;
+
+		} else {
+			throw new IllegalArgumentException("User has no role?");
 		}
 	}
 }

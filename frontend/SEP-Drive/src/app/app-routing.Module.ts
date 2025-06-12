@@ -6,6 +6,7 @@ import {NgModule} from "@angular/core";
 import {UserprofileComponent} from "./component/userprofile/userprofile.component";
 import {RideRequestComponent} from "./component/ride-request/ride-request.component";
 import {RideRequestSelectionComponent} from "./component/ride-request-selection/ride-request-selection.component";
+import { RideProgressComponent } from "./component/ride-progress/ride-progress.component";
 
 export const routes: Routes = [
   {path: '', component: LoginComponent },  // Startseite = LoginComponent
@@ -13,6 +14,7 @@ export const routes: Routes = [
   {path: 'ride-request', component: RideRequestComponent},
   {path: 'user-profiles', component: UserprofilesComponent},
   {path: 'userprofile/:id', component: UserprofileComponent},
+  {path: 'ride-progress', component: RideProgressComponent},
   {path: 'test', component: RideRequestSelectionComponent}
 ];
 

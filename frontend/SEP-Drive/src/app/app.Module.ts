@@ -26,6 +26,7 @@ import {RatingComponent} from "./component/rating/rating.component";
 import {RideOfferServiceService} from "./service/ride-offer-service.service";
 import {RideHistoryComponent} from "./component/ride-history/ride-history.component";
 import {RideRequestOffersComponent} from "./component/ride-request-offers/ride-request-offers.component";
+import { RideProgressComponent } from './component/ride-progress/ride-progress.component';
 
 @NgModule({ declarations: [
     AppComponent,
@@ -40,6 +41,7 @@ import {RideRequestOffersComponent} from "./component/ride-request-offers/ride-r
     RideRequestComponent,
     RideRequestActiveComponent,
     FahrsimComponent,
+    RideProgressComponent,
     RideRequestSelectionComponent,
     PositionSelectionComponent,
     RatingComponent,
