@@ -61,4 +61,19 @@ public class RideOfferController {
     public ResponseEntity<?> getOfferStatus(@RequestParam Long offerId) {
         return ResponseEntity.ok(rideOfferService.getOfferStatus(offerId));
     }
+    @GetMapping("/current")
+    public ResponseEntity<RideOfferDTO> getCurrentOffer(Principal principal) {
+        User fahrerRQ = userService.getUserByUsername(principal.getName()).orElseThrow();
+        RideOfferDTO dto = rideOfferService.getCurrentOfferForDriver(fahrerRQ);
+        return ResponseEntity.ok(dto);
+    }
+
+
+
+    @GetMapping("/current-offers-by-ride-request")
+    public ResponseEntity<List<RideOfferDTO>> getCurrentOffersByRideRequest(@RequestParam Long rideRequestId) {
+        List<RideOfferDTO> currentOffers = rideOfferService.getCurrentOffersByRideRequest(rideRequestId);
+        return ResponseEntity.ok(currentOffers);
+    }
+
 }

@@ -108,4 +108,20 @@ public class RideOfferService {
                 offer.getStatus() == OfferStatus.ACCEPTED // active = true wenn angenommen
         );
     }
+
+    public RideOfferDTO getCurrentOfferForDriver(User fahrer) {
+        RideOffer offer = offerRepository.findByFahrerRQAndStatus(fahrer, OfferStatus.PENDING)
+                .orElseThrow(() -> new IllegalStateException("Kein aktuelles Angebot gefunden"));
+        return toDTO(offer);
+    }
+
+
+    public List<RideOfferDTO> getCurrentOffersByRideRequest(Long rideRequestId) {
+        List<RideOffer> offers = offerRepository.findByRideRequestId(rideRequestId);
+        return offers.stream()
+                .filter(offer -> offer.getStatus() == OfferStatus.PENDING)
+                .map(this::toDTO)
+                .collect(Collectors.toList());
+    }
+
 }
