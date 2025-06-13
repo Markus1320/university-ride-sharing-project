@@ -8,7 +8,9 @@
     <button class="app-button" [disabled]="!canOffer()" (click)="sendOffer()" *ngIf="currentOffer == null">Anfragen</button>
     <button class="app-button app-button-withdraw" (click)="withdrawOffer()" *ngIf="currentOffer != null">Zurückziehen</button>
 
-    <app-map class="selection-map" [route]="currentRoute.routeJSON"/>
+    <div class="selection-map-container">
+      <app-map class="selection-map" [route]="currentRoute.routeJSON"/>
+    </div>
   </div>
 
   <div class="ride-request-selection-container">

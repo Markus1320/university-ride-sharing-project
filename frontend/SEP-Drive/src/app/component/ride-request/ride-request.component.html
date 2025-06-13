@@ -1,7 +1,7 @@
 <app-ride-request-creation *ngIf="currentState == State.CREATION"
                            (rideRequestCreated) = "checkActive()"/>
 <app-ride-progress *ngIf="currentState == State.ACTIVE"/>
-<app-ride-request-selection *ngIf="currentState == State.SELECTION" />
+<app-ride-request-selection *ngIf="currentState == State.SELECTION" (offerAccepted)="checkActive()"/>
 
 <app-ride-request-offers *ngIf="currentState == State.OFFERS" [rideRequest]="rideRequest"
                          (offerAccepted)="checkActive()" (rideRequestDeleted)="checkActive()"/>

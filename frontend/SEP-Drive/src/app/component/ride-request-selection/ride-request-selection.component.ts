@@ -1,16 +1,15 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, output} from '@angular/core';
 import {RideRequest} from "../../model/RideRequest";
 import {CarClass} from "../../model/CarClass";
-import {PositionSelectionOption} from "../../model/PositionSelectionOption";
-import {PointOfInterest} from "../../model/PointOfInterest";
 import {RouteServiceService} from "../../service/route-service.service";
 import {RideRequestServiceService} from "../../service/ride-request-service.service";
 import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {RideOfferServiceService} from "../../service/ride-offer-service.service";
 import {RideOffer} from "../../model/RideOffer";
 import {Route} from "../../model/Route";
-import {DomEvent} from "leaflet";
-import off = DomEvent.off;
+import {NotificationServiceService} from "../../service/notification-service.service";
+import {OfferStatus} from "../../model/OfferStatus";
+import {RideRequestStatus} from "../../model/RideRequestStatus";
 
 enum SortOption {
   ID = "ID",
@@ -38,11 +37,19 @@ export class RideRequestSelectionComponent implements OnInit {
   currentOffer : RideOffer | null = null;
   currentRoute : Route = new Route(null);
 
-  constructor(private routeService : RouteServiceService, private rideRequestService : RideRequestServiceService, private offerService : RideOfferServiceService) {
+  offerAccepted = output<void>();
+
+  constructor(private routeService : RouteServiceService, private rideRequestService : RideRequestServiceService, private offerService : RideOfferServiceService, private notificationService : NotificationServiceService) {
   }
 
   ngOnInit() {
+    this.getRideRequests();
+    this.notificationService.getNewRideRequest().subscribe(this.onNewRideRequest.bind(this));
+    this.notificationService.getRideRequestDeleted().subscribe(this.onRideRequestDeleted.bind(this));
+    this.notificationService.getRideOfferAccepted().subscribe(this.onOfferAccepted.bind(this));
+  }
 
+  getRideRequests() {
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
 
@@ -52,27 +59,36 @@ export class RideRequestSelectionComponent implements OnInit {
       next: (rideRequests : RideRequest[]) => {
         this.rideRequests = rideRequests;
         this.sortRideRequests(this.currentSearchOption);
-
-        this.offerService.getCurrentOffer(username, password).subscribe({
-          next: (value) => {
-            this.currentOffer = value;
-            const rideRequest = this.rideRequests.find((rideRequest) => {
-              return rideRequest.id == value.rideRequestId;
-            });
-            if(rideRequest == undefined) {
-              this.currentSelectedRideRequest = null;
-              return;
-            }
-            this.currentSelectedRideRequest = rideRequest;
-          },
-          error: (value) => {
-            this.currentOffer = null;
-          }
-        })
+        this.getCurrentOffer();
       },
 
       error: (error : HttpErrorResponse) => {
         console.log(error.error);
+      }
+    });
+  }
+
+  getCurrentOffer() {
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
+
+    this.offerService.getCurrentOffer(username, password).subscribe({
+      next: (value) => {
+        this.currentOffer = value;
+
+        const rideRequest = this.rideRequests.find((rideRequest) => {
+          return rideRequest.id == value.rideRequestId;
+        });
+        if(rideRequest == undefined) {
+          this.currentSelectedRideRequest = null;
+          return;
+        }
+        this.currentSelectedRideRequest = rideRequest;
+      },
+      error: (value) => {
+        this.currentOffer = null;
       }
     });
   }
@@ -209,9 +225,7 @@ export class RideRequestSelectionComponent implements OnInit {
   }
 
   sendOffer() {
-
     if(this.currentSelectedRideRequest == null) return;
-
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
 
@@ -226,6 +240,17 @@ export class RideRequestSelectionComponent implements OnInit {
       },
       error: (error : HttpErrorResponse) => {
         console.log(error.error);
+      }
+    });
+
+    this.offerService.getCurrentOffer(username, password).subscribe({
+      next: (offer) => {
+        this.currentOffer = offer;
+        const request = this.rideRequests.find((rideRequest) => rideRequest.id == offer.rideRequestId);
+        this.currentSelectedRideRequest = request == undefined ? null : request;
+      },
+      error: (error : HttpErrorResponse) =>  {
+        this.currentOffer = null;
       }
     })
   }
@@ -257,6 +282,25 @@ export class RideRequestSelectionComponent implements OnInit {
 
   getSortOptions() {
     return Object.values(this.SortOption);
+  }
+
+  onNewRideRequest() {
+    this.getRideRequests();
+  }
+
+  onRideRequestDeleted() {
+    this.getRideRequests();
+  }
+
+  onOfferAccepted() {
+    const username = sessionStorage.getItem("username");
+    const password = sessionStorage.getItem("password");
+
+    if(!username || !password) return;
+
+    this.rideRequestService.getActive(username, password).subscribe((rideRequest) => {
+      if(rideRequest.status == RideRequestStatus.ACCEPTED) this.offerAccepted.emit();
+    });
   }
 
   protected readonly SortOption = SortOption;

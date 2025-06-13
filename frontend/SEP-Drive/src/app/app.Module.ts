@@ -27,6 +27,7 @@ import {RideOfferServiceService} from "./service/ride-offer-service.service";
 import {RideHistoryComponent} from "./component/ride-history/ride-history.component";
 import {RideRequestOffersComponent} from "./component/ride-request-offers/ride-request-offers.component";
 import { RideProgressComponent } from './component/ride-progress/ride-progress.component';
+import {NotificationServiceService} from "./service/notification-service.service";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -56,6 +57,7 @@ import { RideProgressComponent } from './component/ride-progress/ride-progress.c
     {provide: RouteServiceService},
     {provide: RideRequestServiceService},
     {provide: RideOfferServiceService},
+    {provide: NotificationServiceService},
     provideHttpClient(withInterceptorsFromDi())
   ]})
 export class AppModule {

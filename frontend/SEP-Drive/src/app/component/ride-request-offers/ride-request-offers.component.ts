@@ -9,6 +9,7 @@ import {DomEvent} from "leaflet";
 import off = DomEvent.off;
 import {of} from "rxjs";
 import {RideRequestServiceService} from "../../service/ride-request-service.service";
+import {NotificationServiceService} from "../../service/notification-service.service";
 
 enum SortOption {
   USERNAME= "Nutzername",
@@ -34,11 +35,12 @@ export class RideRequestOffersComponent implements OnInit {
   currentSearchOption : SortOption = SortOption.USERNAME;
   isAsc : boolean = false;
 
-  constructor(private offerService : RideOfferServiceService, private rideRequestService : RideRequestServiceService) {
+  constructor(private offerService : RideOfferServiceService, private rideRequestService : RideRequestServiceService, private notificationService : NotificationServiceService) {
   }
 
   ngOnInit(): void {
     this.getOffers();
+    this.notificationService.getNewRideOffer().subscribe(this.onNewOffer.bind(this));
   }
 
   acceptOffer() {
@@ -189,6 +191,12 @@ export class RideRequestOffersComponent implements OnInit {
   compare(a : any, b : any) : number {
     return a > b ? 1 : a < b ? -1 : 0;
   }
+
+  onNewOffer() {
+    this.getOffers();
+  }
+
+
 
   protected readonly SortOption = SortOption;
 }

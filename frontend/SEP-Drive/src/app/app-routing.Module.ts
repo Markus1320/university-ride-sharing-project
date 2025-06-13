@@ -13,9 +13,7 @@ export const routes: Routes = [
   {path: 'registration', component: RegistrationComponent},
   {path: 'ride-request', component: RideRequestComponent},
   {path: 'user-profiles', component: UserprofilesComponent},
-  {path: 'userprofile/:id', component: UserprofileComponent},
-  {path: 'ride-progress', component: RideProgressComponent},
-  {path: 'test', component: RideRequestSelectionComponent}
+  {path: 'userprofile/:id', component: UserprofileComponent}
 ];
 
 @NgModule({

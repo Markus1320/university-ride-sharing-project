@@ -76,6 +76,7 @@ h4 {
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 20px;
+  display: block;
 }
 
 .profile-username {

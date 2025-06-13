@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import {Router} from "@angular/router";
 import {UserServiceService} from "../../service/user-service.service";
 import {User} from "../../model/User";
+import {NotificationServiceService} from "../../service/notification-service.service";
 
 @Component({
   selector: 'app-login',
@@ -11,7 +12,7 @@ import {User} from "../../model/User";
 })
 export class LoginComponent {
 
-  constructor(public router: Router, private userservice: UserServiceService) {}
+  constructor(public router: Router, private userservice: UserServiceService, private notificationService : NotificationServiceService) {}
 
   errorMessage = '';
   successMessage = '';
@@ -55,7 +56,9 @@ export class LoginComponent {
         sessionStorage.setItem('password', this.password);
         sessionStorage.setItem('id', this.userid);
         sessionStorage.setItem('role', this.userrole)
-        this.router.navigate(['ride-request'])},
+        this.router.navigate(['ride-request'])
+        this.notificationService.onLogin();
+      },
       error: () => {this.errorMessage = 'Überprüfungscode ungültig'; this.successMessage = ''}
     })
   }

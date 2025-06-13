@@ -95,6 +95,7 @@ export class RideRequestCreationComponent implements OnInit{
           this.hasRoute = false;
           this.currentRoute = new Route(null);
           this.routeErrorMsg = "Keine Route gefunden!"
+          console.log(error.error)
         }
       });
   }

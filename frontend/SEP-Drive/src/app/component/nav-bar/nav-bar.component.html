@@ -1,11 +1,39 @@
 <nav class="nav-bar">
   <a class="nav-bar-button" routerLink="ride-request">Fahrtanfrage</a>
   <a class="nav-bar-button" routerLink="user-profiles">Benutzer</a>
-  <a class="nav-bar-button" routerLink="ride-progress">Fahrt</a>
+
   <div class="nav-bar-gap"></div>
-  <!-- Später muss der aktuell eingeloggte User abgefragt werden -->
-  <a *ngIf="user != null" class="nav-bar-button" [routerLink]="'userprofile/' + user.id" [textContent]="user?.username"></a>
+
+  <div class="notification-bell-container" style="display: inline-block;">
+    <button (click)="openNotificationsModal()" class="notification-bell-wrapper"
+            [class.notification-bell-wrapper-active]="showNotificationsModal">
+      <i class="notification-bell fas fa-bell"></i>
+      <span *ngIf="notifications.length > 0" class="notification-bell-count" [textContent]="notifications.length"></span>
+    </button>
+  </div>
+  <a *ngIf="user != null" class="nav-bar-button nav-bar-profile-picture-button" [routerLink]="'userprofile/' + user.id">
+    <img class="nav-bar-profile-picture" [src]="user?.profilePictureURL">
+  </a>
   <button *ngIf="user != null" (click)="onLogoutButtonClicked()"
-    class="nav-bar-button">Ausloggen</button>
-  <a *ngIf="user == null" routerLink="/" class="nav-bar-button">Anmelden</a>
+    class="nav-bar-button fas fa-right-from-bracket"></button>
+  <a *ngIf="user == null" routerLink="/" class="nav-bar-button fas fa-right-to-bracket"></a>
 </nav>
+
+<div (click)="closeNotificationsModal()" *ngIf="showNotificationsModal" class="notifications-modal-block">
+  <div (click)="onNotificationsModalClicked($event)" class="notifications-modal">
+    <div class="notifications-header-container">
+      <label class="notifications-header">Benachrichtigungen</label>
+    </div>
+    <div class="notifications-container">
+      <div *ngFor="let notification of notifications" class="notification-container">
+        <div class="notification-container-content">
+          <a [routerLink]="notification.route" class="notification-msg" (click)="onNotificationClicked(notification)">
+            <span [textContent]="notification.msg"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

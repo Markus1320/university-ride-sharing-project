@@ -44,5 +44,7 @@
       <p *ngIf="creationErrorMsg != ''" class="error-text" [textContent]="creationErrorMsg"></p>
     </div>
   </div>
-  <app-map class="ride-request-map" [route]="currentRoute.routeJSON"/>
+  <div class="ride-request-map-container">
+    <app-map class="ride-request-map" [route]="currentRoute.routeJSON"/>
+  </div>
 </div>

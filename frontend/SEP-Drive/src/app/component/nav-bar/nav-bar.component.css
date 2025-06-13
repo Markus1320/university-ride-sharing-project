@@ -51,7 +51,11 @@
 .nav-bar-button {
   color: white;
   text-decoration: none;
-  padding: 0.6rem 1.2rem;
+  box-sizing: border-box;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 1.2rem;
   margin-right: 1rem;
   border-radius: 5px;
   transition: background-color 0.3s ease, transform 0.2s ease;
@@ -68,4 +72,170 @@
 
 .nav-bar-gap {
   flex-grow: 1;
+}
+
+.notification-bell-container {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+.notification-bell-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: transparent;
+  background-color: transparent;
+  color: white;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.notification-bell-wrapper:hover {
+  transform: translateY(-1px);
+  border-color: white;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.notification-bell {
+  font-size: 1.2rem;
+}
+
+.notification-bell-wrapper-active {
+  transform: translateY(-1px);
+  border-color: white;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.notification-bell-count {
+  position: absolute;
+  background-color: var(--app-red);
+  top: 0.35rem;
+  right: 0.4rem;
+  font-size: 0.6rem;
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.notifications-modal-block {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+}
+
+.notifications-modal {
+  padding: 0 0 10px 0;
+  position: fixed;
+  top: 58px;
+  right: 265px;
+  width: 350px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  color: black;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-height: 270px;
+}
+
+.notifications-header {
+  border-style: solid;
+  border-width: 0 0 2px 0;
+  border-color: #eee;
+  font-size: 16px;
+  font-weight: bold;
+  flex-grow: 1;
+  padding-bottom: 10px;
+}
+
+.notifications-header-container {
+  padding: 10px 10px 0 10px;
+  display: flex;
+}
+
+.notifications-container {
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+}
+
+.notification-container {
+  padding: 0 10px;
+  transition: background-color 0.3s ease
+}
+
+.notification-container-content {
+  border-color: #eee;
+  border-style: solid;
+  border-width: 0 0 1px 0;
+  padding: 10px 0;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.notification-container:hover {
+  background-color: rgba(240, 240, 240);
+  cursor: pointer;
+}
+
+.notification-container-unread {
+  background-color: rgba(69, 191, 89, 0.3)
+}
+
+.notification-container-unread:hover {
+  background-color: rgba(101, 230, 123, 0.3);
+}
+
+.notification-msg {
+  text-decoration: none;
+  color: black;
+  text-wrap: normal;
+  flex-grow: 1;
+}
+
+.notification-remove-button {
+  height: 20px;
+  width: 20px;
+  min-width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: black;
+}
+
+.notification-buttons-container {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.nav-bar-profile-picture-button {
+  border-color: transparent;
+  border-radius: 50%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.nav-bar-profile-picture-button:hover {
+  border-color: white;
+}
+
+.nav-bar-profile-picture {
+  width: 39px;
+  height: 39px;
+  object-fit: cover;
 }

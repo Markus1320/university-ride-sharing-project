@@ -19,6 +19,7 @@
     "@angular/platform-browser-dynamic": "^19.2.9",
     "@angular/router": "^19.2.9",
     "@bluehalo/ngx-leaflet": "^19.0.0",
+    "@fortawesome/fontawesome-free": "^6.7.2",
     "@stomp/stompjs": "^7.1.1",
     "geolib": "^3.3.4",
     "leaflet": "^1.9.4",
