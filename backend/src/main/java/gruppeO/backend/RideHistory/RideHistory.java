@@ -20,8 +20,8 @@ public class RideHistory {
     private double distance;
     private double duration;
     private BigDecimal price;
-    private int bewertungFahrer;
-    private int bewertungKunde;
+    private int bewertungFahrer=0;
+    private int bewertungKunde=0;
     private String benutzernameKunde;
     private String firstnameKunde;
     private String lastNameKunde;
