@@ -140,9 +140,9 @@ export class RideRequestOffersComponent implements OnInit {
       case SortOption.TOTALDISTANCE: {
         this.offers.sort((a, b) => {
           if(this.isAsc)
-            return this.compare(5, 5);
+            return this.compare(a.driver.totalDistance, b.driver.totalDistance);
 
-          return this.compare(5, 5);
+          return this.compare(b.driver.totalDistance, a.driver.totalDistance);
         })
         break;
       }

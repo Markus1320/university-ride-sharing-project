@@ -51,13 +51,11 @@ export class RideRequestSelectionComponent implements OnInit {
     this.rideRequestService.getRideRequests(username, password).subscribe({
       next: (rideRequests : RideRequest[]) => {
         this.rideRequests = rideRequests;
-        console.log(rideRequests);
         this.sortRideRequests(this.currentSearchOption);
 
         this.offerService.getCurrentOffer(username, password).subscribe({
           next: (value) => {
             this.currentOffer = value;
-            console.log(value.rideRequestId);
             const rideRequest = this.rideRequests.find((rideRequest) => {
               return rideRequest.id == value.rideRequestId;
             });
