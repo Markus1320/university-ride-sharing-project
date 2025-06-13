@@ -8,6 +8,9 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 
 @Entity
 public class RideRequest {
@@ -47,6 +50,8 @@ public class RideRequest {
   //RouteInfo
     private double distanceRQ;
     private double durationRQ;
+    
+    @JdbcTypeCode(SqlTypes.JSON)
     private double[][] routeCoords;
     @Lob
     private String routeGeoJson;

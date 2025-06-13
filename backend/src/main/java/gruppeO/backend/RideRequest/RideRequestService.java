@@ -129,6 +129,7 @@ public class RideRequestService {
         rideRequest.setStartLng(routeCoords[0][0]);
         rideRequest.setEndLat(routeCoords[routeCoords.length - 1][1]);
         rideRequest.setEndLng(routeCoords[routeCoords.length - 1][0]);
+        rideRequest.setRouteCoords(routeCoords);
 
         rideRequest.setDistanceRQ(routeInfo.getDistance());
         rideRequest.setDurationRQ(routeInfo.getDuration());
@@ -249,7 +250,10 @@ public void endDrive(UserDTO user ){
     //aktive Fahranfrage prüfen
 
     public RideRequestDTO activeRideRequest(UserDTO user) {
-        Optional<RideRequest> exists =  this.repository.findByUserAndActive(user.getId());
+        Optional<RideRequest> exists;         
+        exists = (user.getRole() == Role.CUSTOMER)
+            ? repository.findByUserAndActive(user.getId())
+            : repository.findByUserAndActiveDriver(user.getId());
         if (exists.isPresent()) {
             RideRequest activeRideRequest = exists.get();
             RideRequestDTO activeRideRequestDTO =
