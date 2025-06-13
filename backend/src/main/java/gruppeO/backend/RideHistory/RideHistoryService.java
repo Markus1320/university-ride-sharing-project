@@ -38,6 +38,7 @@ public void saveMethod(RideRequest rideRequest) {
     rideHistory.setLastNameFahrer(rideRequest.getFahrerRQ().getLastName());
     rideHistory.setBewertungFahrer(rideRequest.getDriverRating());
     //andere
+    rideHistory.setId(rideRequest.getId());
     rideHistory.setEndTime(LocalDateTime.now());
     rideHistory.setPrice(rideRequest.getPrice());
     rideHistory.setDuration(rideRequest.getDurationRQ());

@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 public class RideHistory {
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    //@GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private long id;
     //MARKUS STRING
