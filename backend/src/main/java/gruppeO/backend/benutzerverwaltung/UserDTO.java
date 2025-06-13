@@ -21,9 +21,14 @@ public class UserDTO {
     private int totalRides;
     private CarClass carClass;
     private BigDecimal balance;
+    private double distanceDriver;
+
+
 
     //Leerer Konstruktor für toDTO Methode
     public UserDTO() {}
+
+
 
     //Konstruktor
     public UserDTO(User user) {
@@ -38,6 +43,7 @@ public class UserDTO {
         this.totalRides = user.getTotalRides();
         this.carClass = user.getCarClass();
         this.balance = user.getAccount().getBalance();
+        this.distanceDriver = user.getDistanceDriver();
 
     }
 
@@ -133,5 +139,13 @@ public class UserDTO {
 
     public void setBalance(BigDecimal balance) {
         this.balance = balance;
+    }
+
+    public double getDistanceDriver() {
+        return distanceDriver;
+    }
+
+    public void setDistanceDriver(double distanceDriver) {
+        this.distanceDriver = distanceDriver;
     }
 }
