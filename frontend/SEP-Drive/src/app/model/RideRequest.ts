@@ -1,5 +1,6 @@
 import {CarClass} from "./CarClass";
 import {User} from "./User";
+import {RideRequestStatus} from "./RideRequestStatus";
 
 export class RideRequest {
   public id : number = 0;
@@ -9,4 +10,5 @@ export class RideRequest {
   public carClass : CarClass = CarClass.SMALL;
   public isActive : boolean = false;
   public user : User = new User();
+  public status : RideRequestStatus = RideRequestStatus.NOTACTIVE;
 }

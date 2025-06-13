@@ -7,6 +7,7 @@ import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {UserServiceService} from "../../service/user-service.service";
 import {User} from "../../model/User";
 import {UserRole} from "../../model/UserRole";
+import {RideRequestStatus} from "../../model/RideRequestStatus";
 
 enum State {
   LOADING,
@@ -54,12 +55,15 @@ export class RideRequestComponent implements OnInit{
       next: (user : User) => {
         this.rideRequestService.getActive(username, password).subscribe({
           next: (rideRequest) => {
-            console.log(rideRequest);
-            if(rideRequest.isActive) {
+            if(rideRequest.status == RideRequestStatus.ACTIVE) {
               this.hasActive = true;
-              this.currentState = user.role == UserRole.CUSTOMER ? State.OFFERS : State.ACTIVE;
+              this.currentState = user.role == UserRole.CUSTOMER ? State.OFFERS : State.LOADING;
               this.rideRequest = rideRequest;
               this.onRouteChanged(new RouteChangedEvent(this.rideRequest.start, this.rideRequest.end));
+            }
+            else if(rideRequest.status == RideRequestStatus.ACCEPTED) {
+              this.hasActive = true;
+              this.currentState = State.ACTIVE;
             }
             else {
               this.hasActive = false;

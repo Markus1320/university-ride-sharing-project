@@ -3,9 +3,10 @@ import {HttpClient} from "@angular/common/http";
 import {CarClass} from "../model/CarClass";
 import {backendUrl} from "../../environments/environment"
 import {getAuthenticationHeader} from "./HeaderHelper";
-import {map, Observable, of} from "rxjs";
+import {map, Observable} from "rxjs";
 import {RideRequest} from "../model/RideRequest";
 import {parseUser} from "./UserHelper";
+import {RideRequestStatus} from "../model/RideRequestStatus";
 
 @Injectable({
   providedIn: 'root'
@@ -87,6 +88,15 @@ export class RideRequestServiceService {
       CarClass.SMALL :
       carClassString == "MEDIUM" ? CarClass.MEDIUM :
       CarClass.DELUXE;
+
+    const statusString = rideRequestJSON.status.toString();
+    rideRequest.status = statusString == "UNAKTIV" ?
+      RideRequestStatus.NOTACTIVE :
+      statusString == "AKTIV" ? RideRequestStatus.ACTIVE :
+      statusString == "ANGENOMMEN" ? RideRequestStatus.ACCEPTED :
+      RideRequestStatus.FINISHED;
+
+    console.log(rideRequest.status);
     return rideRequest;
   }
 
