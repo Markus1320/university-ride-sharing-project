@@ -27,7 +27,6 @@ export class RideProgressComponent {
 
     // this.routeService.getTestRoute().subscribe((route) => {this.currentRoute = route;
     // this.hasActive = true; console.log(route);});
-    this.hasActive = true;
 
       }
 
@@ -35,16 +34,17 @@ export class RideProgressComponent {
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
 
+    setTimeout(() => {
     this.rideRequestService.getActive(username!, password!).subscribe({
           next: (rideRequest) => {
             console.log(rideRequest);
             if(rideRequest.isActive) {
               console.log("ngOnInit - hasActive:", this.hasActive); //
               this.rideRequest = rideRequest;
+              this.hasActive = true;
               this.routeService.getRoute(this.rideRequest.start, this.rideRequest.end).subscribe((route) => {
                   console.log(route)
                   this.currentRoute = route.routeJSON;
-                  // this.hasActive = true;
                   }
                 )
             }
@@ -56,6 +56,6 @@ export class RideProgressComponent {
             console.log(error.error);
           }
         });
-
+    }, 100);
   }
 }

@@ -255,8 +255,8 @@ public void endDrive(UserDTO user ){
             RideRequestDTO activeRideRequestDTO =
                     new RideRequestDTO(
                             activeRideRequest.getId(),
-                    new double[]{activeRideRequest.getStartLat(), activeRideRequest.getStartLng()},
-                    new double[]{activeRideRequest.getEndLat(), activeRideRequest.getEndLng()},
+                    new double[]{activeRideRequest.getStartLng(), activeRideRequest.getStartLat()},
+                    new double[]{activeRideRequest.getEndLng(), activeRideRequest.getEndLat()},
                    activeRideRequest.isActive(),
                      activeRideRequest.getCarClass(),user,
                             activeRideRequest.getStatus()
