@@ -312,8 +312,8 @@ public void endDrive(UserDTO user ){
                 dto.setUserDTO(new UserDTO(ride.getKundeRQ()));
                 dto.setCustomerRatingDTO(kunde.getRating());
                 dto.setCarClassDTO(ride.getCarClass());
-                dto.setStartDTO(new double[]{ride.getStartLat(), ride.getStartLng()});
-                dto.setEndDTO(new double[]{ride.getEndLat(), ride.getEndLng()});
+                dto.setStartDTO(new double[]{ride.getStartLng(), ride.getStartLat()});
+                dto.setEndDTO(new double[]{ride.getEndLng(), ride.getEndLat()});
                 dto.setStatus(ride.getStatus());
                 dtos.add(dto);
             }

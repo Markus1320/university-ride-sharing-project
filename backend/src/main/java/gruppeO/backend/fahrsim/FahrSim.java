@@ -47,6 +47,8 @@ public class FahrSim extends Thread {
 			sendToUsers("UPDATE:" + arr[0] + ":" + arr[1]);
 			_sleep(simSpeed);
 		}
+
+		finishRide();
 	}
 
 	public void startSim() {
@@ -106,6 +108,9 @@ public class FahrSim extends Thread {
 		sendToUsers(driverName + " ist eingestiegen!");
 	}
 
+	private void finishRide() {
+		sendToUsers("FINISHED"); 
+	}
 	private void _sleep(int ms) {
 
 		try {
