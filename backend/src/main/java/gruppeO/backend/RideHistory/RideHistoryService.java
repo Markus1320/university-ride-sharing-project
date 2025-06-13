@@ -110,7 +110,7 @@ public void saveMethod(RideRequest rideRequest) {
             exists=this.repository.findByFahrer_Id(user.getId());
         }else {
 
-            exists = this.repository.findByKunden_id(user.getId());
+            exists = this.repository.findByKunde_id(user.getId());
         }
 
         if (exists.isPresent()) {

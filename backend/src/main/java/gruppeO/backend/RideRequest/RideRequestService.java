@@ -10,6 +10,7 @@ import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
 
 import org.springframework.context.annotation.Lazy;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -26,18 +27,22 @@ public class RideRequestService {
     private final AccountService accountService;
     private final UserRepository userRepository;
     private final CalculateRating calculateRating;
+    private final SimpMessagingTemplate simpMessagingTemplate;
 
-    public RideRequestService(RideRequestRepository repository,@Lazy RideHistoryService rideHistoryService, AccountService accountService, CalculateRating calculateRating, UserRepository userRepository){
+    public RideRequestService(RideRequestRepository repository,@Lazy RideHistoryService rideHistoryService, AccountService accountService, CalculateRating calculateRating, UserRepository userRepository, SimpMessagingTemplate simpMessagingTemplate){
     //TripPlanningService tripPlanningService
         this.repository = repository;
         this.rideHistoryService = rideHistoryService;
         this.accountService = accountService;
         this.userRepository = userRepository;
         this.calculateRating = calculateRating;
+        this.simpMessagingTemplate = simpMessagingTemplate;
     }
 
     public void createRideRequest(RideRequestDTO rideRequest, User user) {
 
+        //Methodenaufruf der die Eingaben überprüft
+        validateRideRequest(rideRequest);
         //Check if temp Riderequest is available and then update its status
         Optional<RideRequest> OptTempRideRequest = this.repository.findByUserId(user.getId());
         if (OptTempRideRequest.isPresent()) {
@@ -52,6 +57,8 @@ public class RideRequestService {
                 tempRideRequest.setPrice(price);
 
                 this.repository.save(tempRideRequest);
+                // Sendet notification an alle Fahrer
+                simpMessagingTemplate.convertAndSend("/topic/driver", "NEW-RIDEREQUEST");
                 return;
             }
             else {
@@ -68,9 +75,6 @@ public class RideRequestService {
         if (exists.isPresent()) {
             throw new validateRideRequestException("Sie haben bereits eine aktive Fahranfrage");
         }
-        //Methodenaufruf der die Eingaben überprüft
-        validateRideRequest(rideRequest);
-
 
         //Fahranfrage erstellen
         RideRequest newRideRequest = new RideRequest();
@@ -100,6 +104,9 @@ public class RideRequestService {
 
         //specihern der Fahranfrage
         this.repository.save(newRideRequest);
+        // Sendet notification an alle Fahrer
+        simpMessagingTemplate.convertAndSend("/topic/driver", "NEW-RIDEREQUEST");
+
         //tripPlanningService.savePlanTrip(newRideRequest);
 
 
@@ -285,6 +292,9 @@ public void endDrive(UserDTO user ){
             //löschen der Fahranfrage
 
             this.repository.delete(deleteRideRequest);
+            // Sendet notification an alle Fahrer
+            simpMessagingTemplate.convertAndSend("/topic/driver", "RIDEREQUEST-DELETED");
+
         } else {
             throw new IllegalStateException("Keine aktive Fahranfrage vorhanden.");//neu
         }

@@ -1,5 +1,8 @@
 package gruppeO.backend.rideoffer;
 
+import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.messaging.simp.user.SimpUser;
+import org.springframework.messaging.simp.user.SimpUserRegistry;
 import org.springframework.stereotype.Service;
 import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestRepository;
@@ -17,12 +20,13 @@ public class RideOfferService {
     private final RideOfferRepository offerRepository;
     private final RideRequestRepository rideRequestRepository;
     private final UserService userService;
+    private final SimpMessagingTemplate simpMessagingTemplate;
 
-    public RideOfferService(RideOfferRepository offerRepository, RideRequestRepository rideRequestRepository, UserService userService) {
+    public RideOfferService(RideOfferRepository offerRepository, RideRequestRepository rideRequestRepository, UserService userService, SimpMessagingTemplate simpMessagingTemplate) {
         this.offerRepository = offerRepository;
         this.rideRequestRepository = rideRequestRepository;
         this.userService = userService;
-
+        this.simpMessagingTemplate = simpMessagingTemplate;
     }
 
     // Angebot erstellen
@@ -33,6 +37,8 @@ public class RideOfferService {
         }
         RideOffer offer = new RideOffer(fahrerRQ, rideRequest, OfferStatus.PENDING);
         offer = offerRepository.save(offer);
+        // Sendet notification an Kunden
+        simpMessagingTemplate.convertAndSendToUser(rideRequest.getKundeRQ().getUsername(), "/topic/notifications", "NEW-RIDE-OFFER"); 
         return toDTO(offer);
     }
 
@@ -62,6 +68,8 @@ public class RideOfferService {
         User fahrer = offer.getFahrerRQ();
         request.setFahrerRQ(fahrer);
         rideRequestRepository.save(request);
+        // Sendet notification an Kunde
+        simpMessagingTemplate.convertAndSendToUser(fahrer.getUsername(), "/topic/notifications", "RIDEREQUEST-ACCEPTED");
 
         // Alle anderen Angebote für diese Fahranfrage ablehnen
         List<RideOffer> offers = offerRepository.findByRideRequestId(request.getId());
