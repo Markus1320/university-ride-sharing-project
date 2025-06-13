@@ -1,16 +1,16 @@
 package gruppeO.backend.rideoffer;
 
+import org.springframework.stereotype.Service;
 import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestRepository;
 import gruppeO.backend.RideRequest.RideRequestStatus;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
-import gruppeO.backend.benutzerverwaltung.UserRepository;
 import gruppeO.backend.benutzerverwaltung.UserService;
-import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
 
 @Service
 public class RideOfferService {
