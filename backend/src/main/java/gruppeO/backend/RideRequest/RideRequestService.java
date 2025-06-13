@@ -300,7 +300,6 @@ public void endDrive(UserDTO user ){
         List<RideRequestDTO> dtos = new ArrayList<>();
         List<RideRequest> rideRequests = repository.findAll();
 
-        //CalculateRating calculateRating = new CalculateRating();
 
         for (RideRequest ride : rideRequests) {
             if (ride.getStatus() == RideRequestStatus.AKTIV) {
@@ -311,7 +310,6 @@ public void endDrive(UserDTO user ){
                 dto.setId(ride.getId());
                 dto.setCreatedDateTimeDTO(ride.getCreatedDateTime());
                 dto.setUserDTO(new UserDTO(ride.getKundeRQ()));
-               // dto.setCustomerRatingDTO(calculateRating.calculateCustomerRatings(kunde));
                 dto.setCustomerRatingDTO(kunde.getRating());
                 dto.setCarClassDTO(ride.getCarClass());
                 dto.setStartDTO(new double[]{ride.getStartLat(), ride.getStartLng()});

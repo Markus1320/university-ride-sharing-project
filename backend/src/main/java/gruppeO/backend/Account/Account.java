@@ -31,10 +31,14 @@ public class Account {
 
     //Einzahlen
     public void deposit(BigDecimal amount) {
-        if (amount.compareTo(BigDecimal.ZERO) < 0) {
-            return;
+        if (amount  == null) {
+            throw new IllegalArgumentException("Betrag darf nicht null sein!");
         }
         amount = amount.setScale(2, RoundingMode.HALF_UP);
+
+        if (amount.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Betrag muss größer als null sein!");
+        }
         this.balance = this.balance.add(amount);
     }
 

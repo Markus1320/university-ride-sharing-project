@@ -28,8 +28,19 @@ public class AccountController {
         if(principal == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
-        if (amount.compareTo(BigDecimal.ZERO) < 0) {
-            return ResponseEntity.badRequest().body("Negativer Geldbetrag wird nicht akzeptiert!");
+
+        Optional<User> currentUser = userService.getUserByUsername(principal.getName());
+
+        if (currentUser.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        if (!currentUser.get().getId().equals(userId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Sie dürfen nur auf Ihr eigenes Konto einzahlen!");
+        }
+
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) < 0) {
+            return ResponseEntity.badRequest().body("Ungültiger Geldbetrag!");
         }
         accountService.deposit(userId, amount);
         return ResponseEntity.ok("Einzahlung erfolgreich!");
