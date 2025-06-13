@@ -93,7 +93,7 @@ public class RideRequestController {
         List<RideRequestDTO> rideRequestDto = rideRequestService.getAllRideRequestDTO();
         return ResponseEntity.ok(rideRequestDto);
     }
-
+/*
     @PostMapping("/submitRating")
     public ResponseEntity<String> submitRating( @RequestParam int rating, Principal principal) {
 //@RequestParam long id,
@@ -112,7 +112,7 @@ public class RideRequestController {
         }
     }
 
-
+*/
 
 
     @DeleteMapping ("/endDrive")

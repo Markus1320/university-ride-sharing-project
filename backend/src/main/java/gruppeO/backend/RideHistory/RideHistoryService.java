@@ -2,24 +2,25 @@ package gruppeO.backend.RideHistory;
 
 //import gruppeO.backend.Fahrsim.Fahrsim;
 import gruppeO.backend.RideRequest.RideRequest;
-import gruppeO.backend.benutzerverwaltung.Role;
-import gruppeO.backend.benutzerverwaltung.User;
-import gruppeO.backend.benutzerverwaltung.UserRepository;
+import gruppeO.backend.benutzerverwaltung.*;
 import org.springframework.stereotype.Service;
 
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class RideHistoryService {
 private final RideHistoryRepository repository;
 private final UserRepository userRepository;
+private final CalculateRating calculateRating;
 
-public RideHistoryService(RideHistoryRepository repository,  UserRepository userRepository) {
+public RideHistoryService(RideHistoryRepository repository,  UserRepository userRepository, CalculateRating calculateRating) {
     this.repository = repository;
     this.userRepository = userRepository;
+    this.calculateRating = calculateRating;
 }
 
 public void saveMethod(RideRequest rideRequest) {
@@ -30,15 +31,15 @@ public void saveMethod(RideRequest rideRequest) {
     rideHistory.setBenutzernameKunde(rideRequest.getKundeRQ().getUsername());
     rideHistory.setFirstnameKunde(rideRequest.getKundeRQ().getFirstName());
     rideHistory.setLastNameKunde(rideRequest.getKundeRQ().getLastName());
-    rideHistory.setBewertungKunde(rideRequest.getCustomerRating());
+  //  rideHistory.setBewertungKunde(rideRequest.getCustomerRating());
     //fahrer
     rideHistory.setFahrer(rideRequest.getFahrerRQ());
     rideHistory.setBenutzernameFahrer(rideRequest.getFahrerRQ().getUsername());
     rideHistory.setFirstNameFahrer(rideRequest.getFahrerRQ().getFirstName());
     rideHistory.setLastNameFahrer(rideRequest.getFahrerRQ().getLastName());
-    rideHistory.setBewertungFahrer(rideRequest.getDriverRating());
+  //  rideHistory.setBewertungFahrer(rideRequest.getDriverRating());
     //andere
-    rideHistory.setId(rideRequest.getId());
+
     rideHistory.setEndTime(LocalDateTime.now());
     rideHistory.setPrice(rideRequest.getPrice());
     rideHistory.setDuration(rideRequest.getDurationRQ());
@@ -57,6 +58,7 @@ public void saveMethod(RideRequest rideRequest) {
     //speichern
 
     repository.save(rideHistory);
+
 
 
 }
@@ -95,7 +97,44 @@ public void saveMethod(RideRequest rideRequest) {
   }
 
 
+    //NEU
+    public void submitRating(int rating, UserDTO user){
+        if(rating<0||rating>=5){
+            throw new IllegalArgumentException("Rating muss zwischen 0 und 5 sein");
+        }
+        if(rating==0){
+            throw new IllegalArgumentException("Keine Bewertung abgegeben");
+        }
+        Optional<RideHistory> exists;
+        if(user.getRole()==Role.DRIVER){
+            exists=this.repository.findByFahrer_Id(user.getId());
+        }else {
 
+            exists = this.repository.findByKunden_id(user.getId());
+        }
+
+        if (exists.isPresent()) {
+
+          RideHistory trip = exists.get();
+
+            if (user.getRole() == Role.DRIVER) {
+
+                trip.setBewertungKunde(trip.getBewertungKunde());
+                calculateRating.addRating(trip.getKunde().getId(),rating);
+
+            }
+            else {
+                trip.setBewertungFahrer(trip.getBewertungFahrer());
+                calculateRating.addRating(trip.getKunde().getId(),rating);
+            }
+
+            repository.save(trip);
+        }
+        else {
+            throw new IllegalArgumentException("Ihre Fahranfrages konnte nicht gefunden werden.");
+        }
+
+    }
 
 
 }

@@ -180,7 +180,7 @@ public class RideRequestService {
         }
         return BigDecimal.valueOf(rate*distance).setScale(2, RoundingMode.HALF_UP);
     }
-    //NEU
+  /*  //NEU
 public void submitRating( int rating,UserDTO user){
         if(rating<0||rating>5){
             throw new IllegalArgumentException("Rating muss zwischen 0 und 5 sein");
@@ -214,7 +214,7 @@ public void submitRating( int rating,UserDTO user){
             throw new IllegalArgumentException("Ihre Fahranfrages konnte nicht gefunden werden.");
         }
 
-}
+}'*/
 //NEU bezahlen
 //public void pay(RideRequest rideRequest){
     public void pay(long id){
@@ -283,6 +283,7 @@ public void endDrive(UserDTO user ){
             //diese holen und
             RideRequest deleteRideRequest = exists.get();
             //löschen der Fahranfrage
+
             this.repository.delete(deleteRideRequest);
         } else {
             throw new IllegalStateException("Keine aktive Fahranfrage vorhanden.");//neu

@@ -2,12 +2,11 @@ package gruppeO.backend.RideHistory;
 
 
 import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 
 import java.security.Principal;
@@ -35,6 +34,24 @@ public class RideHistoryController {
             return new ResponseEntity<>(trips, HttpStatus.OK);
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    @PostMapping("/submitRating")
+    public ResponseEntity<String> submitRating(@RequestParam int rating, Principal principal) {
+//@RequestParam long id,
+        Optional<User> userOpt = Userservice.getUserByUsername(principal.getName());
+        if (userOpt.isEmpty()) {
+            return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
+        }
+        try {
+            User user = userOpt.get();
+            UserDTO userDTO = Userservice.toDTO(user);
+           Historyservice.submitRating( rating, userDTO);
+            return new ResponseEntity<>("Erfolgreich bewertet", HttpStatus.OK);
+        }
+        catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+        }
     }
 
 
