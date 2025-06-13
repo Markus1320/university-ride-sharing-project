@@ -31,6 +31,9 @@ public class Account {
 
     //Einzahlen
     public void deposit(BigDecimal amount) {
+        if (amount.compareTo(BigDecimal.ZERO) < 0) {
+            return;
+        }
         amount = amount.setScale(2, RoundingMode.HALF_UP);
         this.balance = this.balance.add(amount);
     }
