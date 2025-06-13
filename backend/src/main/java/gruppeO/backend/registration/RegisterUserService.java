@@ -1,5 +1,6 @@
 package gruppeO.backend.registration;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
@@ -10,6 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.Account.Account;
 import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
@@ -86,6 +88,11 @@ public class RegisterUserService {
 
 		newUser.setLastVerificationDate(LocalDateTime.now().minusDays(1));
 		newUser.setOtpVerified(false);
+
+		Account account = new Account();
+                account.setBalance(new BigDecimal(200));
+                account.setUser(newUser);
+                newUser.setAccount(account);
 
 		userRepo.save(newUser);
 		return newUser.getUsername();
