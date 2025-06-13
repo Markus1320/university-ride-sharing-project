@@ -60,6 +60,14 @@ export class RideOfferServiceService {
     return this.http.post(backendUrl + "/api/offer/reject?offerId=" + offerId, {}, {headers: header});
   }
 
+  public getCurrentOffer(username : string, password : string) : Observable<RideOffer> {
+    const header = getAuthenticationHeader(username, password);
+
+    return this.http.get(backendUrl + "/api/offer/current", {headers: header}).pipe(map(json => {
+      return this.parseOffer(json);
+    }))
+  }
+
   private parseOffer(offerJSON : any) : RideOffer {
     let offer : RideOffer = new RideOffer();
 
@@ -67,8 +75,11 @@ export class RideOfferServiceService {
     offer.id = offerJSON.offerId;
     offer.driver = parseUser(offerJSON.driver);
 
+    if(!offer.status) {
+      offer.status = OfferStatus.PENDING;
+      return offer;
+    }
     const statusString : string = offerJSON.status.toString();
-    console.log(statusString);
     offer.status = statusString == "PENDING" ? OfferStatus.PENDING : statusString == "ACCEPTED" ? OfferStatus.ACCEPTED : OfferStatus.REJECTED;
     return offer;
   }
