@@ -316,6 +316,7 @@ public void endDrive(UserDTO user ){
                 dto.setCarClassDTO(ride.getCarClass());
                 dto.setStartDTO(new double[]{ride.getStartLat(), ride.getStartLng()});
                 dto.setEndDTO(new double[]{ride.getEndLat(), ride.getEndLng()});
+                dto.setStatus(ride.getStatus());
                 dtos.add(dto);
             }
         }

@@ -28,6 +28,9 @@ public class AccountController {
         if(principal == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
+        if (amount.compareTo(BigDecimal.ZERO) < 0) {
+            return ResponseEntity.badRequest().body("Negativer Geldbetrag wird nicht akzeptiert!");
+        }
         accountService.deposit(userId, amount);
         return ResponseEntity.ok("Einzahlung erfolgreich!");
     }
