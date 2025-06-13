@@ -9,6 +9,8 @@ import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {RideOfferServiceService} from "../../service/ride-offer-service.service";
 import {RideOffer} from "../../model/RideOffer";
 import {Route} from "../../model/Route";
+import {DomEvent} from "leaflet";
+import off = DomEvent.off;
 
 enum SortOption {
   ID = "ID",
@@ -51,12 +53,30 @@ export class RideRequestSelectionComponent implements OnInit {
         this.rideRequests = rideRequests;
         console.log(rideRequests);
         this.sortRideRequests(this.currentSearchOption);
+
+        this.offerService.getCurrentOffer(username, password).subscribe({
+          next: (value) => {
+            this.currentOffer = value;
+            console.log(value.rideRequestId);
+            const rideRequest = this.rideRequests.find((rideRequest) => {
+              return rideRequest.id == value.rideRequestId;
+            });
+            if(rideRequest == undefined) {
+              this.currentSelectedRideRequest = null;
+              return;
+            }
+            this.currentSelectedRideRequest = rideRequest;
+          },
+          error: (value) => {
+            this.currentOffer = null;
+          }
+        })
       },
 
       error: (error : HttpErrorResponse) => {
         console.log(error.error);
       }
-    })
+    });
   }
 
   onRideRequestClicked(rideRequest : RideRequest) {
