@@ -14,6 +14,7 @@ public class RideOffer {
     private User fahrerRQ;
 
     @ManyToOne
+    @JoinColumn(name = "ride_request_id", nullable = false)
     private RideRequest rideRequest;
 
     @Enumerated(EnumType.STRING)

@@ -2,11 +2,14 @@ package gruppeO.backend.RideRequest;
 
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
+import gruppeO.backend.rideoffer.RideOffer;
 import jakarta.persistence.*;
 
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -41,6 +44,9 @@ public class RideRequest {
     private User KundeRQ;
     @OneToOne
     private User FahrerRQ;
+
+    @OneToMany(mappedBy = "rideRequest", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    private List<RideOffer> rideOffers = new ArrayList<>();
 
     private LocalDateTime createdDateTime;
     private double distance;
