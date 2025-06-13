@@ -8,8 +8,7 @@ export function parseUser(userJSON : any) : User
   user.role = userJSON.role.toString() == 'CUSTOMER' ? UserRole.CUSTOMER : UserRole.DRIVER;
   user.profilePictureURL = "assets/ProfilePictureDummy.png";
   user.birthDate = new Date(userJSON.birthDate).toLocaleDateString();
-  let rawRating = Math.floor(user.rating * 10);
-  user.rating = rawRating / 10;
+  user.rating = roundNumber(user.rating, 1);
 
   if(userJSON.profilePictureFile != ''){
     user.profilePictureURL = userJSON.profilePictureFile;
@@ -21,6 +20,8 @@ export function parseUser(userJSON : any) : User
 
   console.log(userJSON);
   if(user.role == UserRole.DRIVER) {
+    user.totalDistance = roundNumber(userJSON.distanceDriver, 3);
+
     user.carClass =
       userJSON.carClass.toString() == "SMALL" ? CarClass.SMALL :
         userJSON.carClass.toString() == "MEDIUM" ? CarClass.MEDIUM :
@@ -28,4 +29,10 @@ export function parseUser(userJSON : any) : User
   }
 
   return user;
+}
+
+function roundNumber(value : number, decimalPlace : number) : number {
+  const factor = Math.pow(10, decimalPlace);
+  const rawValue = Math.floor(value * factor);
+  return rawValue / factor;
 }

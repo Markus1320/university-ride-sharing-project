@@ -23,6 +23,8 @@ export class User {
 
   public carClass : CarClass = CarClass.SMALL;
 
+  public totalDistance : number = 0;
+
   getName() : string {
     return this.firstName + " " + this.lastName;
   }
