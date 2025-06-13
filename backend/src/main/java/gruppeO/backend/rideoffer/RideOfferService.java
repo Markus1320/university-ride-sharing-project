@@ -4,7 +4,9 @@ import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestRepository;
 import gruppeO.backend.RideRequest.RideRequestStatus;
 import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
+import gruppeO.backend.benutzerverwaltung.UserService;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
@@ -14,11 +16,13 @@ import java.util.stream.Collectors;
 public class RideOfferService {
     private final RideOfferRepository offerRepository;
     private final RideRequestRepository rideRequestRepository;
+    private final UserService userService;
 
-
-    public RideOfferService(RideOfferRepository offerRepository, RideRequestRepository rideRequestRepository, UserRepository userRepository) {
+    public RideOfferService(RideOfferRepository offerRepository, RideRequestRepository rideRequestRepository, UserService userService) {
         this.offerRepository = offerRepository;
         this.rideRequestRepository = rideRequestRepository;
+        this.userService = userService;
+
     }
 
     // Angebot erstellen
@@ -106,11 +110,13 @@ public class RideOfferService {
 
     // --- WICHTIG: DTO-Konverter ---
     public RideOfferDTO toDTO(RideOffer offer) {
+        UserDTO driverDTO = new UserDTO(offer.getFahrerRQ());
         return new RideOfferDTO(
                 offer.getId(),
                 offer.getRideRequest().getId(),
-                offer.getFahrerRQ().getUsername(),
-                offer.getStatus() == OfferStatus.ACCEPTED // active = true wenn angenommen
+                driverDTO,
+                offer.getStatus() == OfferStatus.ACCEPTED,// active = true wenn angenommen
+                offer.getStatus()
         );
     }
 

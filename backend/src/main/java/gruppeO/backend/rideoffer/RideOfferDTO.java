@@ -7,15 +7,18 @@ public class RideOfferDTO {
     private Long rideRequestId;
     private UserDTO driver;
     private boolean active;
+    private OfferStatus status;
 
-    // Default constructor
-    public RideOfferDTO() {}
+    public RideOfferDTO() {
 
-    public RideOfferDTO(Long offerId, Long rideRequestId, String driverUsername, boolean active) {
+    }
+
+    public RideOfferDTO(Long offerId, Long rideRequestId, UserDTO driver, boolean active, OfferStatus status) {
         this.offerId = offerId;
         this.rideRequestId = rideRequestId;
         this.driver = driver;
         this.active = active;
+        this.status = status;
     }
 
 
@@ -30,4 +33,7 @@ public class RideOfferDTO {
 
     public boolean isActive() { return active; }
     public void setActive(boolean active) { this.active = active; }
+
+    public OfferStatus getStatus() { return status; }
+    public void setStatus(OfferStatus status) { this.status = status; }
 }
