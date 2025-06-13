@@ -99,7 +99,7 @@ public void saveMethod(RideRequest rideRequest) {
 
     //NEU
     public void submitRating(int rating, UserDTO user){
-        if(rating<0||rating>=5){
+        if(rating<0||rating>5){
             throw new IllegalArgumentException("Rating muss zwischen 0 und 5 sein");
         }
         if(rating==0){
