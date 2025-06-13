@@ -4,6 +4,7 @@ import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestRepository;
 import gruppeO.backend.RideRequest.RideRequestStatus;
 import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
@@ -14,7 +15,8 @@ public class RideOfferService {
     private final RideOfferRepository offerRepository;
     private final RideRequestRepository rideRequestRepository;
 
-    public RideOfferService(RideOfferRepository offerRepository, RideRequestRepository rideRequestRepository) {
+
+    public RideOfferService(RideOfferRepository offerRepository, RideRequestRepository rideRequestRepository, UserRepository userRepository) {
         this.offerRepository = offerRepository;
         this.rideRequestRepository = rideRequestRepository;
     }
@@ -52,6 +54,9 @@ public class RideOfferService {
         RideRequest request = offer.getRideRequest();
         request.setStatus(RideRequestStatus.ANGENOMMEN);
         request.setActive(true);
+        rideRequestRepository.save(request);
+        User fahrer = offer.getFahrerRQ();
+        request.setFahrerRQ(fahrer);
         rideRequestRepository.save(request);
 
         // Alle anderen Angebote für diese Fahranfrage ablehnen
