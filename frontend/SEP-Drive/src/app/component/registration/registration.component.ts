@@ -42,7 +42,6 @@ export class RegistrationComponent {
   }
 
   registrate() {
-    console.log(this.user)
     this.userservice.register({
       username: this.user.username,
       email: this.user.email,

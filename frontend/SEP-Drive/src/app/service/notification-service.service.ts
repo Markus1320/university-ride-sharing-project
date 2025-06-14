@@ -1,9 +1,6 @@
 import { Injectable } from '@angular/core';
-import {HttpClient} from "@angular/common/http";
 import {Observable, of, Subject} from "rxjs";
-import {Notification} from "../model/Notification";
 import {Client, IMessage} from "@stomp/stompjs";
-import {UserRole} from "../model/UserRole";
 import { backendUrlWs } from '../../environments/environment';
 
 @Injectable({
@@ -16,6 +13,7 @@ export class NotificationServiceService {
   private rideRequestAccepted : Subject<void> = new Subject<void>();
   private newRideOffer : Subject<void> = new Subject<void>();
   private rideOfferAccepted : Subject<void> = new Subject<void>();
+  private rideOfferWithdrawn : Subject<void> = new Subject<void>();
 
   private client : Client | null = null;
 
@@ -77,6 +75,7 @@ export class NotificationServiceService {
     switch (message.body) {
       case "NEW-RIDE-OFFER": this.newRideOffer.next(); break;
       case "RIDE-OFFER-ACCEPTED": this.rideOfferAccepted.next(); break;
+      case "RIDE-OFFER-WITHDRAWN": this.rideOfferWithdrawn.next(); break;
     }
   }
 
@@ -85,4 +84,5 @@ export class NotificationServiceService {
   getRideRequestAccepted() : Observable<void> { return this.rideRequestAccepted.asObservable(); }
   getNewRideOffer() : Observable<void> { return this.newRideOffer.asObservable(); }
   getRideOfferAccepted() : Observable<void> { return this.rideOfferAccepted.asObservable(); }
+  getRideOfferWithdrawn() : Observable<void> { return this.rideOfferWithdrawn.asObservable(); }
 }

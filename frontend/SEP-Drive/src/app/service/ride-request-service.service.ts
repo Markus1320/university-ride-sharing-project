@@ -52,8 +52,6 @@ export class RideRequestServiceService {
   getRideRequests(username : string, password : string) : Observable<RideRequest[]> {
     const header = getAuthenticationHeader(username, password);
     return this.http.get(backendUrl + "/api/RideRequest/all", {headers: header, responseType: "json"}).pipe(map((json) => {
-      console.log("Got All RideRequests");
-      console.log(json);
       let rideRequests : RideRequest[] = [];
       Object.assign(rideRequests, json);
 

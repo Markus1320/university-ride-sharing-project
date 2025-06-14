@@ -41,13 +41,14 @@ export class NavBarComponent implements OnInit{
 
     this.userService.getUser(username, password, parseInt(id)).subscribe((value) => {
       this.user = value;
-      if(value.role == UserRole.CUSTOMER) this.onNewRideOffer();
-      else this.onRideOfferAccepted();
+      if(value.role == UserRole.CUSTOMER) this.updateUserNotifications();
+      else this.updateDriverNotifications();
     });
 
     this.notificationService.getNewRideOffer().subscribe(this.onNewRideOffer.bind(this));
     this.notificationService.getRideRequestAccepted().subscribe(this.onRideRequestAccepted.bind(this));
     this.notificationService.getRideOfferAccepted().subscribe(this.onRideOfferAccepted.bind(this));
+    this.notificationService.getRideOfferWithdrawn().subscribe(this.onRideOfferWithdrawn.bind(this));
   }
 
   onLogoutButtonClicked(){
@@ -81,16 +82,7 @@ export class NavBarComponent implements OnInit{
     this.showNotificationsModal = false;
   }
 
-  onNotificationClicked(notification : Notification) {
-    this.unreadCount--;
-    this.closeNotificationsModal();
-  }
-
-  onNotificationsModalClicked(event : MouseEvent) {
-    event.stopPropagation();
-  }
-
-  onNewRideOffer() {
+  updateUserNotifications() {
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
 
@@ -110,18 +102,7 @@ export class NavBarComponent implements OnInit{
     });
   }
 
-  onRideRequestAccepted() {
-    const username = sessionStorage.getItem("username");
-    const password = sessionStorage.getItem("password");
-
-    if(!username || !password) return;
-
-    this.rideRequestService.getActive(username, password).subscribe((rideRequest) => {
-      if (rideRequest.status == RideRequestStatus.ACCEPTED) this.notifications = [];
-    });
-  }
-
-  onRideOfferAccepted() {
+  updateDriverNotifications() {
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
 
@@ -133,5 +114,38 @@ export class NavBarComponent implements OnInit{
         "/ride-request"
       )];
     });
+  }
+
+  onNotificationClicked(notification : Notification) {
+    this.unreadCount--;
+    this.closeNotificationsModal();
+  }
+
+  onNotificationsModalClicked(event : MouseEvent) {
+    event.stopPropagation();
+  }
+
+  onNewRideOffer() {
+    if(this.user?.role == UserRole.DRIVER) return;
+
+    this.updateUserNotifications();
+  }
+
+  onRideRequestAccepted() {
+    if(this.user?.role == UserRole.DRIVER) return;
+
+    this.updateUserNotifications();
+  }
+
+  onRideOfferAccepted() {
+    if(this.user?.role == UserRole.CUSTOMER) return;
+
+    this.updateDriverNotifications();
+  }
+
+  onRideOfferWithdrawn() {
+    if(this.user?.role == UserRole.DRIVER) return;
+
+    this.updateUserNotifications();
   }
 }

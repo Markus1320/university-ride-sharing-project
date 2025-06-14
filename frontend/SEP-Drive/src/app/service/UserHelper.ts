@@ -18,7 +18,6 @@ export function parseUser(userJSON : any) : User
     user.id = userJSON.userId;
   }
 
-  console.log(userJSON);
   if(user.role == UserRole.DRIVER) {
     user.totalDistance = roundNumber(userJSON.distanceDriver, 3);
 

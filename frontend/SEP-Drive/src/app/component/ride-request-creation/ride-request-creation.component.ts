@@ -1,11 +1,9 @@
-import {Component, Input, OnInit, output} from '@angular/core';
+import {Component, OnInit, output} from '@angular/core';
 import {RouteServiceService} from "../../service/route-service.service";
-import {Address} from "../../model/Address";
 import {CarClass, getCarClassPriceFactor} from "../../model/CarClass";
 import {RideRequestServiceService} from "../../service/ride-request-service.service";
 import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {RideRequest} from "../../model/RideRequest";
-import {RouteChangedEvent} from "../../event/RouteChangedEvent";
 import {PositionSelectionOption} from "../../model/PositionSelectionOption"
 import {PointOfInterest} from "../../model/PointOfInterest";
 import {Route} from "../../model/Route";
@@ -88,14 +86,13 @@ export class RideRequestCreationComponent implements OnInit{
       .subscribe({
         next: (route) => {
           this.currentRoute = route;
-          console.log(route);
           this.hasRoute = true;
         },
         error: (error : HttpErrorResponse) => {
           this.hasRoute = false;
           this.currentRoute = new Route(null);
           this.routeErrorMsg = "Keine Route gefunden!"
-          console.log(error.error)
+          console.log(error.error);
         }
       });
   }

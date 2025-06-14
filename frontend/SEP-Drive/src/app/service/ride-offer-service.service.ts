@@ -39,7 +39,6 @@ export class RideOfferServiceService {
       .pipe(map((json : any) => {
         let offers : RideOffer[] = [];
         Object.assign(offers, json);
-        console.log(json);
         for(let i : number = 0; i < offers.length; i++) {
           offers[i] = this.parseOffer(offers[i]);
         }

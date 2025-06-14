@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, output, Output} from '@angular/core';
+import {Component, Input, OnInit, output} from '@angular/core';
 import {PositionSelectionOption} from "../../model/PositionSelectionOption";
 import {PointOfInterest} from "../../model/PointOfInterest";
 import {Address} from "../../model/Address";
@@ -68,7 +68,6 @@ export class PositionSelectionComponent implements OnInit{
         else
         {
           this.positionChange.emit(this.currentPosition);
-          console.log("Test");
         }
 
         break;

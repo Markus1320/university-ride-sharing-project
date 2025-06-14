@@ -18,7 +18,6 @@ import {RideRequestServiceService} from "./service/ride-request-service.service"
 import {UserprofileComponent} from "./component/userprofile/userprofile.component";
 import {NavBarComponent} from "./component/nav-bar/nav-bar.component";
 import {RideRequestComponent} from "./component/ride-request/ride-request.component";
-import {RideRequestActiveComponent} from "./component/ride-request-active/ride-request-active.component";
 import { FahrsimComponent } from './component/fahrsim/fahrsim.component';
 import {RideRequestSelectionComponent} from "./component/ride-request-selection/ride-request-selection.component";
 import {PositionSelectionComponent} from "./component/position-selection/position-selection.component";
@@ -40,7 +39,6 @@ import {NotificationServiceService} from "./service/notification-service.service
     UserprofileComponent,
     NavBarComponent,
     RideRequestComponent,
-    RideRequestActiveComponent,
     FahrsimComponent,
     RideProgressComponent,
     RideRequestSelectionComponent,

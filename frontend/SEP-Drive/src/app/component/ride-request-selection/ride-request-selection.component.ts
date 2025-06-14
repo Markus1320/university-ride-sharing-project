@@ -8,7 +8,6 @@ import {RideOfferServiceService} from "../../service/ride-offer-service.service"
 import {RideOffer} from "../../model/RideOffer";
 import {Route} from "../../model/Route";
 import {NotificationServiceService} from "../../service/notification-service.service";
-import {OfferStatus} from "../../model/OfferStatus";
 import {RideRequestStatus} from "../../model/RideRequestStatus";
 
 enum SortOption {
@@ -236,7 +235,6 @@ export class RideRequestSelectionComponent implements OnInit {
     this.offerService.sendOffer(username, password, id).subscribe({
       next: (offer) => {
         this.currentOffer = offer;
-        console.log(offer);
       },
       error: (error : HttpErrorResponse) => {
         console.log(error.error);
