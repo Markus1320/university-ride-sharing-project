@@ -106,6 +106,8 @@ public class RideOfferService {
             throw new IllegalStateException("Du kannst nur deine eigenen Angebote zurückziehen.");
         }
 
+        String kunde = offer.getRideRequest().getKundeRQ().getUsername();
+        simpMessagingTemplate.convertAndSendToUser(kunde, "/topic/notifications", "RIDE-OFFER-WITHDRAWN");
         offerRepository.delete(offer);
     }
 

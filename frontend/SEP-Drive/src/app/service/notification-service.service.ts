@@ -4,6 +4,7 @@ import {Observable, of, Subject} from "rxjs";
 import {Notification} from "../model/Notification";
 import {Client, IMessage} from "@stomp/stompjs";
 import {UserRole} from "../model/UserRole";
+import { backendUrlWs } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -47,7 +48,7 @@ export class NotificationServiceService {
 
     const credentials = encodeURI(`${username}:${password}`);
     this.client = new Client({
-      brokerURL: 'ws://localhost:8080/ws?' + credentials,
+      brokerURL: backendUrlWs + '/ws?' + credentials,
       onConnect: () => {
         console.log("connected");
 

@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { LatLngTuple, Map, Marker, Point, icon, marker } from 'leaflet';
 import { Position } from 'geojson';
 import { Client } from '@stomp/stompjs';
+import { backendUrlWs } from '../../../environments/environment';
 
 @Component({
   selector: 'app-fahrsim',
@@ -38,7 +39,7 @@ export class FahrsimComponent {
     const password = sessionStorage.getItem("password");
     const credentials = encodeURI(`${username}:${password}`)
     this.client = new Client({
-      brokerURL: 'ws://localhost:8080/ws?' + credentials,
+      brokerURL: backendUrlWs + '/ws?' + credentials,
       onConnect: () => {
         this.client.subscribe('/user/topic/listen', message => {
           console.log(`Received: ${message.body}`);
