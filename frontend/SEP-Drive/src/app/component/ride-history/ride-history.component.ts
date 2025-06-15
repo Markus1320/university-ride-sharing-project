@@ -100,4 +100,8 @@ export class RideHistoryComponent implements OnInit{
     const minute_format = minutes > 0 ? " " + minutes + "min" : "";
     return hour_format + minute_format
   }
+
+  formatDistance(distance: number){
+    return Math.floor(distance*1000)/1000
+  }
 }
