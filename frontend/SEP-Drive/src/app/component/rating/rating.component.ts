@@ -34,7 +34,7 @@ export class RatingComponent {
     console.log(this.username)
     console.log(this.password)
     console.log("Bewertung: " + this.filledCount)
-    this.rideRequestService.submitRating(this.username, this.password, this.filledCount).subscribe(
+    this.rideRequestService.submitRating(this.username, this.password, this.filledCount, this.rideRequestId).subscribe(
       {
       next: () => {console.log("Erfolgreich gesendet")},
       error: error => {console.log(error.error)}
