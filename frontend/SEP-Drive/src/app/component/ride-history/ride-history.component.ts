@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import {User} from "../../model/User";
 import {ActivatedRoute} from "@angular/router";
 import {UserServiceService} from "../../service/user-service.service";
-import { UserRole } from "../../model/UserRole";
 
 @Component({
   selector: 'app-ride-history',
@@ -24,7 +23,7 @@ export class RideHistoryComponent implements OnInit{
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
     const userRole = sessionStorage.getItem('role');
-    if(userRole == UserRole.DRIVER) {
+    if(userRole == "DRIVER") {
       this.driver = true
     }
 
