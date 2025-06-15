@@ -25,7 +25,7 @@
         <td>{{ formateDateTime(drive.endtime) }}</td>
         <td>{{ formatDistance(drive.distance/1000) }}km</td>
         <td>{{ formatDuration(drive.duration) }}</td>
-        <td>{{ drive.price }} €</td>
+        <td>{{ drive.price.toFixed(2) }} €</td>
         <td *ngIf="driver">{{ drive.kundeName }}</td>
         <td *ngIf="driver">{{ drive.benutzernameKunde }}</td>
         <td>{{drive.bewertungKunde>0 ? (drive.bewertungKunde + "/5") : "-"}}</td>
