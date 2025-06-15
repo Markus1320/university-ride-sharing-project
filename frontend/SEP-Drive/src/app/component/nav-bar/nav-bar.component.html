@@ -7,7 +7,8 @@
   <div class="notification-bell-container" style="display: inline-block;">
     <button (click)="openNotificationsModal()" class="notification-bell-wrapper"
             [class.notification-bell-wrapper-active]="showNotificationsModal">
-      <i class="notification-bell fas fa-bell"></i>
+      <i class="notification-bell fa-bell"
+         [class.far]="!showNotificationsModal" [class.fas]="showNotificationsModal"></i>
       <span *ngIf="notifications.length > 0" class="notification-bell-count" [textContent]="notifications.length"></span>
     </button>
   </div>

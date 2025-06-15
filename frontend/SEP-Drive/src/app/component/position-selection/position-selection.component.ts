@@ -41,6 +41,7 @@ export class PositionSelectionComponent implements OnInit{
         },
       error:
         (error : HttpErrorResponse) => {
+          console.log(error.error);
           this.registerPOIs(this.routeService.getDefaultPOIs()) ;
         }
     });
