@@ -44,8 +44,8 @@ public class RideHistoryTestData {
         RideRequest req1 = new RideRequest();
         req1.setKundeRQ(kunde);
         req1.setFahrerRQ(fahrer);
-        req1.setDistanceRQ(12.3);
-        req1.setDurationRQ(25.0);
+        req1.setDistanceRQ(12.3 * 1000);
+        req1.setDurationRQ(25.0 * 60);
         req1.setCustomerRating(5);
         req1.setDriverRating(4);
         req1.setPrice(BigDecimal.valueOf(10.00));
@@ -57,8 +57,8 @@ public class RideHistoryTestData {
         RideRequest req2 = new RideRequest();
         req2.setKundeRQ(kunde);
         req2.setFahrerRQ(fahrer);
-        req2.setDistanceRQ(2.3);
-        req2.setDurationRQ(5.0);
+        req2.setDistanceRQ(2.3 * 1000);
+        req2.setDurationRQ(5.0 * 60);
         req2.setCustomerRating(0);
         req2.setDriverRating(2);
         req2.setPrice(BigDecimal.valueOf(23.00));
@@ -66,8 +66,8 @@ public class RideHistoryTestData {
         RideRequest req3 = new RideRequest();
         req3.setKundeRQ(kunde);
         req3.setFahrerRQ(fahrer);
-        req3.setDistanceRQ(9.78);
-        req3.setDurationRQ(36.0);
+        req3.setDistanceRQ(9.78 * 1000);
+        req3.setDurationRQ(36.0 * 60);
         req3.setCustomerRating(1);
         req3.setDriverRating(4);
         req3.setPrice(BigDecimal.valueOf(32.00));
@@ -75,8 +75,8 @@ public class RideHistoryTestData {
         RideRequest req4 = new RideRequest();
         req4.setKundeRQ(kundeT);
         req4.setFahrerRQ(fahrer);
-        req4.setDistanceRQ(9.78);
-        req4.setDurationRQ(36.0);
+        req4.setDistanceRQ(9.78 * 1000);
+        req4.setDurationRQ(36.0 * 60);
         req4.setCustomerRating(1);
         req4.setDriverRating(4);
         req4.setPrice(BigDecimal.valueOf(32.00));
