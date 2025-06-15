@@ -1,8 +1,7 @@
 package gruppeO.backend.RideHistory;
 
-//import gruppeO.backend.Fahrsim.Fahrsim;
+
 import gruppeO.backend.RideRequest.RideRequest;
-import gruppeO.backend.RideRequest.RideRequestRepository;
 import gruppeO.backend.benutzerverwaltung.*;
 import org.springframework.stereotype.Service;
 
@@ -17,13 +16,13 @@ public class RideHistoryService {
 private final RideHistoryRepository repository;
 private final UserRepository userRepository;
 private final CalculateRating calculateRating;
-private final RideRequestRepository rideRequestRepository;
 
-public RideHistoryService(RideHistoryRepository repository,  UserRepository userRepository, CalculateRating calculateRating,RideRequestRepository rideRequestRepository) {
+
+public RideHistoryService(RideHistoryRepository repository,  UserRepository userRepository, CalculateRating calculateRating) {
     this.repository = repository;
     this.userRepository = userRepository;
     this.calculateRating = calculateRating;
-    this.rideRequestRepository = rideRequestRepository;
+
 }
 
 public void saveMethod(RideRequest rideRequest) {
@@ -71,7 +70,7 @@ public void saveMethod(RideRequest rideRequest) {
 }
 
     public List<RideHistoryDTO> findTrips(User user){
-    List<RideHistory> trips = new ArrayList<>();
+    List<RideHistory> trips ;
 
         if(user.getRole()==Role.DRIVER){
            trips=repository.findAllByFahrer_Id(user.getId());
@@ -126,7 +125,7 @@ public void saveMethod(RideRequest rideRequest) {
             }
             else {
                 trip.setBewertungFahrer(rating);
-                calculateRating.addRating(trip.getKunde().getId(),rating);
+                calculateRating.addRating(trip.getFahrer().getId(),rating);
             }
 
             repository.save(trip);

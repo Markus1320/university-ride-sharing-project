@@ -38,7 +38,7 @@ public class RideHistoryController {
 
     @PostMapping("/submitRating")
     public ResponseEntity<String> submitRating(@RequestParam int rating,long id, Principal principal) {
-//@RequestParam long id,
+
         Optional<User> userOpt = Userservice.getUserByUsername(principal.getName());
         if (userOpt.isEmpty()) {
             return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
