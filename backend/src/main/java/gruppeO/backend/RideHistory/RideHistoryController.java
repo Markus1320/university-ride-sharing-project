@@ -37,7 +37,7 @@ public class RideHistoryController {
     }
 
     @PostMapping("/submitRating")
-    public ResponseEntity<String> submitRating(@RequestParam int rating, Principal principal) {
+    public ResponseEntity<String> submitRating(@RequestParam int rating,long id, Principal principal) {
 //@RequestParam long id,
         Optional<User> userOpt = Userservice.getUserByUsername(principal.getName());
         if (userOpt.isEmpty()) {
@@ -46,7 +46,7 @@ public class RideHistoryController {
         try {
             User user = userOpt.get();
             UserDTO userDTO = Userservice.toDTO(user);
-           Historyservice.submitRating( rating, userDTO);
+           Historyservice.submitRating( rating,id, userDTO);
             return new ResponseEntity<>("Erfolgreich bewertet", HttpStatus.OK);
         }
         catch (Exception e) {

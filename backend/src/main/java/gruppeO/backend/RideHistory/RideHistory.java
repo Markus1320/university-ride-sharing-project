@@ -1,6 +1,7 @@
 package gruppeO.backend.RideHistory;
 
 
+import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.benutzerverwaltung.User;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
@@ -11,11 +12,7 @@ public class RideHistory {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private long id;
-    //MARKUS STRING
 
-   // @JdbcTypeCode(SqlTypes.JSON)
-   // private RouteInfo routeInfo;
-    //private LocalDateTime startTime;
     private LocalDateTime endTime;
     private double distance;
     private double duration;
@@ -28,7 +25,9 @@ public class RideHistory {
     private String benutzernameFahrer;
     private String firstNameFahrer;
     private String lastNameFahrer;
+    private long rideRequestid;
 
+//private RideRequest rideRequest;
 
 
    @ManyToOne
@@ -160,12 +159,13 @@ public class RideHistory {
     public void setFahrer(User fahrer) {
         this.fahrer = fahrer;
     }
-/*
-    public RouteInfo getRouteInfo() {
-        return routeInfo;
+
+    public long getRideRequestid() {
+        return rideRequestid;
     }
 
-    public void setRouteInfo(RouteInfo routeInfo) {
-        this.routeInfo = routeInfo;
-    }*/
+    public void setRideRequestid(long rideRequestid) {
+        this.rideRequestid = rideRequestid;
+    }
+
 }

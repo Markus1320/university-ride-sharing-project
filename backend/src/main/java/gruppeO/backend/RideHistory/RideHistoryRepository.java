@@ -11,7 +11,6 @@ import java.util.Optional;
 public interface RideHistoryRepository extends JpaRepository<RideHistory, Long> {
     List<RideHistory> findAllByKunde_Id(long id);
     List<RideHistory> findAllByFahrer_Id(long id);
-    Optional<RideHistory> findByFahrer_Id(long id);
-    Optional<RideHistory> findByKunde_id(long id);
+    Optional <RideHistory>findByRideRequestid(long id);
 
 }

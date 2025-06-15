@@ -2,6 +2,7 @@ package gruppeO.backend.RideHistory;
 
 //import gruppeO.backend.Fahrsim.Fahrsim;
 import gruppeO.backend.RideRequest.RideRequest;
+import gruppeO.backend.RideRequest.RideRequestRepository;
 import gruppeO.backend.benutzerverwaltung.*;
 import org.springframework.stereotype.Service;
 
@@ -16,11 +17,13 @@ public class RideHistoryService {
 private final RideHistoryRepository repository;
 private final UserRepository userRepository;
 private final CalculateRating calculateRating;
+private final RideRequestRepository rideRequestRepository;
 
-public RideHistoryService(RideHistoryRepository repository,  UserRepository userRepository, CalculateRating calculateRating) {
+public RideHistoryService(RideHistoryRepository repository,  UserRepository userRepository, CalculateRating calculateRating,RideRequestRepository rideRequestRepository) {
     this.repository = repository;
     this.userRepository = userRepository;
     this.calculateRating = calculateRating;
+    this.rideRequestRepository = rideRequestRepository;
 }
 
 public void saveMethod(RideRequest rideRequest) {
@@ -44,6 +47,8 @@ public void saveMethod(RideRequest rideRequest) {
     rideHistory.setPrice(rideRequest.getPrice());
     rideHistory.setDuration(rideRequest.getDurationRQ());
     rideHistory.setDistance(rideRequest.getDistanceRQ());
+    //rideHistory.setRideRequest(rideRequest);
+    rideHistory.setRideRequestid(rideRequest.getId());
 
     //GesamtFahrten addieren
   User kunde=rideRequest.getKundeRQ();
@@ -58,6 +63,8 @@ public void saveMethod(RideRequest rideRequest) {
     //speichern
 
     repository.save(rideHistory);
+    //rideRequestRepository.delete(rideRequest);
+
 
 
 
@@ -98,20 +105,14 @@ public void saveMethod(RideRequest rideRequest) {
 
 
     //NEU
-    public void submitRating(int rating, UserDTO user){
+    public void submitRating(int rating,long id, UserDTO user){
         if(rating<0||rating>5){
             throw new IllegalArgumentException("Rating muss zwischen 0 und 5 sein");
         }
         if(rating==0){
             throw new IllegalArgumentException("Keine Bewertung abgegeben");
         }
-        Optional<RideHistory> exists;
-        if(user.getRole()==Role.DRIVER){
-            exists=this.repository.findByFahrer_Id(user.getId());
-        }else {
-
-            exists = this.repository.findByKunde_id(user.getId());
-        }
+        Optional<RideHistory> exists=this.repository.findByRideRequestid(id);
 
         if (exists.isPresent()) {
 
@@ -119,19 +120,19 @@ public void saveMethod(RideRequest rideRequest) {
 
             if (user.getRole() == Role.DRIVER) {
 
-                trip.setBewertungKunde(trip.getBewertungKunde());
+                trip.setBewertungKunde(rating);
                 calculateRating.addRating(trip.getKunde().getId(),rating);
 
             }
             else {
-                trip.setBewertungFahrer(trip.getBewertungFahrer());
+                trip.setBewertungFahrer(rating);
                 calculateRating.addRating(trip.getKunde().getId(),rating);
             }
 
             repository.save(trip);
         }
         else {
-            throw new IllegalArgumentException("Ihre Fahranfrages konnte nicht gefunden werden.");
+            throw new IllegalArgumentException("Ihre Fahrt konnte nicht gefunden werden.");
         }
 
     }
