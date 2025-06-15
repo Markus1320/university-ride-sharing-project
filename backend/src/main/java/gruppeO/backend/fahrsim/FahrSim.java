@@ -5,12 +5,18 @@ import java.util.Arrays;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import gruppeO.backend.RideRequest.RideRequest;
+import gruppeO.backend.RideRequest.RideRequestService;
+import gruppeO.backend.RideRequest.RideRequestStatus;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
 
 // import gruppeO.backend.benutzerverwaltung.User;
 
 public class FahrSim extends Thread {
 
 	private final SimpMessagingTemplate simpMessagingTemplate;
+	private final RideRequestService rideRequestService;
 
 	private RideRequest rideRequest;
 	private double[][] routeCoords;
@@ -24,12 +30,13 @@ public class FahrSim extends Thread {
 	private boolean isSimPaused = false;
 	private int simSpeed = 100;
 
-	public FahrSim(SimpMessagingTemplate simpMessagingTemplate, RideRequest rideRequest) {
+	public FahrSim(SimpMessagingTemplate simpMessagingTemplate, RideRequestService rideRequestService, RideRequest rideRequest) {
 		this.simpMessagingTemplate = simpMessagingTemplate;
 		this.rideRequest = rideRequest;
 		this.customerName = rideRequest.getKundeRQ().getUsername();
 		this.driverName = rideRequest.getFahrerRQ().getUsername();
 		this.routeCoords = rideRequest.getRouteCoords();
+		this.rideRequestService = rideRequestService;
 	}
 
 	@Override
@@ -109,8 +116,13 @@ public class FahrSim extends Thread {
 	}
 
 	private void finishRide() {
-		sendToUsers("FINISHED"); 
+		rideRequest.setStatus(RideRequestStatus.BEENDET);
+		rideRequestService.endDrive(rideRequest);
+		rideRequestService.pay(rideRequest);
+		sendToUsers("FINISHED:" + rideRequest.getId()); 
+		FahrSimContainer.rideIdToFahrSimMap.remove(rideRequest.getId());
 	}
+
 	private void _sleep(int ms) {
 
 		try {

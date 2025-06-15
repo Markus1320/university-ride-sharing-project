@@ -1,5 +1,6 @@
 package gruppeO.backend.RideRequest;
 
+import gruppeO.backend.Account.Account;
 //import gruppeO.backend.TripPlanning.TripPlanningService;
 import gruppeO.backend.Account.AccountService;
 import gruppeO.backend.RideHistory.RideHistoryService;
@@ -8,6 +9,9 @@ import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
 
 import org.springframework.context.annotation.Lazy;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -28,6 +32,7 @@ public class RideRequestService {
     private final UserRepository userRepository;
     private final CalculateRating calculateRating;
     private final SimpMessagingTemplate simpMessagingTemplate;
+
 
     public RideRequestService(RideRequestRepository repository,@Lazy RideHistoryService rideHistoryService, AccountService accountService, CalculateRating calculateRating, UserRepository userRepository, SimpMessagingTemplate simpMessagingTemplate){
     //TripPlanningService tripPlanningService
@@ -53,8 +58,15 @@ public class RideRequestService {
                 tempRideRequest.setCarClass(rideRequest.getCarClassDTO());
                 tempRideRequest.setCreatedDateTime(LocalDateTime.now());
 
+                System.out.println("Distance: " + tempRideRequest.getDistanceRQ());
                 BigDecimal price=(calculatePrice(rideRequest, tempRideRequest.getDistanceRQ()));
                 tempRideRequest.setPrice(price);
+                Account kundenAccount = user.getAccount();
+                System.out.println(price);
+                System.out.println(kundenAccount.getBalance());
+                if (price.compareTo(kundenAccount.getBalance()) == 1) {
+                    throw new validateRideRequestException("Sie haben nicht genug Guthaben!");
+                }
 
                 this.repository.save(tempRideRequest);
                 // Sendet notification an alle Fahrer
@@ -185,7 +197,7 @@ public class RideRequestService {
             case DELUXE:
                 rate=10.0;
         }
-        return BigDecimal.valueOf(rate*distance).setScale(2, RoundingMode.HALF_UP);
+        return BigDecimal.valueOf(rate*distance / 1000).setScale(2, RoundingMode.HALF_UP);
     }
   /*  //NEU
 public void submitRating( int rating,UserDTO user){
@@ -228,7 +240,8 @@ public void submitRating( int rating,UserDTO user){
       Optional < RideRequest> rideRequest = this.repository.findById(id);
       if(rideRequest.isPresent()) {
           RideRequest toPayRideRequest = rideRequest.get();
-          accountService.transfer(toPayRideRequest.getKundeRQ().getId(),toPayRideRequest.getFahrerRQ().getId(),toPayRideRequest.getPrice());
+            accountService.transfer(toPayRideRequest.getKundeRQ().getId(),toPayRideRequest.getFahrerRQ().getId(),toPayRideRequest.getPrice());
+            // Aus irgendeinen Grund speichert der Server den Transfer sonst nicht.
       }
      else
          throw new IllegalArgumentException("Die Fahranfrage wurde nicht gefunden");
@@ -251,8 +264,19 @@ public void endDrive(UserDTO user ){
         }
 }
 
+public void endDrive(RideRequest rideRequest) {
 
+    if (rideRequest.getStatus() == RideRequestStatus.BEENDET) {
+        rideHistoryService.saveMethod(rideRequest);
+        repository.delete(rideRequest);
+    }
+}
 
+public void pay(RideRequest rideRequest) {
+
+    accountService.transfer(rideRequest.getKundeRQ().getId(),rideRequest.getFahrerRQ().getId(), rideRequest.getPrice());
+
+}
 
     //aktive Fahranfrage prüfen
 

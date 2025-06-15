@@ -14,10 +14,12 @@ export class FahrsimComponent {
   @Input() map!: Map;
   @Input() routeCoords!: Position[];
 
+  protected isSimFinished: boolean = false;
   protected isSimRunning: boolean = false;
   protected isSimPaused: boolean = false;
   protected simSpeed: number = 100;
 
+  protected rideRequestId: number = NaN;
   private carIcon = icon({
     iconUrl: 'assets/car-svgrepo-com.svg',
     iconSize: [41, 41],
@@ -26,7 +28,8 @@ export class FahrsimComponent {
 
   private carMarker!: Marker;
 
-  protected message: String = ""
+  private message: String = ""
+  protected infoMessage: String = ""
 
   private client!: Client;
 
@@ -92,19 +95,30 @@ export class FahrsimComponent {
     if (message === "START") {
       this.startSim();
     }
-    if (message === "PAUSE") {
+    else if (message === "PAUSE") {
       this.pauseSim();
     }
-    if (message.startsWith("UPDATE:")) {
+    else if (message.startsWith("UPDATE:")) {
       let coords = message.split(":");
       let lng: number = +coords[1];
       let lat: number = +coords[2]
       this.updateMap(lat, lng);
     }
-    if (message.startsWith("SPEED:")) {
+    else if (message.startsWith("SPEED:")) {
       let split = message.split(":");
       let speed = +split[1];
       this.simSpeed = speed;
+    }
+    else if (message.startsWith("FINISHED:")) {
+
+      let split = message.split(":");
+      let id = +split[1];
+      this.rideRequestId = id;
+      this.isSimFinished = true;
+      console.log("ride finished with id: " + this.rideRequestId);
+    }
+    else {
+      this.infoMessage = message;
     }
   }
 

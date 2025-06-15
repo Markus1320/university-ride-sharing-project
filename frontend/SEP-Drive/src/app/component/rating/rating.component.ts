@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import {icon} from "leaflet";
 import {RideRequestServiceService} from "../../service/ride-request-service.service";
 
@@ -10,6 +10,7 @@ import {RideRequestServiceService} from "../../service/ride-request-service.serv
 })
 export class RatingComponent {
 
+  @Input("rideRequestId") rideRequestId!: number;
   constructor(private rideRequestService: RideRequestServiceService) {}
 
   private staricon = icon({

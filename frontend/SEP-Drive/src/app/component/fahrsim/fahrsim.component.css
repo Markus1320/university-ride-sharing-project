@@ -1,9 +1,27 @@
 .sim-toolbar{
+  /* position: absolute; */
   display: flex;
   flex-direction: row;
-  flex-grow: 1;
-}
+  /* flex-grow: 1; */
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  /* background: #d3d3d3; */
+  opacity: 0.9;
+  border-radius: 10px;
+  /* padding: 0.5%; */
+  padding-left: 1%;
+  padding-right: 1%;
 
+  /* z-index:1000; */
+  }
+
+.background {
+  display: flex;
+  justify-content: center;
+  position: relative;
+
+}
 .sim-button-img {
   width:50px;
   height:50px;
@@ -13,3 +31,7 @@
     opacity: 0.4;
     filter: alpha(opacity=40);
 }
+
+/* .sim-toolbar p, .sim-toolbar div { */
+/*   white-space: nowrap; */
+/* } */

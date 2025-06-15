@@ -1,9 +1,15 @@
-<div class=sim-toolbar;>
+<div *ngIf="!isSimFinished" class="background">
+  <div class="sim-toolbar">
 <button [disabled]="!isSimPaused && isSimRunning" (click)="buttonStartSim()">
     <img [class.sim-button-img-greyedout]="!isSimPaused && isSimRunning" class=sim-button-img src="assets/play-svgrepo-com.svg"/></button>
 <button [disabled]="isSimPaused || !isSimRunning" (click)="buttonPauseSim()">
     <img [class.sim-button-img-greyedout]="isSimPaused || !isSimRunning" class=sim-button-img src="assets/pause-one-svgrepo-com.svg"/>
 </button>
+  <div>
+  <p>Geschwindigkeit: </p>
   <input (change)="onSliderChange($event)" type="range" min="1" max="100" value="50">
-  <div>Backend: {{message}}</div>
+  </div>
+    <p>Info: {{infoMessage}}</p>
 </div>
+</div>
+<app-rating *ngIf="isSimFinished" [rideRequestId]="rideRequestId"></app-rating>
