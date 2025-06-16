@@ -1,4 +1,4 @@
-<div class = rating-wrapper>
+<div *ngIf="!success" class = rating-wrapper>
   <h3>Fahrt bewerten!</h3>
   <div class="star-wrapper">
     <button class="star-button" *ngFor="let _ of [].constructor(filledCount); let i = index" (click)="rate(-(filledCount-i)+1)">
@@ -11,4 +11,8 @@
   <br>
   <button class="app-button" (click)="saveRating()">Rating abschicken
   </button>
+</div>
+
+<div *ngIf="success" class = rating-wrapper>
+  <h2>Vielen Dank für ihre Bewertung!</h2>
 </div>

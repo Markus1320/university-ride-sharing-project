@@ -33,7 +33,7 @@ export class UserprofileComponent implements OnInit {
       this.userService.getUser(username, password, id).subscribe((value: User) => {
         this.user = value;
         // Markus
-        if(value.username == username) {
+        if(value.username.toLowerCase() == username.toLowerCase()) {
           this.ownProfile = true;
         }
         //
