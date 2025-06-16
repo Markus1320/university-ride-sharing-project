@@ -23,29 +23,6 @@ public class AccountController {
         this.userService = userService;
     }
 
-    /*@PostMapping("/{userId}/deposit/{amount}")
-    public ResponseEntity<String> deposit(Principal principal, @PathVariable long userId, @PathVariable BigDecimal amount) {
-        if(principal == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-        }
-
-        Optional<User> currentUser = userService.getUserByUsername(principal.getName());
-
-        if (currentUser.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-        }
-
-        if (!currentUser.get().getId().equals(userId)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Sie dürfen nur auf Ihr eigenes Konto einzahlen!");
-        }
-
-        if (amount == null || amount.compareTo(BigDecimal.ZERO) < 0) {
-            return ResponseEntity.badRequest().body("Ungültiger Geldbetrag!");
-        }
-        accountService.deposit(userId, amount);
-        return ResponseEntity.ok("Einzahlung erfolgreich!");
-    }*/
-
     @PostMapping("/{userId}/deposit")
     public ResponseEntity<String> deposit(Principal principal, @PathVariable long userId, @RequestBody DepositRequestDTO depositRequestDTO) {
         if(principal == null) {
