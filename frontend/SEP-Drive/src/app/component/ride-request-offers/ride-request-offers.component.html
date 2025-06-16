@@ -12,7 +12,7 @@
         </th>
       </tr>
       <tr class="offer-table-rows" *ngFor="let offer of offers"
-          (click)="onOfferClicked(offer)" [class.selected]="currentSelectedOffer == offer" [class.table-row-disabled]="isOfferDisabled(offer)">
+          (click)="onOfferClicked(offer)" [class.selected]="currentSelectedOffer == offer">
         <td [textContent]="offer.driver.username"></td>
         <td [textContent]="offer.driver.rating"></td>
         <td [textContent]="offer.driver.totalRides"></td>

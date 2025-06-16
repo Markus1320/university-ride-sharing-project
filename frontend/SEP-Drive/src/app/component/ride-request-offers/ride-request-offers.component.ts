@@ -89,7 +89,10 @@ export class RideRequestOffersComponent implements OnInit {
     this.offerService.getOffers(username, password, this.rideRequest.id).subscribe({
       next: (value: RideOffer[]) => {
         this.offers = value.filter((offer : RideOffer) => offer.status == OfferStatus.PENDING);
-        console.log(value);
+        if(this.offers.find((rideOffer : RideOffer) => rideOffer.id == this.currentSelectedOffer?.id)
+          == undefined) {
+          this.currentSelectedOffer = null;
+        }
       },
       error: (error : HttpErrorResponse) => {
         console.log(error.error);
@@ -156,17 +159,11 @@ export class RideRequestOffersComponent implements OnInit {
   }
 
   onOfferClicked(offer : RideOffer) {
-    if(this.isOfferDisabled(offer)) return;
-
     this.currentSelectedOffer = offer;
   }
 
   getSortOptions() {
     return Object.values(this.SortOption);
-  }
-
-  isOfferDisabled(offer : RideOffer): boolean {
-    return this.currentSelectedOffer != null && this.currentSelectedOffer != offer;
   }
 
   deleteRideRequest() {
