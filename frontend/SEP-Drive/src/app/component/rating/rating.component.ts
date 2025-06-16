@@ -31,8 +31,6 @@ export class RatingComponent {
   }
 
   saveRating() {
-    console.log(this.username)
-    console.log(this.password)
     console.log("Bewertung: " + this.filledCount)
     this.rideRequestService.submitRating(this.username, this.password, this.filledCount, this.rideRequestId).subscribe(
       {
