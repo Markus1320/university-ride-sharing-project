@@ -37,7 +37,7 @@ public class RideHistoryController {
     }
 
     @PostMapping("/submitRating")
-    public ResponseEntity<String> submitRating(@RequestParam int rating,long id, Principal principal) {
+    public ResponseEntity<String> submitRating(@RequestParam int rating,@RequestParam long id, Principal principal) {
 
         Optional<User> userOpt = Userservice.getUserByUsername(principal.getName());
         if (userOpt.isEmpty()) {
