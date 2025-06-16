@@ -3,11 +3,7 @@ import {RideRequest} from "../../model/RideRequest";
 import {RideOffer} from "../../model/RideOffer";
 import {RideOfferServiceService} from "../../service/ride-offer-service.service";
 import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
-import {UserRole} from "../../model/UserRole";
 import {OfferStatus} from "../../model/OfferStatus";
-import {DomEvent} from "leaflet";
-import off = DomEvent.off;
-import {of} from "rxjs";
 import {RideRequestServiceService} from "../../service/ride-request-service.service";
 import {NotificationServiceService} from "../../service/notification-service.service";
 
@@ -41,6 +37,7 @@ export class RideRequestOffersComponent implements OnInit {
   ngOnInit(): void {
     this.getOffers();
     this.notificationService.getNewRideOffer().subscribe(this.onNewOffer.bind(this));
+    this.notificationService.getRideOfferWithdrawn().subscribe(this.onOfferWithdrawn.bind(this));
   }
 
   acceptOffer() {
@@ -196,7 +193,9 @@ export class RideRequestOffersComponent implements OnInit {
     this.getOffers();
   }
 
-
+  onOfferWithdrawn() {
+    this.getOffers();
+  }
 
   protected readonly SortOption = SortOption;
 }
