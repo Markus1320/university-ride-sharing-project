@@ -58,12 +58,9 @@ public class RideRequestService {
                 tempRideRequest.setCarClass(rideRequest.getCarClassDTO());
                 tempRideRequest.setCreatedDateTime(LocalDateTime.now());
 
-                System.out.println("Distance: " + tempRideRequest.getDistanceRQ());
                 BigDecimal price=(calculatePrice(rideRequest, tempRideRequest.getDistanceRQ()));
                 tempRideRequest.setPrice(price);
                 Account kundenAccount = user.getAccount();
-                System.out.println(price);
-                System.out.println(kundenAccount.getBalance());
                 if (price.compareTo(kundenAccount.getBalance()) == 1) {
                     throw new validateRideRequestException("Sie haben nicht genug Guthaben!");
                 }
@@ -241,7 +238,6 @@ public void submitRating( int rating,UserDTO user){
       if(rideRequest.isPresent()) {
           RideRequest toPayRideRequest = rideRequest.get();
             accountService.transfer(toPayRideRequest.getKundeRQ().getId(),toPayRideRequest.getFahrerRQ().getId(),toPayRideRequest.getPrice());
-            // Aus irgendeinen Grund speichert der Server den Transfer sonst nicht.
       }
      else
          throw new IllegalArgumentException("Die Fahranfrage wurde nicht gefunden");

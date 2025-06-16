@@ -1,17 +1,10 @@
 package gruppeO.backend.fahrsim;
 
-import java.util.Arrays;
-
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestService;
 import gruppeO.backend.RideRequest.RideRequestStatus;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
-
-// import gruppeO.backend.benutzerverwaltung.User;
 
 public class FahrSim extends Thread {
 
@@ -28,7 +21,10 @@ public class FahrSim extends Thread {
 
 	private boolean isSimRunning = false;
 	private boolean isSimPaused = false;
-	private int simSpeed = 100;
+
+	private int minSpeed;
+	private int maxSpeed;
+	private int simSpeed;
 
 	public FahrSim(SimpMessagingTemplate simpMessagingTemplate, RideRequestService rideRequestService, RideRequest rideRequest) {
 		this.simpMessagingTemplate = simpMessagingTemplate;
@@ -37,21 +33,23 @@ public class FahrSim extends Thread {
 		this.driverName = rideRequest.getFahrerRQ().getUsername();
 		this.routeCoords = rideRequest.getRouteCoords();
 		this.rideRequestService = rideRequestService;
+
+		initializeMinMaxSpeed();
 	}
 
 	@Override
 	public void run() {
 
-		System.out.println("Started Sim!");
 		this.isSimRunning = true;
+		sendToUsers("Die Fahrt hat begonnen!");
 
-		for (double[] arr : routeCoords) {
+		for (double[] coord : routeCoords) {
 
 			while (this.isSimPaused) {
 				_sleep(500);
 			}
 
-			sendToUsers("UPDATE:" + arr[0] + ":" + arr[1]);
+			sendToUsers("UPDATE:" + coord[0] + ":" + coord[1]);
 			_sleep(simSpeed);
 		}
 
@@ -71,8 +69,9 @@ public class FahrSim extends Thread {
 		}
 
 		if (!isSimRunning) {
-			start();
 
+			start();
+			
 			sendToUsers("START");
 
 		}
@@ -94,7 +93,8 @@ public class FahrSim extends Thread {
 	}
 
 	public void updateSpeed(int speed) {
-		this.simSpeed = 200 * (1 - (speed / 100));
+		if (speed > 100 || speed < 0) return;
+		this.simSpeed = minSpeed + (maxSpeed - minSpeed) * (speed / 100);
 		sendToUsers("SPEED:" + speed);
 	}
 
@@ -130,5 +130,15 @@ public class FahrSim extends Thread {
 		} catch (InterruptedException e) {
 			throw new RuntimeException("Interrupts are not supported!");
 		}
+	}
+
+	private void initializeMinMaxSpeed() {
+
+		int len = routeCoords.length;
+		if (len == 0) throw new RuntimeException("Empty routeCoords");
+		minSpeed = 30 * 1000 / len;
+		maxSpeed = 3 * 1000 / len;
+		simSpeed = (minSpeed + maxSpeed) / 2;
+
 	}
 }

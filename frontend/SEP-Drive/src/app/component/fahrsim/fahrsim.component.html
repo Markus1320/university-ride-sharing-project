@@ -7,7 +7,7 @@
 </button>
   <div>
   <p>Geschwindigkeit: </p>
-  <input (change)="onSliderChange($event)" type="range" min="1" max="100" value="50">
+  <input (change)="onSliderChange($event)" type="range" min="0" max="100" [value]="simSpeed">
   </div>
     <p>Info: {{infoMessage}}</p>
 </div>

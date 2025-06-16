@@ -84,15 +84,6 @@ public class InitDatabaseTestData {
                 newUser.setAccount(account);
 
                 userRepository.save(newUser);
-                
-                // 51.455643, 7.011555, 50.937531, 6.960279
-                RideRequest annasRide = new RideRequest(51.455643, 7.011555, 50.937531, 6.960279, CarClass.DELUXE, true, userservice.getUserByUsername("Anna").get());
-                RouteInfo routeInfo = new RouteInfo();
-                routeInfo.setDistance(TestRoute.distance);
-                routeInfo.setDuration(TestRoute.duration);
-                routeInfo.setRouteCoords(TestRoute.routeCoords);
-               // annasRide.setRouteInfo(routeInfo);
-                rideRequestRepository.save(annasRide);
             }
 
             if (userservice.getUserByUsername("Jack").isEmpty()) {

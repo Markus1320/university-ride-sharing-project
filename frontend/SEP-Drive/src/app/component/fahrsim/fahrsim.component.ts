@@ -17,7 +17,8 @@ export class FahrsimComponent {
   protected isSimFinished: boolean = false;
   protected isSimRunning: boolean = false;
   protected isSimPaused: boolean = false;
-  protected simSpeed: number = 100;
+
+  protected simSpeed: number = 50;
 
   protected rideRequestId: number = NaN;
   private carIcon = icon({
@@ -60,6 +61,7 @@ export class FahrsimComponent {
   onSliderChange(event: any) {
     let speed: number = event.target.value;
     this.client.publish({ destination: '/app/send', body: 'SPEED:' + speed });
+    console.log("yes speed")
   }
 
   async startSim() {
@@ -115,7 +117,6 @@ export class FahrsimComponent {
       let id = +split[1];
       this.rideRequestId = id;
       this.isSimFinished = true;
-      console.log("ride finished with id: " + this.rideRequestId);
     }
     else {
       this.infoMessage = message;
