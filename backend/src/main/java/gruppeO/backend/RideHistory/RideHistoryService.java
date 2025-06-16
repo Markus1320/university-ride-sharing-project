@@ -33,13 +33,13 @@ public void saveMethod(RideRequest rideRequest) {
     rideHistory.setBenutzernameKunde(rideRequest.getKundeRQ().getUsername());
     rideHistory.setFirstnameKunde(rideRequest.getKundeRQ().getFirstName());
     rideHistory.setLastNameKunde(rideRequest.getKundeRQ().getLastName());
-  //  rideHistory.setBewertungKunde(rideRequest.getCustomerRating());
+
     //fahrer
     rideHistory.setFahrer(rideRequest.getFahrerRQ());
     rideHistory.setBenutzernameFahrer(rideRequest.getFahrerRQ().getUsername());
     rideHistory.setFirstNameFahrer(rideRequest.getFahrerRQ().getFirstName());
     rideHistory.setLastNameFahrer(rideRequest.getFahrerRQ().getLastName());
-  //  rideHistory.setBewertungFahrer(rideRequest.getDriverRating());
+
     //andere
 
     rideHistory.setEndTime(LocalDateTime.now());
@@ -62,7 +62,7 @@ public void saveMethod(RideRequest rideRequest) {
     //speichern
 
     repository.save(rideHistory);
-    //rideRequestRepository.delete(rideRequest);
+
 
 
 
@@ -86,14 +86,11 @@ public void saveMethod(RideRequest rideRequest) {
         dto.setEndtime(trip.getEndTime());
        //Kunde
         dto.setBenutzernameKunde(trip.getBenutzernameKunde());
-      //  dto.setFirstnameKunde(trip.getFirstnameKunde());
-       // dto.setLastnameKunde(trip.getLastNameKunde());
         dto.setKundeName(trip.getFirstnameKunde()+" "+trip.getLastNameKunde());
         dto.setBewertungKunde(trip.getBewertungKunde());
+
         //Fahrer
         dto.setBenutzerNameFahrer(trip.getBenutzernameFahrer());
-        //dto.setFirstnameFahrer(trip.getFirstNameFahrer());
-       // dto.setLastnameFahrer(trip.getLastNameFahrer());
         dto.setFahrerName(trip.getFirstNameFahrer()+" "+trip.getLastNameFahrer());
         dto.setBewertungFahrer(trip.getBewertungFahrer());
 
@@ -106,7 +103,7 @@ public void saveMethod(RideRequest rideRequest) {
     //NEU
     public void submitRating(int rating,long id, UserDTO user){
         if(rating<0||rating>5){
-            throw new IllegalArgumentException("Rating muss zwischen 0 und 5 sein");
+            throw new IllegalArgumentException("Rating muss zwischen 1 und 5 sein");
         }
         if(rating==0){
             throw new IllegalArgumentException("Keine Bewertung abgegeben");
@@ -118,12 +115,18 @@ public void saveMethod(RideRequest rideRequest) {
           RideHistory trip = exists.get();
 
             if (user.getRole() == Role.DRIVER) {
+                if(trip.getBewertungKunde()!=0){
+                    throw new IllegalArgumentException("Sie haben den Kunden bereits bewertet");
+                }
 
                 trip.setBewertungKunde(rating);
                 calculateRating.addRating(trip.getKunde().getId(),rating);
 
             }
             else {
+                if(trip.getBewertungFahrer()!=0){
+                    throw new IllegalArgumentException("Sie haben den Fahrer bereits bewertet");
+                }
                 trip.setBewertungFahrer(rating);
                 calculateRating.addRating(trip.getFahrer().getId(),rating);
             }
