@@ -45,7 +45,14 @@ public class Account {
 
     //Geld abheben
     public boolean withdraw(BigDecimal amount) {
+        if (amount == null) {
+            throw new IllegalArgumentException("Betrag darf nicht null sein!");
+        }
         amount = amount.setScale(2, RoundingMode.HALF_UP);
+        if (amount.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Betrag muss größer als null sein!");
+        }
+
         if (this.balance.compareTo(amount) >= 0) {
             this.balance = this.balance.subtract(amount);
             return true;

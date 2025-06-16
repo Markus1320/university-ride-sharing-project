@@ -61,6 +61,7 @@ public class InitDatabaseTestData {
                 userRepository.save(newUser);
             }
 
+
             if (userservice.getUserByUsername("Anna").isEmpty()) {
 
                 User newUser = new User();
@@ -112,6 +113,75 @@ public class InitDatabaseTestData {
 
                 Account account = new Account();
                 account.setBalance(new BigDecimal(100));
+                account.setUser(newUser);
+                newUser.setAccount(account);
+
+                userRepository.save(newUser);
+            }
+            if (userservice.getUserByUsername("Timmy").isEmpty()) {
+
+                User newUser = new User();
+                newUser.setUsername("Timmy");
+                newUser.setPassword(passwordEncoder.encode("tomate"));
+                newUser.setEmail("timmy@example.com");
+                newUser.setFirstName("Timmy");
+                newUser.setLastName("Turner");
+                newUser.setBirthDate(LocalDate.parse("2003-07-26"));
+                newUser.setRole(Role.CUSTOMER);
+                newUser.setRating(4);
+                newUser.setTotalRides(23);
+                newUser.setProfilePictureFile("");
+                newUser.setOtpVerified(true);
+                newUser.setLastVerificationDate(LocalDateTime.now());
+
+                Account account = new Account();
+                account.setBalance(new BigDecimal(30));
+                account.setUser(newUser);
+                newUser.setAccount(account);
+
+                userRepository.save(newUser);
+            }
+            if (userservice.getUserByUsername("Jack").isEmpty()) {
+
+                User newUser = new User();
+                newUser.setUsername("Jack");
+                newUser.setPassword(passwordEncoder.encode("traube"));
+                newUser.setEmail("jack@example.com");
+                newUser.setFirstName("Jack");
+                newUser.setLastName("Mustermann");
+                newUser.setBirthDate(LocalDate.parse("1995-03-26"));
+                newUser.setRole(Role.CUSTOMER);
+                newUser.setRating(3);
+                newUser.setTotalRides(42);
+                newUser.setProfilePictureFile("");
+                newUser.setOtpVerified(true);
+                newUser.setLastVerificationDate(LocalDateTime.now());
+
+                Account account = new Account();
+                account.setBalance(new BigDecimal(100));
+                account.setUser(newUser);
+                newUser.setAccount(account);
+
+                userRepository.save(newUser);
+            }
+            if (userservice.getUserByUsername("Emmy").isEmpty()) {
+
+                User newUser = new User();
+                newUser.setUsername("Emmy");
+                newUser.setPassword(passwordEncoder.encode("erdbeere"));
+                newUser.setEmail("emmy@example.com");
+                newUser.setFirstName("Emily");
+                newUser.setLastName("Paris");
+                newUser.setBirthDate(LocalDate.parse("1998-09-11"));
+                newUser.setRole(Role.CUSTOMER);
+                newUser.setRating(1);
+                newUser.setTotalRides(18);
+                newUser.setProfilePictureFile("");
+                newUser.setOtpVerified(true);
+                newUser.setLastVerificationDate(LocalDateTime.now());
+
+                Account account = new Account();
+                account.setBalance(new BigDecimal(120));
                 account.setUser(newUser);
                 newUser.setAccount(account);
 
@@ -170,6 +240,57 @@ public class InitDatabaseTestData {
             }
 
             rideHistoryTestData.createTestData();
+            if (userservice.getUserByUsername("Markus1320").isEmpty()) {
+
+                User newUser = new User();
+                newUser.setUsername("Markus1320");
+                newUser.setPassword(passwordEncoder.encode("Password123"));
+                newUser.setEmail("Markus@tohn.de");
+                newUser.setFirstName("Markus");
+                newUser.setLastName("Tohn");
+                newUser.setBirthDate(LocalDate.parse("2001-11-08"));
+                newUser.setRole(Role.DRIVER);
+                newUser.setCarClass(CarClass.DELUXE);
+                newUser.setRating(5);
+                newUser.setTotalRides(21);
+                newUser.setProfilePictureFile("");
+                newUser.setOtpVerified(true);
+                newUser.setLastVerificationDate(LocalDateTime.now());
+
+                Account account = new Account();
+                account.setBalance(new BigDecimal(200));
+                account.setUser(newUser);
+                newUser.setAccount(account);
+
+                userRepository.save(newUser);
+            }
+            rideHistoryTestData.createTestData();
+            if (userservice.getUserByUsername("Mr Bean").isEmpty()) {
+
+                User newUser = new User();
+                newUser.setUsername("Mr Bean");
+                newUser.setPassword(passwordEncoder.encode("birne"));
+                newUser.setEmail("mrBean@example.de");
+                newUser.setFirstName("Bean");
+                newUser.setLastName("Teddy");
+                newUser.setBirthDate(LocalDate.parse("1988-03-01"));
+                newUser.setRole(Role.DRIVER);
+                newUser.setCarClass(CarClass.SMALL);
+                newUser.setRating(5);
+                newUser.setTotalRides(49);
+                newUser.setProfilePictureFile("");
+                newUser.setOtpVerified(true);
+                newUser.setLastVerificationDate(LocalDateTime.now());
+
+                Account account = new Account();
+                account.setBalance(new BigDecimal(700));
+                account.setUser(newUser);
+                newUser.setAccount(account);
+
+                userRepository.save(newUser);
+            }
+
         };
+
     }
 }

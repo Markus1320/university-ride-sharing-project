@@ -25,18 +25,18 @@ export class RatingComponent {
   username = sessionStorage.getItem('username')
   password = sessionStorage.getItem('password')
 
+  success = false
+
   rate(i: number) {
     this.emptyCount -= i
     this.filledCount += i
   }
 
   saveRating() {
-    console.log(this.username)
-    console.log(this.password)
     console.log("Bewertung: " + this.filledCount)
-    this.rideRequestService.submitRating(this.username, this.password, this.filledCount).subscribe(
+    this.rideRequestService.submitRating(this.username, this.password, this.filledCount, this.rideRequestId).subscribe(
       {
-      next: () => {console.log("Erfolgreich gesendet")},
+      next: () => {this.success=true; console.log("Erfolgreich gesendet")},
       error: error => {console.log(error.error)}
       }
     )

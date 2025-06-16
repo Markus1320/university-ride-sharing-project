@@ -7,9 +7,9 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   text-align: center;
   font-family: Arial, sans-serif;
-  margin-left: 40px;
   height: 575px;
-  width: 93%;
+  min-width: 60%;
+  margin-right: 10%;
   overflow-y: auto;"
 }
 
@@ -18,7 +18,7 @@
   flex-direction: column;
   justify-content: start;
   background-color: #ffffff;
-  width: 1100px;
+  width: 100%;
   text-align: center;
   font-family: Arial, sans-serif;
 }
@@ -28,7 +28,7 @@
   flex-direction: column;
   justify-content: start;
   background-color: #ffffff;
-  width: 1100px;
+  width: 100%;
   text-align: center;
   font-family: Arial, sans-serif;
   overflow-y: auto;
@@ -42,6 +42,7 @@
 
 th {
   height: 30px;
+  width: 11%;
   font-weight: 500;
   color: #333;
   border-bottom: 1px solid #eee;
@@ -56,6 +57,7 @@ th:hover {
 
 td {
   height: 25px;
+  width: 11%;
   color: #555;
   border-bottom: 1px solid #eee;
   padding: 5px;

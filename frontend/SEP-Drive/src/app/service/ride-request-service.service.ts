@@ -98,8 +98,8 @@ export class RideRequestServiceService {
     return rideRequest;
   }
 
-  submitRating(username: any, password: any, rating: any) {
-    return this.http.post(backendUrl + "/api/RideRequest/submitRating?rating=" + rating, {}, {
+  submitRating(username: any, password: any, rating: any, id: any) {
+    return this.http.post(backendUrl + "/api/RideHistory/submitRating?rating=" + rating + "&id=" + id, {}, {
       headers: getAuthenticationHeader(username, password),
       responseType: "text"
     });

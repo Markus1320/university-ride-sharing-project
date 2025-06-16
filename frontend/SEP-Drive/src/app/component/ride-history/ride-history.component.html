@@ -23,15 +23,15 @@
       <tr *ngFor="let drive of rideHistory">
         <td>{{ drive.id }}</td>
         <td>{{ formateDateTime(drive.endtime) }}</td>
-        <td>{{ drive.distance }}km</td>
-        <td>{{ drive.duration }}min</td>
-        <td>{{ drive.price }} €</td>
+        <td>{{ formatDistance(drive.distance/1000) }}km</td>
+        <td>{{ formatDuration(drive.duration) }}</td>
+        <td>{{ drive.price.toFixed(2) }} €</td>
         <td *ngIf="driver">{{ drive.kundeName }}</td>
         <td *ngIf="driver">{{ drive.benutzernameKunde }}</td>
-        <td>{{ drive.bewertungKunde }}/5</td>
+        <td>{{drive.bewertungKunde>0 ? (drive.bewertungKunde + "/5") : "-"}}</td>
         <td *ngIf="!driver">{{ drive.fahrerName }}</td>
         <td *ngIf="!driver">{{ drive.benutzerNameFahrer }}</td>
-        <td>{{ drive.bewertungFahrer }}/5</td>
+        <td>{{drive.bewertungFahrer>0 ? (drive.bewertungFahrer + "/5"): "-"}}</td>
       </tr>
       </tbody>
     </table>

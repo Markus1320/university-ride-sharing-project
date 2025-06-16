@@ -17,3 +17,7 @@
   margin: 0;
   cursor: pointer;
 }
+
+h2 {
+  color: green;
+}
