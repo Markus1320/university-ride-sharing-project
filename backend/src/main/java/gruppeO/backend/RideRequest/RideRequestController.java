@@ -93,60 +93,6 @@ public class RideRequestController {
         List<RideRequestDTO> rideRequestDto = rideRequestService.getAllRideRequestDTO();
         return ResponseEntity.ok(rideRequestDto);
     }
-/*
-    @PostMapping("/submitRating")
-    public ResponseEntity<String> submitRating( @RequestParam int rating, Principal principal) {
-//@RequestParam long id,
-        Optional<User> userOpt = userservice.getUserByUsername(principal.getName());
-        if (userOpt.isEmpty()) {
-            return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
-        }
-        try {
-            User user = userOpt.get();
-            UserDTO userDTO = userservice.toDTO(user);
-            rideRequestService.submitRating( rating, userDTO);
-            return new ResponseEntity<>("Erfolgreich bewertet", HttpStatus.OK);
-        }
-        catch (Exception e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
-        }
-    }
-
-*/
-
-
-    @DeleteMapping ("/endDrive")
-    public ResponseEntity<String> endDrive(Principal principal) {
-        Optional<User> userOpt = userservice.getUserByUsername(principal.getName());
-        if (userOpt.isEmpty()) {
-            return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
-        }
-        try {
-            User user = userOpt.get();
-            UserDTO userDTO = userservice.toDTO(user);
-            rideRequestService.endDrive(userDTO);
-            return new ResponseEntity<>("Ihre Fahrt wurde erfolgreich beendet und gespeichert!", HttpStatus.OK);
-        }
-        catch (Exception e) {
-          return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
-        }
-    }
-@PutMapping ("/pay")
-    public ResponseEntity<String> pay(@RequestParam long id,Principal principal) {
-        Optional<User> userOpt = userservice.getUserByUsername(principal.getName());
-    if (userOpt.isEmpty()) {
-        return new ResponseEntity<>("Username nicht gefunden", HttpStatus.NOT_FOUND);
-    }
-    try{
-        User user = userOpt.get();
-        UserDTO userDTO = userservice.toDTO(user);
-        rideRequestService.pay(id);
-        return new ResponseEntity<>("Ihre Transaktion war efolgreich", HttpStatus.OK);
-    }
-    catch (Exception e) {
-        return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
-    }
-}
 
 }
 
