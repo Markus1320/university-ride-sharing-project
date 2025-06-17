@@ -67,7 +67,7 @@ export class UserprofileComponent implements OnInit {
       const username = sessionStorage.getItem("username");
       const password = sessionStorage.getItem("password");
       const id = sessionStorage.getItem("id");
-      this.userService.deposit(username, password, id, this.paymentData.amount).subscribe({
+      this.userService.deposit(username, password, id, this.formatAmount(this.paymentData.amount)).subscribe({
         next: () => {
           this.successMessage = "Zahlung erfolgreich!";
           this.errorMessage = ""
@@ -93,5 +93,9 @@ export class UserprofileComponent implements OnInit {
         this.user = value;
       });
     });
+  }
+
+  formatAmount(amount: number) {
+    return Math.floor(amount*100)/100
   }
 }
