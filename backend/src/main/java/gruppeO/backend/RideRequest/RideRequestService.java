@@ -9,10 +9,6 @@ import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
-
 import org.springframework.context.annotation.Lazy;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
@@ -196,69 +192,8 @@ public class RideRequestService {
         }
         return BigDecimal.valueOf(rate*distance / 1000).setScale(2, RoundingMode.HALF_UP);
     }
-  /*  //NEU
-public void submitRating( int rating,UserDTO user){
-        if(rating<0||rating>5){
-            throw new IllegalArgumentException("Rating muss zwischen 0 und 5 sein");
-        }
-        Optional<RideRequest>exists;
-        if(user.getRole()==Role.DRIVER){
-            exists=this.repository.findByUserAndActiveDriver(user.getId());
-        }else {
 
-            exists = this.repository.findByUserAndActive(user.getId());
-        }
 
-        if (exists.isPresent()) {
-
-            RideRequest rideRequest = exists.get();
-
-            if (user.getRole() == Role.DRIVER) {
-
-                rideRequest.setCustomerRating(rating);
-                calculateRating.addRating(rideRequest.getKundeRQ().getId(),rating);
-
-            }
-            else {
-                rideRequest.setDriverRating(rating);
-                calculateRating.addRating(rideRequest.getFahrerRQ().getId(),rating);
-            }
-
-            repository.save(rideRequest);
-        }
-        else {
-            throw new IllegalArgumentException("Ihre Fahranfrages konnte nicht gefunden werden.");
-        }
-
-}'*/
-//NEU bezahlen
-//public void pay(RideRequest rideRequest){
-    public void pay(long id){
-      Optional < RideRequest> rideRequest = this.repository.findById(id);
-      if(rideRequest.isPresent()) {
-          RideRequest toPayRideRequest = rideRequest.get();
-            accountService.transfer(toPayRideRequest.getKundeRQ().getId(),toPayRideRequest.getFahrerRQ().getId(),toPayRideRequest.getPrice());
-      }
-     else
-         throw new IllegalArgumentException("Die Fahranfrage wurde nicht gefunden");
-
-}
-//NEU beenden
-public void endDrive(UserDTO user ){
-
-        Optional<RideRequest> exists = this.repository.findByUserAndActive(user.getId());
-        if (exists.isPresent()) {
-            RideRequest rideRequest = exists.get();
-           if (rideRequest.getStatus() == RideRequestStatus.BEENDET) {
-                rideHistoryService.saveMethod(rideRequest);
-                repository.delete(rideRequest);
-
-            }
-        }
-        else{
-            throw new IllegalArgumentException("Fahranfrage nicht gefunden");
-        }
-}
 
 public void endDrive(RideRequest rideRequest) {
 
