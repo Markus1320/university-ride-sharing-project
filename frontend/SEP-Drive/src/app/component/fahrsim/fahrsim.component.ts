@@ -64,7 +64,7 @@ export class FahrsimComponent {
     console.log("yes speed")
   }
 
-  async startSim() {
+  startSim() {
 
     if (this.isSimPaused && this.isSimRunning) {
       this.isSimPaused = false;
