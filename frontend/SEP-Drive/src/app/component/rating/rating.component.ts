@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import {icon} from "leaflet";
 import {RideRequestServiceService} from "../../service/ride-request-service.service";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-rating',
@@ -11,7 +12,8 @@ import {RideRequestServiceService} from "../../service/ride-request-service.serv
 export class RatingComponent {
 
   @Input("rideRequestId") rideRequestId!: number;
-  constructor(private rideRequestService: RideRequestServiceService) {}
+
+  constructor(private rideRequestService: RideRequestServiceService, private router: Router) {}
 
   private staricon = icon({
     iconUrl: 'assets/emptyStar.svg',
@@ -40,6 +42,10 @@ export class RatingComponent {
       error: error => {console.log(error.error)}
       }
     )
+  }
+
+  reload(){
+    window.location.reload()
   }
 
 }

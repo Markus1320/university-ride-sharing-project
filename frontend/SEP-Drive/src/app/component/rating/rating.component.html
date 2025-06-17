@@ -8,11 +8,22 @@
       <img src='assets/emptyMarioStar.svg' width="50">
     </button>
   </div>
+
   <br>
-  <button class="app-button" (click)="saveRating()">Rating abschicken
-  </button>
+
+  <div class="button-wrapper">
+    <button class="app-button" (click)="saveRating()">Rating abschicken
+    </button>
+    <br>
+    <button class="app-button" (click)="reload()">zurück
+    </button>
+  </div>
+
 </div>
 
 <div *ngIf="success" class = rating-wrapper>
   <h2>Vielen Dank für ihre Bewertung!</h2>
+  <br>
+  <button class="app-button" (click)="reload()">zurück
+  </button>
 </div>

@@ -18,6 +18,11 @@
   cursor: pointer;
 }
 
+.button-wrapper {
+  display: flex;
+  flex-direction: row;
+}
+
 h2 {
   color: green;
 }
