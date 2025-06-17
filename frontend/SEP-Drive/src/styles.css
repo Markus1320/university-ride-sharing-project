@@ -67,7 +67,7 @@ body {
 }
 
 .error-text {
-  color: red;
+  color: var(--app-red);
 }
 
 .app-label {

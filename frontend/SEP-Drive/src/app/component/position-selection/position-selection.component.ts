@@ -90,7 +90,7 @@ export class PositionSelectionComponent implements OnInit{
 
   onAddressChanged() {
     if(!this.currentAddress.isValid()) {
-      this.positionError.emit("Die Adresseingabe ist nicht valide!");
+      this.positionError.emit("Die Adresseingabe ist nicht korrekt!");
       return;
     }
     this.routeService.getAddressCoordinates(this.currentAddress).subscribe({
