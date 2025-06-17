@@ -1,6 +1,5 @@
 package gruppeO.backend.rideoffer;
 
-import gruppeO.backend.RideRequest.RideRequestRepository;
 import gruppeO.backend.RideRequest.RideRequestService;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserService;
