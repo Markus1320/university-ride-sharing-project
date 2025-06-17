@@ -19,7 +19,7 @@ services:
       - backend
       - frontend
     command:
-      bash -c "until nc -z backend-mysql 3306; do echo waiting for mysql; sleep 5; done; java -jar backend-0.0.1-SNAPSHOT.jar"
+      bash -c "until nc -z backend-mysql 3306; do echo waiting for mysql; sleep 5; done; java -Duser.timezone=Europe/Berlin -jar backend-0.0.1-SNAPSHOT.jar"
     restart: on-failure
   frontend:
     container_name: 'frontend-angular'
