@@ -16,7 +16,7 @@
         <td [textContent]="offer.driver.username"></td>
         <td [textContent]="offer.driver.rating"></td>
         <td [textContent]="offer.driver.totalRides"></td>
-        <td [textContent]="offer.driver.totalDistance"></td>
+        <td [textContent]="getDistanceString(offer.driver.totalDistance)"></td>
       </tr>
     </table>
 

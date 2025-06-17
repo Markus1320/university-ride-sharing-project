@@ -186,6 +186,10 @@ export class RideRequestOffersComponent implements OnInit {
     return a > b ? 1 : a < b ? -1 : 0;
   }
 
+  getDistanceString(distance : number) {
+    return distance.toString().replace(".", ",") + "km";
+  }
+
   onNewOffer() {
     this.getOffers();
   }

@@ -7,6 +7,8 @@
 
     <button class="app-button" [disabled]="!canOffer()" (click)="sendOffer()" *ngIf="currentOffer == null">Anfragen</button>
     <button class="app-button app-button-withdraw" (click)="withdrawOffer()" *ngIf="currentOffer != null">Zurückziehen</button>
+    <span [textContent]="positionErrorMsg" *ngIf="positionErrorMsg != ''" class="error-text"></span>
+    <span [textContent]="offerErrorMsg" *ngIf="offerErrorMsg != ''" class="error-text"></span>
 
     <div class="selection-map-container">
       <app-map class="selection-map" [route]="currentRoute.routeJSON"/>

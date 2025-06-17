@@ -35,6 +35,8 @@ export class RideRequestSelectionComponent implements OnInit {
   startPosition : [number, number] = [NaN, NaN];
   currentOffer : RideOffer | null = null;
   currentRoute : Route = new Route(null);
+  positionErrorMsg : string = "";
+  offerErrorMsg : string = "";
 
   offerAccepted = output<void>();
 
@@ -198,7 +200,7 @@ export class RideRequestSelectionComponent implements OnInit {
     let rawDistance : number = this.routeService.getDistance(this.startPosition, rideRequest.start);
     rawDistance = Math.floor(rawDistance*1000);
     let distance = rawDistance / 1000;
-    return distance.toString() + "km";
+    return distance.toString().replace(".", ",") + "km";
   }
 
   getCarClassValue(carClass : CarClass) : number {
@@ -211,11 +213,13 @@ export class RideRequestSelectionComponent implements OnInit {
 
   onPositionChanged(coordinates : [number, number]) {
     this.startPosition = coordinates;
+    this.positionErrorMsg = "";
     this.getRoute();
   }
 
   onPositionError(message : string) {
     this.startPosition = [NaN, NaN];
+    this.positionErrorMsg = message;
     this.getRoute();
   }
 
@@ -235,9 +239,10 @@ export class RideRequestSelectionComponent implements OnInit {
     this.offerService.sendOffer(username, password, id).subscribe({
       next: (offer) => {
         this.currentOffer = offer;
+        this.offerErrorMsg = "";
       },
       error: (error : HttpErrorResponse) => {
-        console.log(error.error);
+        this.offerErrorMsg = error.error;
       }
     });
 
@@ -267,9 +272,10 @@ export class RideRequestSelectionComponent implements OnInit {
     this.offerService.withdrawOffer(username, password, id).subscribe({
       next: (value) => {
         this.currentOffer = null;
+        this.offerErrorMsg = "";
       },
       error: (value : HttpErrorResponse) => {
-        console.log(value.error);
+        this.offerErrorMsg = value.error;
       }
     });
   }
