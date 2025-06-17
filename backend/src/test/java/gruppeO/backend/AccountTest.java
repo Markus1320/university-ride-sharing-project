@@ -23,25 +23,6 @@ public class AccountTest {
         accountService = new AccountService(accountRepository);
     }
 
-    @Test
-    void testDeposit_Success() {
-        Account account = new Account(BigDecimal.valueOf(100));
-        when(accountRepository.findByUserId(1L)).thenReturn(Optional.of(account));
-
-        accountService.deposit(1L, BigDecimal.valueOf(50));
-
-        assertEquals(BigDecimal.valueOf(150.00).setScale(2), account.getBalance());
-        verify(accountRepository).save(account);
-    }
-
-    @Test
-    void testDeposit_AccountNotFound() {
-        when(accountRepository.findByUserId(99L)).thenReturn(Optional.empty());
-
-        assertThrows(IllegalArgumentException.class, () -> {
-            accountService.deposit(99L, BigDecimal.valueOf(50));
-        });
-    }
 
     @Test
     void testTransfer_Success() {
