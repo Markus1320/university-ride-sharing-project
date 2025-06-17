@@ -93,6 +93,9 @@ export class RideHistoryComponent implements OnInit{
   }
 
   formatDuration(duration: number){
+    if(duration < 60) {
+      return duration + "s"
+    }
     const hours = Math.floor(duration / 3600);
     const minutes = Math.floor((duration % 3600)/60);
     const hour_format = hours > 0 ? hours + "h" : "";
