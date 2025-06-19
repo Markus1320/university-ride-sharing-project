@@ -12,6 +12,9 @@ import {UserServiceService} from "../../service/user-service.service";
 export class RideHistoryComponent implements OnInit{
 
   rideHistory: any[] = [];
+  rideHistoryFiltered: any[] = [];
+  searchText = "";
+  placeholder = "Fahrername suchen..."
   driver = false;
   field = "id";
   direction = true;
@@ -25,6 +28,7 @@ export class RideHistoryComponent implements OnInit{
     const userRole = sessionStorage.getItem('role');
     if(userRole == "DRIVER") {
       this.driver = true
+      this.placeholder = "Kundenname suchen..."
     }
 
     if(!username || !password) return;
@@ -32,8 +36,22 @@ export class RideHistoryComponent implements OnInit{
     this.userService.getHistory(username, password).subscribe((value: any) =>{
       console.log(value)
 
-      this.rideHistory = value
+      this.rideHistory = value;
+      this.rideHistoryFiltered = value;
     })
+  }
+
+  onSearchTextChanged() {
+    if(this.driver) {
+      this.rideHistoryFiltered = this.rideHistory.filter((value) => {
+        return value.benutzernameKunde.toLowerCase().includes(this.searchText.toLowerCase())
+      });
+    }
+    else {
+      this.rideHistoryFiltered = this.rideHistory.filter((value) => {
+        return value.benutzerNameFahrer.toLowerCase().includes(this.searchText.toLowerCase())
+      });
+    }
   }
 
   sortBy(field: string) {
@@ -104,6 +122,7 @@ export class RideHistoryComponent implements OnInit{
   }
 
   formatDistance(distance: number){
-    return (Math.floor(distance*1000)/1000).toFixed(3)
+    return (Math.floor(distance*1000)/1000).toFixed(2)
   }
+
 }

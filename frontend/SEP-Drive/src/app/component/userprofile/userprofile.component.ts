@@ -57,7 +57,9 @@ export class UserprofileComponent implements OnInit {
 
   toggleBalanceMenu() {
     if(this.balanceMenu) {
-      this.refresh()
+      this.refresh();
+      this.successMessage = "";
+      this.errorMessage = "";
     }
     this.balanceMenu = !this.balanceMenu;
   }

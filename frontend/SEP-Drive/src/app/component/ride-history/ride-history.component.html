@@ -1,6 +1,6 @@
 <div class="history-card">
+  <h2>Fahrthistorie</h2>
   <div class="table-header">
-    <h2>Fahrthistorie</h2>
     <table class="table-group">
       <tr>
         <th (click)="sortBy('id')">Fahrt-Id</th>
@@ -20,7 +20,7 @@
   <div class="table-content">
     <table class="table-group">
       <tbody>
-      <tr *ngFor="let drive of rideHistory">
+      <tr *ngFor="let drive of rideHistoryFiltered">
         <td>{{ drive.id }}</td>
         <td>{{ formateDateTime(drive.endtime) }}</td>
         <td>{{ formatDistance(drive.distance/1000) }}km</td>
@@ -35,5 +35,8 @@
       </tr>
       </tbody>
     </table>
+  </div>
+  <div class="search-box">
+    <input type="text" [(ngModel)]="searchText" (change)="onSearchTextChanged()" [placeholder]="placeholder">
   </div>
 </div>
