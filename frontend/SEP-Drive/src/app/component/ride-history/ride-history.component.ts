@@ -104,6 +104,6 @@ export class RideHistoryComponent implements OnInit{
   }
 
   formatDistance(distance: number){
-    return Math.floor(distance*1000)/1000
+    return (Math.floor(distance*1000)/1000).toFixed(3)
   }
 }
