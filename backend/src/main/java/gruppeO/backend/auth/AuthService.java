@@ -1,4 +1,5 @@
 package gruppeO.backend.auth;
+
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
@@ -8,7 +9,6 @@ import gruppeO.backend.util.OtpUtil;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.stereotype.Service;
-
 import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.Optional;

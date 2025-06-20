@@ -66,9 +66,11 @@ public class RideOfferService {
         User fahrer = offer.getFahrerRQ();
         request.setFahrerRQ(fahrer);
         rideRequestRepository.save(request);
+
         // Sendet notification an Kunde
         simpMessagingTemplate.convertAndSendToUser(fahrer.getUsername(), "/topic/notifications", "RIDE-OFFER-ACCEPTED");
         simpMessagingTemplate.convertAndSend("/topic/driver", "SOME-RIDEREQUEST-ACCEPTED");
+
         // Alle anderen Angebote für diese Fahranfrage ablehnen
         List<RideOffer> offers = offerRepository.findByRideRequestId(request.getId());
         for (RideOffer o : offers) {
@@ -116,7 +118,6 @@ public class RideOfferService {
                 .orElse(null);
     }
 
-    // --- WICHTIG: DTO-Konverter ---
     public RideOfferDTO toDTO(RideOffer offer) {
         UserDTO driverDTO = new UserDTO(offer.getFahrerRQ());
         return new RideOfferDTO(

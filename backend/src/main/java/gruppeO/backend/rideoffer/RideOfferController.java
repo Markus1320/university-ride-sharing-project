@@ -1,5 +1,6 @@
 package gruppeO.backend.rideoffer;
 
+import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestService;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserService;
@@ -10,22 +11,21 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/offer")
-@CrossOrigin(origins = "http://localhost:4200")
 public class RideOfferController {
     private final RideOfferService rideOfferService;
     private final RideRequestService rideRequestService;
     private final UserService userService;
 
-    public RideOfferController(final RideOfferService rideOfferService, UserService userService, RideRequestService rideRequestService) {
+    public RideOfferController( RideOfferService rideOfferService, UserService userService, RideRequestService rideRequestService) {
         this.rideOfferService = rideOfferService;
         this.userService = userService;
         this.rideRequestService = rideRequestService;
     }
 
     @PostMapping("/create")
-    public ResponseEntity<?> createOffer(@RequestParam Long rideRequestId, Principal principal) {
+    public ResponseEntity<RideOfferDTO> createOffer(@RequestParam Long rideRequestId, Principal principal) {
         User fahrerRQ = userService.getUserByUsername(principal.getName()).orElseThrow();
-        var rideRequest = rideRequestService.getById(rideRequestId).orElseThrow();
+        RideRequest rideRequest = rideRequestService.getById(rideRequestId).orElseThrow();
         RideOfferDTO dto = rideOfferService.createOffer(fahrerRQ, rideRequest);
         return ResponseEntity.ok(dto);
     }
@@ -36,28 +36,28 @@ public class RideOfferController {
     }
 
     @PostMapping("/accept")
-    public ResponseEntity<?> acceptOffer(@RequestParam Long offerId, Principal principal) {
+    public ResponseEntity<RideOfferDTO> acceptOffer(@RequestParam Long offerId, Principal principal) {
         User kundeRQ = userService.getUserByUsername(principal.getName()).orElseThrow();
         RideOfferDTO dto = rideOfferService.acceptOffer(offerId, kundeRQ);
         return ResponseEntity.ok(dto);
     }
 
     @PostMapping("/reject")
-    public ResponseEntity<?> rejectOffer(@RequestParam Long offerId, Principal principal) {
+    public ResponseEntity<RideOfferDTO> rejectOffer(@RequestParam Long offerId, Principal principal) {
         User kundeRQ = userService.getUserByUsername(principal.getName()).orElseThrow();
         RideOfferDTO dto = rideOfferService.rejectOffer(offerId, kundeRQ);
         return ResponseEntity.ok(dto);
     }
 
     @DeleteMapping("/withdraw")
-    public ResponseEntity<?> withdrawOffer(@RequestParam Long offerId, Principal principal) {
+    public ResponseEntity<String> withdrawOffer(@RequestParam Long offerId, Principal principal) {
         User fahrerRQ = userService.getUserByUsername(principal.getName()).orElseThrow();
         rideOfferService.withdrawOffer(offerId, fahrerRQ);
         return ResponseEntity.ok("Angebot wurde zurückgezogen");
     }
 
     @GetMapping("/status")
-    public ResponseEntity<?> getOfferStatus(@RequestParam Long offerId) {
+    public ResponseEntity<OfferStatus> getOfferStatus(@RequestParam Long offerId) {
         return ResponseEntity.ok(rideOfferService.getOfferStatus(offerId));
     }
     @GetMapping("/current")

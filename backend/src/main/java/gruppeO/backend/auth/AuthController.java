@@ -1,11 +1,9 @@
 package gruppeO.backend.auth;
 
-import gruppeO.backend.benutzerverwaltung.User;
-import gruppeO.backend.benutzerverwaltung.UserDTO;
 
+import gruppeO.backend.benutzerverwaltung.UserDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.security.Principal;
 
 @RestController
