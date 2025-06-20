@@ -67,7 +67,7 @@ export class RideHistoryComponent implements OnInit{
     console.log("Richtung: " + (this.direction ? "aufsteigend" : "absteigend"));
 
     // Sortieren
-    this.rideHistory.sort((a, b) => {
+    this.rideHistoryFiltered.sort((a, b) => {
       let aVal: any;
       let bVal: any;
       // DateTimeString parsen
