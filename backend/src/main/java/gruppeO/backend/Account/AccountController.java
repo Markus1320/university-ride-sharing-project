@@ -26,12 +26,12 @@ public class AccountController {
     @PostMapping("/{userId}/deposit")
     public ResponseEntity<String> deposit(Principal principal, @PathVariable long userId, @RequestBody DepositRequestDTO depositRequestDTO) {
         if(principal == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Nicht Authentifiziert!");
         }
 
         Optional<User> currentUser = userService.getUserByUsername(principal.getName());
         if (currentUser.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Benutzer nicht gefunden!");
         }
 
         if (!currentUser.get().getId().equals(userId)) {
@@ -50,13 +50,13 @@ public class AccountController {
                                            @PathVariable long toUserId,
                                            @RequestBody TransferRequestDTO transferRequestDTO) {
         if (principal == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Nicht Authentifiziert!");
         }
 
         Optional<User> currentUser = userService.getUserByUsername(principal.getName());
 
         if (currentUser.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Benutzer nicht gefunden!");
         }
 
         boolean success = accountService.transfer(currentUser.get().getId(), toUserId, transferRequestDTO.getAmount());
