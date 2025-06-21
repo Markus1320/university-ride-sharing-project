@@ -26,7 +26,7 @@ public class RideHistoryController {
 
     @GetMapping("/history")
     public ResponseEntity<List<RideHistoryDTO>> getHistory(Principal principal){
-            //Principal principal) {
+
         Optional<User> user = Userservice.getUserByUsername(principal.getName());
 
         if (user.isPresent()) {

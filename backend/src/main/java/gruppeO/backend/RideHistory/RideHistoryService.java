@@ -46,7 +46,6 @@ public void saveMethod(RideRequest rideRequest) {
     rideHistory.setPrice(rideRequest.getPrice());
     rideHistory.setDuration(rideRequest.getDurationRQ());
     rideHistory.setDistance(rideRequest.getDistanceRQ());
-    //rideHistory.setRideRequest(rideRequest);
     rideHistory.setRideRequestid(rideRequest.getId());
 
     //GesamtFahrten addieren
@@ -102,12 +101,13 @@ public void saveMethod(RideRequest rideRequest) {
 
     //NEU
     public void submitRating(int rating,long id, UserDTO user){
-        if(rating<0||rating>5){
+    if(rating==0){
+        return;
+    }
+        if(rating<1||rating>5){
             throw new IllegalArgumentException("Rating muss zwischen 1 und 5 sein");
         }
-        if(rating==0){
-            throw new IllegalArgumentException("Keine Bewertung abgegeben");
-        }
+
         Optional<RideHistory> exists=this.repository.findByRideRequestid(id);
 
         if (exists.isPresent()) {

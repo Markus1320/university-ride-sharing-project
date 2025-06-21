@@ -27,7 +27,7 @@ public class RideHistory {
     private String lastNameFahrer;
     private long rideRequestid;
 
-//private RideRequest rideRequest;
+
 
 
    @ManyToOne
