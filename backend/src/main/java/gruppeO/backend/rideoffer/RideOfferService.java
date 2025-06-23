@@ -1,16 +1,15 @@
 package gruppeO.backend.rideoffer;
 
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.stereotype.Service;
-import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestRepository;
-import gruppeO.backend.RideRequest.RideRequestStatus;
-import gruppeO.backend.benutzerverwaltung.User;
-import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.UserService;
-import java.util.List;
+import gruppeO.backend.RideRequest.RideRequestStatus;
+import gruppeO.backend.benutzerverwaltung.UserDTO;
+import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.RideRequest.RideRequest;
+import org.springframework.stereotype.Service;
 import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.List;
 
 
 @Service
@@ -40,11 +39,13 @@ public class RideOfferService {
         return toDTO(offer);
     }
 
+
     // Angebote zu einer Fahranfrage listen
     public List<RideOfferDTO> getOffersByRideRequest(Long rideRequestId) {
         List<RideOffer> offers = offerRepository.findByRideRequestId(rideRequestId);
         return offers.stream().map(this::toDTO).toList();
     }
+
 
     // Angebot annehmen (Kunde nimmt Angebot eines Fahrers an)
     public RideOfferDTO acceptOffer(Long offerId, User kundeRQ) {
@@ -62,9 +63,9 @@ public class RideOfferService {
         RideRequest request = offer.getRideRequest();
         request.setStatus(RideRequestStatus.ANGENOMMEN);
         request.setActive(true);
-        rideRequestRepository.save(request);
         User fahrer = offer.getFahrerRQ();
         request.setFahrerRQ(fahrer);
+
         rideRequestRepository.save(request);
 
         // Sendet notification an Kunde
@@ -83,6 +84,7 @@ public class RideOfferService {
         return toDTO(offer);
     }
 
+
     // Angebot ablehnen
     public RideOfferDTO rejectOffer(Long offerId, User kundeRQ) {
         RideOffer offer = offerRepository.findById(offerId)
@@ -96,6 +98,7 @@ public class RideOfferService {
         offerRepository.save(offer);
         return toDTO(offer);
     }
+
 
     // Angebot zurückziehen (vom Fahrer)
     public void withdrawOffer(Long offerId, User fahrerRQ) {
@@ -111,12 +114,6 @@ public class RideOfferService {
         offerRepository.delete(offer);
     }
 
-    // Status eines Angebots abfragen
-    public OfferStatus getOfferStatus(Long offerId) {
-        return offerRepository.findById(offerId)
-                .map(RideOffer::getStatus)
-                .orElse(null);
-    }
 
     public RideOfferDTO toDTO(RideOffer offer) {
         UserDTO driverDTO = new UserDTO(offer.getFahrerRQ());
@@ -129,19 +126,10 @@ public class RideOfferService {
         );
     }
 
+
     public RideOfferDTO getCurrentOfferForDriver(User fahrer) {
         RideOffer offer = offerRepository.findByFahrerRQAndStatus(fahrer, OfferStatus.PENDING)
                 .orElseThrow(() -> new IllegalStateException("Kein aktuelles Angebot gefunden"));
         return toDTO(offer);
     }
-
-
-    public List<RideOfferDTO> getCurrentOffersByRideRequest(Long rideRequestId) {
-        List<RideOffer> offers = offerRepository.findByRideRequestId(rideRequestId);
-        return offers.stream()
-                .filter(offer -> offer.getStatus() == OfferStatus.PENDING)
-                .map(this::toDTO)
-                .collect(Collectors.toList());
-    }
-
 }

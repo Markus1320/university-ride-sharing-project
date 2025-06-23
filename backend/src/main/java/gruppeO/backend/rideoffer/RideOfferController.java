@@ -1,13 +1,14 @@
 package gruppeO.backend.rideoffer;
 
-import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestService;
-import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserService;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import gruppeO.backend.RideRequest.RideRequest;
+import gruppeO.backend.benutzerverwaltung.User;
+import org.springframework.http.ResponseEntity;
 import java.security.Principal;
 import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/offer")
@@ -56,23 +57,10 @@ public class RideOfferController {
         return ResponseEntity.ok("Angebot wurde zurückgezogen");
     }
 
-    @GetMapping("/status")
-    public ResponseEntity<OfferStatus> getOfferStatus(@RequestParam Long offerId) {
-        return ResponseEntity.ok(rideOfferService.getOfferStatus(offerId));
-    }
     @GetMapping("/current")
     public ResponseEntity<RideOfferDTO> getCurrentOffer(Principal principal) {
         User fahrerRQ = userService.getUserByUsername(principal.getName()).orElseThrow();
         RideOfferDTO dto = rideOfferService.getCurrentOfferForDriver(fahrerRQ);
         return ResponseEntity.ok(dto);
     }
-
-
-
-    @GetMapping("/current-offers-by-ride-request")
-    public ResponseEntity<List<RideOfferDTO>> getCurrentOffersByRideRequest(@RequestParam Long rideRequestId) {
-        List<RideOfferDTO> currentOffers = rideOfferService.getCurrentOffersByRideRequest(rideRequestId);
-        return ResponseEntity.ok(currentOffers);
-    }
-
 }
