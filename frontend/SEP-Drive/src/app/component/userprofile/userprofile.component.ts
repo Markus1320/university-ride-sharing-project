@@ -24,7 +24,6 @@ export class UserprofileComponent implements OnInit {
   ngOnInit() {
   const username = sessionStorage.getItem("username");
   const password = sessionStorage.getItem("password");
-  const id = sessionStorage.getItem("id");
 
   if(!username || !password) return;
 
@@ -43,7 +42,7 @@ export class UserprofileComponent implements OnInit {
 
   protected readonly UserRole = UserRole;
 
-  // Markus Tohn: Geldkonto
+  // Markus: Geldkonto
 
   balanceMenu = false;
   paymentData = {
@@ -69,6 +68,7 @@ export class UserprofileComponent implements OnInit {
       const username = sessionStorage.getItem("username");
       const password = sessionStorage.getItem("password");
       const id = sessionStorage.getItem("id");
+      if(!username || !password || !id) return;
       this.userService.deposit(username, password, id, this.formatAmount(this.paymentData.amount)).subscribe({
         next: () => {
           this.successMessage = "Zahlung erfolgreich!";
@@ -85,7 +85,6 @@ export class UserprofileComponent implements OnInit {
   refresh() {
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
-    const id = sessionStorage.getItem("id");
 
     if(!username || !password) return;
 
