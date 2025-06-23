@@ -35,7 +35,6 @@ export class RideHistoryComponent implements OnInit{
 
     this.userService.getHistory(username, password).subscribe((value: any) =>{
       console.log(value)
-
       this.rideHistory = value;
       this.rideHistoryFiltered = value;
     })
@@ -70,13 +69,14 @@ export class RideHistoryComponent implements OnInit{
     this.rideHistoryFiltered.sort((a, b) => {
       let aVal: any;
       let bVal: any;
+
       // DateTimeString parsen
       if (field == "endtime") {
-        aVal = new Date((a as any)[field].substring(0, 23));
-        bVal = new Date((b as any)[field].substring(0, 23));
+        aVal = new Date(a[field].substring(0, 23));
+        bVal = new Date(b[field].substring(0, 23));
       } else {
-        aVal = (a as any)[field];
-        bVal = (b as any)[field];
+        aVal = a[field];
+        bVal = b[field];
       }
 
       // strings vergleichen
@@ -122,7 +122,8 @@ export class RideHistoryComponent implements OnInit{
   }
 
   formatDistance(distance: number){
-    return (Math.floor(distance*1000)/1000).toFixed(2)
+    const distanceFormatted = distance / 1000
+    return distanceFormatted.toFixed(2)
   }
 
 }
