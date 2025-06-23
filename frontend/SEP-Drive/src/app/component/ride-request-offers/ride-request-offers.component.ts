@@ -28,7 +28,7 @@ export class RideRequestOffersComponent implements OnInit {
   offerAccepted = output<void>();
   rideRequestDeleted = output<void>();
   currentSelectedOffer : RideOffer | null = null;
-  currentSearchOption : SortOption = SortOption.USERNAME;
+  currentSortOption : SortOption = SortOption.USERNAME;
   isAsc : boolean = false;
 
   constructor(private offerService : RideOfferServiceService, private rideRequestService : RideRequestServiceService, private notificationService : NotificationServiceService) {
@@ -50,7 +50,6 @@ export class RideRequestOffersComponent implements OnInit {
 
     this.offerService.acceptOffer(username, password, this.currentSelectedOffer.id).subscribe({
       next: (value) => {
-        this.getOffers();
         this.offerAccepted.emit();
       },
       error: (error : HttpErrorResponse) => {
@@ -103,11 +102,11 @@ export class RideRequestOffersComponent implements OnInit {
   sortRideRequests(sortOptionString : string) {
     const sortOption = sortOptionString as SortOption;
 
-    if (this.currentSearchOption == sortOption) {
+    if (this.currentSortOption == sortOption) {
       this.isAsc = !this.isAsc;
     } else {
       this.isAsc = true;
-      this.currentSearchOption = sortOption;
+      this.currentSortOption = sortOption;
     }
 
     switch (sortOption) {
@@ -152,7 +151,7 @@ export class RideRequestOffersComponent implements OnInit {
   }
 
   getSortSymbol(searchOption : string): string {
-    if(this.currentSearchOption == searchOption) {
+    if(this.currentSortOption == searchOption) {
       return this.isAsc ? "↑" : "↓";
     }
     return "↑";

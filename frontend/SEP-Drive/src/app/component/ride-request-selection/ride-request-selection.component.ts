@@ -28,9 +28,8 @@ enum SortOption {
 export class RideRequestSelectionComponent implements OnInit {
 
   rideRequests: RideRequest[] = [];
-  coordinates : [number, number] = [0, 0];
   currentSelectedRideRequest : RideRequest | null = null;
-  currentSearchOption : SortOption = SortOption.ID;
+  currentSortOption : SortOption = SortOption.ID;
   isAsc : boolean = false;
   startPosition : [number, number] = [NaN, NaN];
   currentOffer : RideOffer | null = null;
@@ -59,7 +58,7 @@ export class RideRequestSelectionComponent implements OnInit {
     this.rideRequestService.getRideRequests(username, password).subscribe({
       next: (rideRequests : RideRequest[]) => {
         this.rideRequests = rideRequests;
-        this.sortRideRequests(this.currentSearchOption);
+        this.sortRideRequests(this.currentSortOption);
         this.getCurrentOffer();
       },
 
@@ -117,11 +116,11 @@ export class RideRequestSelectionComponent implements OnInit {
   sortRideRequests(sortOptionString : string) {
     const sortOption = sortOptionString as SortOption;
 
-    if (this.currentSearchOption == sortOption) {
+    if (this.currentSortOption == sortOption) {
       this.isAsc = !this.isAsc;
     } else {
       this.isAsc = true;
-      this.currentSearchOption = sortOption;
+      this.currentSortOption = sortOption;
     }
 
     switch (sortOption) {
@@ -187,7 +186,7 @@ export class RideRequestSelectionComponent implements OnInit {
   }
 
   getSortSymbol(searchOption : string): string {
-    if(this.currentSearchOption == searchOption) {
+    if(this.currentSortOption == searchOption) {
       return this.isAsc ? "↑" : "↓";
     }
     return "↑";
@@ -245,17 +244,6 @@ export class RideRequestSelectionComponent implements OnInit {
         this.offerErrorMsg = error.error;
       }
     });
-
-    this.offerService.getCurrentOffer(username, password).subscribe({
-      next: (offer) => {
-        this.currentOffer = offer;
-        const request = this.rideRequests.find((rideRequest) => rideRequest.id == offer.rideRequestId);
-        this.currentSelectedRideRequest = request == undefined ? null : request;
-      },
-      error: (error : HttpErrorResponse) =>  {
-        this.currentOffer = null;
-      }
-    })
   }
 
   withdrawOffer() {
