@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import {icon} from "leaflet";
 import {RideRequestServiceService} from "../../service/ride-request-service.service";
 import {Router} from "@angular/router";
 
@@ -13,13 +12,7 @@ export class RatingComponent {
 
   @Input("rideRequestId") rideRequestId!: number;
 
-  constructor(private rideRequestService: RideRequestServiceService, private router: Router) {}
-
-  private staricon = icon({
-    iconUrl: 'assets/emptyStar.svg',
-    iconSize: [41, 41],
-    popupAnchor: [1, -34],
-  });
+  constructor(private rideRequestService: RideRequestServiceService) {}
 
   emptyCount = 5
   filledCount = 0
@@ -35,6 +28,7 @@ export class RatingComponent {
   }
 
   saveRating() {
+    if(!this.username || !this.password) return;
     console.log("Bewertung: " + this.filledCount)
     this.rideRequestService.submitRating(this.username, this.password, this.filledCount, this.rideRequestId).subscribe(
       {
