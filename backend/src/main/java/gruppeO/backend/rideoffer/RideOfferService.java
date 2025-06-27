@@ -94,7 +94,7 @@ public class RideOfferService {
             throw new IllegalStateException("Du darfst dieses Angebot nicht ablehnen.");
         }
             
-        User fahrer = offer.getRideRequest().getFahrerRQ();
+        User fahrer = offer.getFahrerRQ();
         simpMessagingTemplate.convertAndSendToUser(fahrer.getUsername(), "/topic/notifications", "RIDE-OFFER-REJECTED");
 
         offer.setStatus(OfferStatus.REJECTED);
