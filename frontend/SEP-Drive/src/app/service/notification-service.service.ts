@@ -14,6 +14,7 @@ export class NotificationServiceService {
   private newRideOffer : Subject<void> = new Subject<void>();
   private rideOfferAccepted : Subject<void> = new Subject<void>();
   private rideOfferWithdrawn : Subject<void> = new Subject<void>();
+  private rideOfferRejected : Subject<void> = new Subject<void>();
 
   private client : Client | null = null;
 
@@ -76,6 +77,7 @@ export class NotificationServiceService {
       case "NEW-RIDE-OFFER": this.newRideOffer.next(); break;
       case "RIDE-OFFER-ACCEPTED": this.rideOfferAccepted.next(); break;
       case "RIDE-OFFER-WITHDRAWN": this.rideOfferWithdrawn.next(); break;
+      case "RIDE-OFFER-REJECTED": this.rideOfferRejected.next(); break;
     }
   }
 
@@ -85,4 +87,5 @@ export class NotificationServiceService {
   getNewRideOffer() : Observable<void> { return this.newRideOffer.asObservable(); }
   getRideOfferAccepted() : Observable<void> { return this.rideOfferAccepted.asObservable(); }
   getRideOfferWithdrawn() : Observable<void> { return this.rideOfferWithdrawn.asObservable(); }
+  getRideOfferRejected() : Observable<void> { return this.rideOfferRejected.asObservable(); }
 }

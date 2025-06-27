@@ -48,6 +48,7 @@ export class RideRequestSelectionComponent implements OnInit {
     this.notificationService.getNewRideRequest().subscribe(this.onNewRideRequest.bind(this));
     this.notificationService.getRideRequestDeleted().subscribe(this.onRideRequestDeleted.bind(this));
     this.notificationService.getRideOfferAccepted().subscribe(this.onOfferAccepted.bind(this));
+    this.notificationService.getRideOfferRejected().subscribe(this.onOfferRejected.bind(this));
   }
 
   getRideRequests() {
@@ -294,6 +295,10 @@ export class RideRequestSelectionComponent implements OnInit {
     this.rideRequestService.getActive(username, password).subscribe((rideRequest) => {
       if(rideRequest.status == RideRequestStatus.ACCEPTED) this.offerAccepted.emit();
     });
+  }
+
+  onOfferRejected() {
+    this.getRideRequests();
   }
 
   getDateString(date : Date) : string {
