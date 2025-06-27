@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, output} from '@angular/core';
 import {PositionSelectionOption} from "../../model/PositionSelectionOption";
 import {PointOfInterest} from "../../model/PointOfInterest";
 import {Address} from "../../model/Address";
@@ -12,8 +12,10 @@ import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
   styleUrl: './position-selection.component.css'
 })
 export class PositionSelectionComponent implements OnInit{
-  positionChange = output<[number, number]>();
-  positionError = output<string>();
+  @Output()
+  positionChange = new EventEmitter<[number, number]>();
+  @Output()
+  positionError = new EventEmitter<string>();
 
   @Input()
   excludedSelectionOptions : PositionSelectionOption[] = [];

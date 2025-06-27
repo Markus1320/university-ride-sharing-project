@@ -1,4 +1,4 @@
-import {Component, OnInit, output} from '@angular/core';
+import {Component, EventEmitter, OnInit, Output, output} from '@angular/core';
 import {RouteServiceService} from "../../service/route-service.service";
 import {CarClass, getCarClassPriceFactor} from "../../model/CarClass";
 import {RideRequestServiceService} from "../../service/ride-request-service.service";
@@ -30,7 +30,8 @@ export class RideRequestCreationComponent implements OnInit{
   currentRoute : Route = new Route(null);
   hasRoute : boolean = false;
 
-  rideRequestCreated = output<void>();
+  @Output()
+  rideRequestCreated = new EventEmitter<void>();
 
   protected readonly PointSelectionOption = PositionSelectionOption;
 
