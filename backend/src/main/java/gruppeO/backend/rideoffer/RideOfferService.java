@@ -93,6 +93,9 @@ public class RideOfferService {
         if (!offer.getRideRequest().getKundeRQ().equals(kundeRQ)) {
             throw new IllegalStateException("Du darfst dieses Angebot nicht ablehnen.");
         }
+            
+        User fahrer = offer.getRideRequest().getFahrerRQ();
+        simpMessagingTemplate.convertAndSendToUser(fahrer.getUsername(), "/topic/notifications", "RIDE-OFFER-REJECTED");
 
         offer.setStatus(OfferStatus.REJECTED);
         offerRepository.save(offer);
