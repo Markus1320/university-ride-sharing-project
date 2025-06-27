@@ -30,7 +30,7 @@
       <tr class="ride-request-selection-table-rows" *ngFor="let rideRequest of rideRequests"
           (click)="onRideRequestClicked(rideRequest)" [class.selected]="currentSelectedRideRequest == rideRequest" [class.table-row-disabled]="isRideRequestDisabled(rideRequest)">
         <td [textContent]="rideRequest.id"></td>
-        <td [textContent]="rideRequest.creationDate.toLocaleDateString()"></td>
+        <td [textContent]="getDateString(rideRequest.creationDate)"></td>
         <td [textContent]="getDistance(rideRequest)"></td>
         <td [textContent]="rideRequest.user.firstName + ' ' + rideRequest.user.lastName"></td>
         <td [textContent]="rideRequest.user.rating"></td>

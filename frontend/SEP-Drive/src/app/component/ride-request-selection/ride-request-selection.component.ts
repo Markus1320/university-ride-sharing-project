@@ -1,4 +1,4 @@
-import {Component, OnInit, output} from '@angular/core';
+import {Component, EventEmitter, OnInit, Output, output} from '@angular/core';
 import {RideRequest} from "../../model/RideRequest";
 import {CarClass} from "../../model/CarClass";
 import {RouteServiceService} from "../../service/route-service.service";
@@ -37,7 +37,8 @@ export class RideRequestSelectionComponent implements OnInit {
   positionErrorMsg : string = "";
   offerErrorMsg : string = "";
 
-  offerAccepted = output<void>();
+  @Output()
+  offerAccepted = new EventEmitter<void>();
 
   constructor(private routeService : RouteServiceService, private rideRequestService : RideRequestServiceService, private offerService : RideOfferServiceService, private notificationService : NotificationServiceService) {
   }
@@ -293,6 +294,17 @@ export class RideRequestSelectionComponent implements OnInit {
     this.rideRequestService.getActive(username, password).subscribe((rideRequest) => {
       if(rideRequest.status == RideRequestStatus.ACCEPTED) this.offerAccepted.emit();
     });
+  }
+
+  getDateString(date : Date) : string {
+    const dateFormatter = new Intl.DateTimeFormat("de-DE");
+    const timeFormatter = new Intl.DateTimeFormat("de-DE", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+
+    return dateFormatter.format(date) + " " + timeFormatter.format(date);
   }
 
   protected readonly SortOption = SortOption;

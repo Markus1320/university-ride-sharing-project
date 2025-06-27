@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, output} from '@angular/core';
 import {RideRequest} from "../../model/RideRequest";
 import {RideOffer} from "../../model/RideOffer";
 import {RideOfferServiceService} from "../../service/ride-offer-service.service";
@@ -25,8 +25,10 @@ export class RideRequestOffersComponent implements OnInit {
   @Input()
   rideRequest : RideRequest = new RideRequest();
   offers : RideOffer[] = [];
-  offerAccepted = output<void>();
-  rideRequestDeleted = output<void>();
+  @Output()
+  offerAccepted = new EventEmitter<void>();
+  @Output()
+  rideRequestDeleted = new EventEmitter<void>();
   currentSelectedOffer : RideOffer | null = null;
   currentSortOption : SortOption = SortOption.USERNAME;
   isAsc : boolean = false;
