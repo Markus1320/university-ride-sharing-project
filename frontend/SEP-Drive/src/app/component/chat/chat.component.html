@@ -1,0 +1,50 @@
+<div class="chat-wrapper">
+  <!-- Chat-Auswahl -->
+  <div class="chat-selection">
+    <h3>Chat Selection</h3>
+    <div *ngFor="let partner of chatPartners">
+      <button class="chat-select-button" (click)="selectChat(partner)">
+        {{ partner }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Aktueller Chat -->
+  <div class="chat-view-container">
+    <h3>Chat View</h3>
+    <div class="chat-view" *ngIf="selectedPartner">
+
+      <!-- Nachrichtenbereich -->
+      <div class="chat-messages">
+        <h3 class="chat-partner-name">{{ selectedPartner }}</h3>
+        <div
+          *ngFor="let msg of messages[selectedPartner] || []"
+          [ngClass]="msg.senderId === 6 ? 'msg-outgoing' : 'msg-incoming'"
+          class="chat-message"
+        >
+          {{ msg.text }}
+          <div *ngIf="msg.senderId === 6 && msg.status === 'sent'" class="msg-actions">
+            <button (click)="editMessage(msg)" class="msg-action">bearbeiten</button>
+            <button (click)="deleteMessage(msg)" class="msg-action">löschen</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eingabezeile -->
+      <div class="chat-input-row">
+        <input
+          type="text"
+          [(ngModel)]="newMessage"
+          placeholder="Nachricht schreiben..."
+          class="chat-input-field"
+          (keydown.enter)="sendMessage()"
+        />
+        <button (click)="sendMessage()" class="chat-send-button">
+          {{  editingMessage ? "Bearbeiten" : "Senden" }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+

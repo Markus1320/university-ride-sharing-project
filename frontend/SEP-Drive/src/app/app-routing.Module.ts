@@ -5,6 +5,7 @@ import {UserprofilesComponent} from "./component/userprofiles/userprofiles.compo
 import {NgModule} from "@angular/core";
 import {UserprofileComponent} from "./component/userprofile/userprofile.component";
 import {RideRequestComponent} from "./component/ride-request/ride-request.component";
+import {ChatComponent} from "./component/chat/chat.component";
 import {RideRequestSelectionComponent} from "./component/ride-request-selection/ride-request-selection.component";
 import { RideProgressComponent } from "./component/ride-progress/ride-progress.component";
 
@@ -13,7 +14,8 @@ export const routes: Routes = [
   {path: 'registration', component: RegistrationComponent},
   {path: 'ride-request', component: RideRequestComponent},
   {path: 'user-profiles', component: UserprofilesComponent},
-  {path: 'userprofile/:id', component: UserprofileComponent}
+  {path: 'userprofile/:id', component: UserprofileComponent},
+  {path: 'chat', component: ChatComponent},
 ];
 
 @NgModule({

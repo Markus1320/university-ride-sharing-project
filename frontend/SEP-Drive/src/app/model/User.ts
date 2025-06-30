@@ -25,6 +25,8 @@ export class User {
 
   public totalDistance : number = 0;
 
+  public chatPartners: string[] = ["Max", "Bob"];
+
   getName() : string {
     return this.firstName + " " + this.lastName;
   }
