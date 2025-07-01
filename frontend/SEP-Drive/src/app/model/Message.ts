@@ -1,7 +1,7 @@
 export interface Message {
-  senderId: number;
-  receiverId: number;
+  senderUsername: string;
+  receiverUsername: string;
   text: string;
   timestamp: Date;
-  status: 'sent' | 'read';
+  status: boolean;
 }
