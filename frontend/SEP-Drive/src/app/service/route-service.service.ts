@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import {map, Observable, of} from "rxjs";
-import {HttpClient, HttpHeaders, HttpParams} from "@angular/common/http";
-import {Address} from "../model/Address";
-import {Route} from "../model/Route";
-import {PointOfInterest} from "../model/PointOfInterest";
-import {getDistance} from "geolib";
+import { map, Observable, of } from "rxjs";
+import { HttpClient, HttpHeaders, HttpParams } from "@angular/common/http";
+import { Address } from "../model/Address";
+import { Route } from "../model/Route";
+import { PointOfInterest } from "../model/PointOfInterest";
+import { getDistance } from "geolib";
 import { backendUrl } from '../../environments/environment';
 import { getAuthenticationHeader } from './HeaderHelper';
 
@@ -13,15 +13,14 @@ import { getAuthenticationHeader } from './HeaderHelper';
 })
 export class RouteServiceService {
 
-  constructor(private http : HttpClient) { }
+  constructor(private http: HttpClient) { }
 
-  public getTestRoute() : Observable<any>
-  {
+  public getTestRoute(): Observable<any> {
     return this.http.get('assets/TestRoute.json');
   }
 
-  public getRoute(start : [number, number], end : [number, number]): Observable<Route>
-  {
+  //TODO Remove the hardcoded values
+  public getRoute(start: [number, number], end: [number, number], stops: [number, number][] = [[6.816943, 51.099027], [5, 51]]): Observable<Route> {
     const url = backendUrl + "/api/routing/getRoute";
 
     const username = sessionStorage.getItem("username");
@@ -29,15 +28,19 @@ export class RouteServiceService {
 
     const header = getAuthenticationHeader(username!, password!);
 
+    const coordinates: [number, number][] = [];
+    coordinates.push(start);
+    for (const coord of stops) {
+      coordinates.push(coord);
+    }
+    coordinates.push(end);
+
     const body = {
-      coordinates: [
-        start,
-        end
-      ]
+      coordinates: coordinates
     };
 
-    return this.http.post(url, body, { headers: header, responseType: 'json'})
-      .pipe(map((route : any) => {
+    return this.http.post(url, body, { headers: header, responseType: 'json' })
+      .pipe(map((route: any) => {
         route.features.push({
           type: 'Feature',
           geometry: {
@@ -45,6 +48,15 @@ export class RouteServiceService {
             coordinates: start,
           }
         });
+        for (const coord of stops) {
+          route.features.push({
+            type: 'Feature',
+            geometry: {
+              type: 'Point',
+              coordinates: coord,
+            }
+          });
+        }
         route.features.push({
           type: 'Feature',
           geometry: {
@@ -57,8 +69,7 @@ export class RouteServiceService {
       }));
   }
 
-  public getAddressCoordinates(address : Address): Observable<[number, number]>
-  {
+  public getAddressCoordinates(address: Address): Observable<[number, number]> {
     const url = backendUrl + "/api/routing/getAddressCoordinates";
 
     const username = sessionStorage.getItem("username");
@@ -68,16 +79,15 @@ export class RouteServiceService {
 
     let params = new HttpParams().set('text', address.toString());
 
-    return this.http.get(url, { headers: header, params }).pipe(map((json : any) => {
-      if(json.features.length == 0) {
+    return this.http.get(url, { headers: header, params }).pipe(map((json: any) => {
+      if (json.features.length == 0) {
         throw new Error("Adresse ist nicht gültig!");
       }
       return json.features[0].geometry.coordinates;
     }));
   }
 
-  public getPOIs() : Observable<PointOfInterest[]>
-  {
+  public getPOIs(): Observable<PointOfInterest[]> {
     const url = backendUrl + "/api/routing/getPOIs";
 
     const username = sessionStorage.getItem("username");
@@ -87,7 +97,7 @@ export class RouteServiceService {
 
     const body = {
       request: 'pois',
-      geometry:{
+      geometry: {
         geojson: {
           type: 'Point',
           coordinates: [7.011384, 51.462302]
@@ -102,12 +112,11 @@ export class RouteServiceService {
         text = text.replaceAll('NaN', '0');
         let value = JSON.parse(text);
 
-        if(value.features.length == 0) throw new Error("Kein POI wurde gefunden");
+        if (value.features.length == 0) throw new Error("Kein POI wurde gefunden");
 
-        let pois : PointOfInterest[] = [];
-        for(let feature of value.features)
-        {
-          if(!feature.properties.osm_tags) continue;
+        let pois: PointOfInterest[] = [];
+        for (let feature of value.features) {
+          if (!feature.properties.osm_tags) continue;
 
           let poi = new PointOfInterest();
           poi.coordinates = feature.geometry.coordinates;
@@ -120,7 +129,7 @@ export class RouteServiceService {
       }));
   }
 
-  getDefaultPOIs() : PointOfInterest[] {
+  getDefaultPOIs(): PointOfInterest[] {
     return [
       Object.assign(new PointOfInterest(), {
         name: "Essen Hbf",
@@ -133,8 +142,8 @@ export class RouteServiceService {
     ];
   }
 
-  getDistance(a : [number, number], b : [number, number]) : number {
-    const distance = getDistance({lon: a[0], lat: a[1]}, {lon: b[0], lat: b[1]});
+  getDistance(a: [number, number], b: [number, number]): number {
+    const distance = getDistance({ lon: a[0], lat: a[1] }, { lon: b[0], lat: b[1] });
     return distance / 1000;
   }
 }
