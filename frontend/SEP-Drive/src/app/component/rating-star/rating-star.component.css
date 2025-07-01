@@ -1,0 +1,10 @@
+.rating-container {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  justify-content: center;
+}
+
+.rating-star{
+  color: orange;
+}
