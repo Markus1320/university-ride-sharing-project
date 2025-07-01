@@ -14,7 +14,7 @@
       <tr class="offer-table-rows" *ngFor="let offer of offers"
           (click)="onOfferClicked(offer)" [class.selected]="currentSelectedOffer == offer">
         <td [textContent]="offer.driver.username"></td>
-        <td [textContent]="offer.driver.rating"></td>
+        <td><app-rating-star [rating]="offer.driver.rating"/></td>
         <td [textContent]="offer.driver.totalRides"></td>
         <td [textContent]="getDistanceString(offer.driver.totalDistance)"></td>
       </tr>

@@ -33,7 +33,7 @@
         <td [textContent]="getDateString(rideRequest.creationDate)"></td>
         <td [textContent]="getDistance(rideRequest)"></td>
         <td [textContent]="rideRequest.user.firstName + ' ' + rideRequest.user.lastName"></td>
-        <td [textContent]="rideRequest.user.rating"></td>
+        <td> <app-rating-star [rating]="rideRequest.user.rating"/></td>
         <td [textContent]="rideRequest.carClass"></td>
       </tr>
     </table>

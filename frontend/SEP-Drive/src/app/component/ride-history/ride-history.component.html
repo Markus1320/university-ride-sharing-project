@@ -31,7 +31,7 @@
         <td>{{drive.bewertungKunde>0 ? (drive.bewertungKunde + "/5") : "-"}}</td>
         <td *ngIf="!driver">{{ drive.fahrerName }}</td>
         <td *ngIf="!driver">{{ drive.benutzerNameFahrer }}</td>
-        <td>{{drive.bewertungFahrer>0 ? (drive.bewertungFahrer + "/5"): "-"}}</td>
+        <td><app-rating-star [rating]="drive.bewertungFahrer"/></td>
       </tr>
       </tbody>
     </table>

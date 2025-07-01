@@ -28,6 +28,7 @@ import {RideRequestOffersComponent} from "./component/ride-request-offers/ride-r
 import { RideProgressComponent } from './component/ride-progress/ride-progress.component';
 import {NotificationServiceService} from "./service/notification-service.service";
 import {ChatComponent} from "./component/chat/chat.component";
+import {RatingStarComponent} from "./component/rating-star/rating-star.component";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -47,7 +48,8 @@ import {ChatComponent} from "./component/chat/chat.component";
     RatingComponent,
     RideHistoryComponent,
     RideRequestOffersComponent,
-    ChatComponent
+    ChatComponent,
+    RatingStarComponent
   ],
   bootstrap: [AppComponent],
   imports: [AppRoutingModule, BrowserModule,
