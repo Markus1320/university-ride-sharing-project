@@ -16,7 +16,7 @@ import java.util.Optional;
 @Controller
 public class MessageController {
 private final MessageService messageService;
-    private static final Logger logger = LoggerFactory.getLogger(MessageController.class);
+private static final Logger logger = LoggerFactory.getLogger(MessageController.class);
 private final UserService Userservice;
 private final SimpMessagingTemplate messagingTemplate;
 public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate) {
@@ -48,5 +48,39 @@ public MessageController(MessageService messageService,UserService Userservice, 
         }
     }
 
+
     }
+    @MessageMapping("/test")
+    public void sendtest (@Payload Message message, Principal principal ){
+        Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
+        if(senderOpt.isPresent()) {
+            try{
+                User sender=senderOpt.get();
+                String tosend=messageService.findUser(sender,message);
+                messagingTemplate.convertAndSendToUser(tosend,"/test",message);
+            }
+            catch(Exception e){
+            logger.error(e.getMessage());}
+        }
+
+    }
+
+    @MessageMapping("/chat/edited")
+    public void edited(@Payload Message messageedit, Principal principal) {
+    Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
+    if(senderOpt.isPresent()) {
+      try{
+          User sender=senderOpt.get();
+          messageService.editMessage(messageedit.getChatRoom().getId(),messageedit,sender);
+          String tosend=messageService.findUser(sender,messageedit);
+          messagingTemplate.convertAndSendToUser(tosend,"/chat/edited",messageedit);
+      }
+      catch(Exception e){
+          logger.error(e.getMessage());
+      }
+    }
+
+    }
+
+
 }
