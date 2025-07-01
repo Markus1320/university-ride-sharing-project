@@ -29,6 +29,7 @@ import { RideProgressComponent } from './component/ride-progress/ride-progress.c
 import {NotificationServiceService} from "./service/notification-service.service";
 import {ChatComponent} from "./component/chat/chat.component";
 import {RatingStarComponent} from "./component/rating-star/rating-star.component";
+import {NgxChartsModule} from "@swimlane/ngx-charts";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -53,7 +54,7 @@ import {RatingStarComponent} from "./component/rating-star/rating-star.component
   ],
   bootstrap: [AppComponent],
   imports: [AppRoutingModule, BrowserModule,
-    FormsModule, CommonModule],
+    FormsModule, CommonModule, NgxChartsModule],
   providers: [
     {provide: UserServiceService},
     {provide: RouteServiceService},

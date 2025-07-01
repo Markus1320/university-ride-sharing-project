@@ -23,7 +23,7 @@
     "@stomp/stompjs": "^7.1.1",
     "geolib": "^3.3.4",
     "leaflet": "^1.9.4",
-    "ngx-charts": "github:swimlane/ngx-charts",
+    "@swimlane/ngx-charts": "^22.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
