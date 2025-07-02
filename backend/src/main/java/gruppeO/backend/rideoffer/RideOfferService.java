@@ -1,5 +1,6 @@
 package gruppeO.backend.rideoffer;
 
+import gruppeO.backend.Chat.ChatRoomService;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import gruppeO.backend.RideRequest.RideRequestRepository;
 import gruppeO.backend.benutzerverwaltung.UserService;
@@ -18,12 +19,14 @@ public class RideOfferService {
     private final RideRequestRepository rideRequestRepository;
     private final UserService userService;
     private final SimpMessagingTemplate simpMessagingTemplate;
+    private final ChatRoomService chatRoomService;
 
-    public RideOfferService(RideOfferRepository offerRepository, RideRequestRepository rideRequestRepository, UserService userService, SimpMessagingTemplate simpMessagingTemplate) {
+    public RideOfferService(RideOfferRepository offerRepository, RideRequestRepository rideRequestRepository, UserService userService, SimpMessagingTemplate simpMessagingTemplate,ChatRoomService chatRoomService) {
         this.offerRepository = offerRepository;
         this.rideRequestRepository = rideRequestRepository;
         this.userService = userService;
         this.simpMessagingTemplate = simpMessagingTemplate;
+        this.chatRoomService = chatRoomService;
     }
 
     // Angebot erstellen
@@ -35,7 +38,9 @@ public class RideOfferService {
         RideOffer offer = new RideOffer(fahrerRQ, rideRequest, OfferStatus.PENDING);
         offer = offerRepository.save(offer);
         // Sendet notification an Kunden
-        simpMessagingTemplate.convertAndSendToUser(rideRequest.getKundeRQ().getUsername(), "/topic/notifications", "NEW-RIDE-OFFER"); 
+        simpMessagingTemplate.convertAndSendToUser(rideRequest.getKundeRQ().getUsername(), "/topic/notifications", "NEW-RIDE-OFFER");
+        //Chat erstellen
+        this.chatRoomService.createChatRoom(offer);
         return toDTO(offer);
     }
 
