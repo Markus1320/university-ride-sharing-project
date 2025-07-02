@@ -16,30 +16,37 @@ public class MessageService {
         this.messageRepository = messageRepository;
         this.chatRoomRepository = chatRoomRepository;
     }
- @Transactional
+
+    @Transactional
     public void sendMessage(long chatRoomId, Message message, User sender) {
         Optional<ChatRoom> chatRoom = chatRoomRepository.findById(chatRoomId);
-        if(chatRoom.isPresent()) {
-            Message messagesave =new Message();
+        if (chatRoom.isPresent()) {
+            Message messagesave = new Message();
             messagesave.setContent(message.getContent());
             messagesave.setChatRoom(chatRoom.get());
-            messagesave.setRead(false);
+            messagesave.setIsRead(true);
             messagesave.setSender(sender);
+            messagesave.setDate(message.getDate());
             messageRepository.save(messagesave);
-        }
-        else {
+        } else {
             throw new IllegalArgumentException("Es existiert kein ChatRoom");
         }
 
 
     }
+
+
 @Transactional
-    public void editMessage(long chatRoomId, Message message) {
+    public void editMessage(long chatRoomId, Message message, User sender) {
         Optional<ChatRoom> chatRoom = chatRoomRepository.findById(chatRoomId);
 
         if(chatRoom.isPresent()) {
            Optional<Message> messageedit =messageRepository.findById(message.getId());
            if(messageedit.isPresent()) {
+               if(!message.getSender().equals(sender)) {
+                   throw new IllegalArgumentException("Sie haben keine Berechtigung die Nachricht zu bearbeiten");
+               }
+
                if(!messageedit.get().isRead()) {
                    messageedit.get().setContent(message.getContent());
                    messageRepository.save(messageedit.get());
@@ -50,7 +57,7 @@ public class MessageService {
                }
            }
            else {
-               throw new IllegalArgumentException("Ihre Nachricht konnte nicht gefunden werden und kann nicht bearebitet werden");
+               throw new IllegalArgumentException("Ihre Nachricht konnte nicht gefunden werden und kann nicht bearbeitet werden");
            }
         }
         else {
@@ -58,7 +65,7 @@ public class MessageService {
         }
     }
     @Transactional
-    public void deleteMessage(long chatRoomId, Message message) {
+    public void deleteMessage(long chatRoomId, Message message,User sender) {
         Optional<ChatRoom> chatRoom = chatRoomRepository.findById(chatRoomId);
         if(chatRoom.isPresent()) {
             Optional<Message> messagedelete = messageRepository.findById(message.getId());
@@ -91,4 +98,8 @@ public class MessageService {
         }
         return sendto.getUsername();
     }
+
 }
+
+
+

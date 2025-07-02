@@ -1,5 +1,8 @@
 package gruppeO.backend.Chat;
 
+
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.rideoffer.RideOffer;
 import jakarta.persistence.*;
@@ -13,11 +16,12 @@ public class ChatRoom {
     private long id;
     @ManyToOne
     private User kunde;
-    @OneToOne
+    @ManyToOne
     private User fahrer;
-    @OneToOne
-    private RideOffer rideOffer;
+    //@OneToOne
+  //  private RideOffer rideOffer;
     @OneToMany(mappedBy="chatRoom",cascade = CascadeType.ALL,orphanRemoval = true)
+    @JsonManagedReference
     private List <Message> messages;
 
 
@@ -46,7 +50,7 @@ public class ChatRoom {
     public void setFahrer(User fahrer) {
         this.fahrer = fahrer;
     }
-
+/*
     public RideOffer getRideOffer() {
         return rideOffer;
     }
@@ -54,6 +58,8 @@ public class ChatRoom {
     public void setRideOffer(RideOffer rideOffer) {
         this.rideOffer = rideOffer;
     }
+
+ */
 
     public List<Message> getMessages() {
         return messages;

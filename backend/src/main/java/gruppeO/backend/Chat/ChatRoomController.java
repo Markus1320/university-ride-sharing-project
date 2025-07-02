@@ -2,6 +2,8 @@ package gruppeO.backend.Chat;
 
 
 import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserDTO;
+import gruppeO.backend.benutzerverwaltung.UserRepository;
 import gruppeO.backend.benutzerverwaltung.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,19 +22,25 @@ import java.util.Optional;
 public class ChatRoomController {
     private final ChatRoomService chatRoomService;
     private final UserService Userservice;
+    private final UserRepository userRepository;
+    private final UserService userService;
 
-    public ChatRoomController(ChatRoomService chatRoomService, UserService Userservice) {
+    public ChatRoomController(ChatRoomService chatRoomService, UserService Userservice, UserRepository userRepository, UserService userService) {
         this.chatRoomService = chatRoomService;
         this.Userservice = Userservice;
+        this.userRepository = userRepository;
+        this.userService = userService;
     }
 
     @GetMapping("/getAll")
     public ResponseEntity<Map<String, List<Message>>> findAll(Principal principal) {
         Optional<User> user = Userservice.getUserByUsername(principal.getName());
 
+
         if (user.isPresent()) {
+            UserDTO dto=userService.toDTO(user.get());
             try {
-                Map<String, List<Message>> AllMessages = chatRoomService.getAllMessages(user.get());
+                Map<String, List<Message>> AllMessages = chatRoomService.getAllMessages(dto);
                 return new ResponseEntity<>(AllMessages, HttpStatus.OK);
             } catch (Exception e) {
                 return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
@@ -41,5 +49,7 @@ public class ChatRoomController {
 
         return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
     }
+
+
 }
 

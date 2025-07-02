@@ -1,5 +1,7 @@
 package gruppeO.backend.Chat;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import gruppeO.backend.benutzerverwaltung.User;
 import jakarta.persistence.*;
 
@@ -12,10 +14,12 @@ public class Message {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String content;
-    private boolean read;
+
+    private boolean isRead=false;
     LocalDateTime date;
 
     @ManyToOne
+    @JsonBackReference
     private ChatRoom chatRoom;
 
     @ManyToOne
@@ -39,11 +43,11 @@ public class Message {
     }
 
     public boolean isRead() {
-        return read;
+        return isRead;
     }
 
-    public void setRead(boolean read) {
-        this.read = read;
+    public void setIsRead(boolean isRead) {
+        this.isRead = isRead;
     }
 
     public ChatRoom getChatRoom() {
@@ -64,5 +68,7 @@ public class Message {
     public LocalDateTime getDate() {
         return date;
     }
-    public void setDate(LocalDateTime date) {}
+    public void setDate(LocalDateTime date) {
+        this.date = date;
+    }
 }
