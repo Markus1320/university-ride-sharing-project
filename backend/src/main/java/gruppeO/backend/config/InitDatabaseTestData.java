@@ -26,12 +26,14 @@ public class InitDatabaseTestData {
     private final UserService userservice;
     private final RideRequestRepository rideRequestRepository;
     private final RideHistoryTestData rideHistoryTestData;
+    private final ChatRoomTest chatRoomTest;
 
-    public InitDatabaseTestData(PasswordEncoder passwordEncoder, UserService userservice, RideRequestRepository rideRequestRepository, RideHistoryTestData rideHistoryTestData) {
+    public InitDatabaseTestData(PasswordEncoder passwordEncoder, UserService userservice, RideRequestRepository rideRequestRepository, RideHistoryTestData rideHistoryTestData, ChatRoomTest chatRoomTest) {
         this.passwordEncoder = passwordEncoder;
         this.userservice = userservice;
         this.rideRequestRepository = rideRequestRepository;
         this.rideHistoryTestData = rideHistoryTestData;
+        this.chatRoomTest = chatRoomTest;
     }
 
     @Bean
@@ -280,6 +282,8 @@ public class InitDatabaseTestData {
 
                 userRepository.save(newUser);
             }
+
+            chatRoomTest.createTestData();
 
         };
 
