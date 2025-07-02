@@ -51,10 +51,6 @@ export class ChatComponent implements OnInit, OnDestroy {
     this.connect()
   }
 
-  selectChat(partner: string) {
-    this.selectedPartner = partner
-  }
-
   connect() {
     if(this.connected) return;
     const username = sessionStorage.getItem("username");
@@ -63,20 +59,24 @@ export class ChatComponent implements OnInit, OnDestroy {
 
     this.client = new Client({
       brokerURL: backendUrlWs + "/ws?" + credentials,
-      reconnectDelay: 0,
+      reconnectDelay: 5000,
       onConnect: () => {
-        console.log('[ChatService] Verbunden');
+        console.log('[ChatService] WebSocket Verbindung hergestellt');
         this.connected = true;
 
         this.client.subscribe('/test', this.onMessageReceived.bind(this));
       },
       onStompError: (frame) => {
-        console.error('[ChatService] Fehler:', frame.headers['message']);
+        console.error('[Chat] Websocket Verbindung fehlerhaft:', frame.headers['message']);
         console.error('Details:', frame.body);
       }
     });
 
     this.client.activate();
+  }
+
+  selectChat(partner: string) {
+    this.selectedPartner = partner
   }
 
   private onMessageReceived(frame: IMessage) {
@@ -116,7 +116,11 @@ export class ChatComponent implements OnInit, OnDestroy {
     );
   }
 
-  ngOnDestroy() {
-    this.client.deactivate()
-}
+  async ngOnDestroy() {
+    if (this.client && this.client.active) {
+      await this.client.deactivate();
+      this.connected = false;
+      console.log("[Chat] Websocket Verbindung geschlossen");
+    }
+  }
 }
