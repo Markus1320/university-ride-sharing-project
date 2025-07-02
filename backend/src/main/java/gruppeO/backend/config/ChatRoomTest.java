@@ -16,7 +16,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 @Component
 public class ChatRoomTest {
     private final UserRepository userRepository;
@@ -73,9 +72,12 @@ public class ChatRoomTest {
         System.out.println("Chat gesspeichert");
 
     }
-    // @PostConstruct
-    // public void init() {
-    //     createTestData();
-    // }
+    /*
+    @PostConstruct
+    public void init() {
+        createTestData();
+
+     */
+
 }
 
