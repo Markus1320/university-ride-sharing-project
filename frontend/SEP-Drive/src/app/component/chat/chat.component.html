@@ -19,11 +19,11 @@
         <h3 class="chat-partner-name">{{ selectedPartner }}</h3>
         <div
           *ngFor="let msg of messages[selectedPartner] || []"
-          [ngClass]="msg.senderUsername === user.username ? 'msg-outgoing' : 'msg-incoming'"
+          [ngClass]="msg.sender.username === user.username ? 'msg-outgoing' : 'msg-incoming'"
           class="chat-message"
         >
-          {{ msg.text }}
-          <div *ngIf="msg.senderUsername === user.username && !msg.status" class="msg-actions">
+          {{ msg.content }}
+          <div *ngIf="msg.sender.username === user.username && !msg.read" class="msg-actions">
             <button (click)="editMessage(msg)" class="msg-action">bearbeiten</button>
             <button (click)="deleteMessage(msg)" class="msg-action">löschen</button>
           </div>

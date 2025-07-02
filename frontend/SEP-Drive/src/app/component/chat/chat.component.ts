@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import {ChatService} from "../../service/chat-service.service";
-import {UserServiceService} from "../../service/user-service.service";
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import { ChatService } from "../../service/chat-service.service";
+import { UserServiceService } from "../../service/user-service.service";
 import { Client, IMessage } from "@stomp/stompjs";
 import { backendUrlWs } from "../../../environments/environment";
 import { Message } from "../../model/Message";
@@ -12,49 +12,10 @@ import { User } from "../../model/User";
   templateUrl: './chat.component.html',
   styleUrl: './chat.component.css'
 })
-export class ChatComponent implements OnInit {
+
+export class ChatComponent implements OnInit, OnDestroy {
   user : User = new User();
-  messages: { [chatPartner: string]: Message[] } = {
-    "Max": [
-      {
-        senderUsername: "Max",
-        receiverUsername: "Lisa",
-        text: 'Wer wohnt in der Ananas ganz tief im Meer',
-        timestamp: new Date('2024-01-01T10:00:00'),
-        status: true
-      },
-      {
-        senderUsername: "Max",
-        receiverUsername: "Lisa",
-        text: 'Spongebob!',
-        timestamp: new Date('2024-01-01T10:01:00'),
-        status: true
-      },
-      {
-        senderUsername: "Lisa",
-        receiverUsername: "Max",
-        text: 'Schwammkopf!',
-        timestamp: new Date('2024-01-01T10:01:00'),
-        status: false
-      },
-    ],
-    "Bob": [
-      {
-        senderUsername: "Bob",
-        receiverUsername: "Lisa",
-        text: 'Hello there!',
-        timestamp: new Date('2024-01-02T14:30:00'),
-        status: false
-      },
-      {
-        senderUsername: "Lisa",
-        receiverUsername: "Bob",
-        text: 'General Kenobi',
-        timestamp: new Date('2024-01-02T14:30:00'),
-        status: true
-      }
-    ]
-  };
+  messages: { [chatPartner: string]: Message[] } = {};
   chatPartners: string[] = [];
   selectedPartner: string | null = null;
 
@@ -81,13 +42,13 @@ export class ChatComponent implements OnInit {
     });
 
     this.chatService.getMessages(username, password).subscribe((value: any) => {
-      console.log(value)
+      console.log(value);
+      this.messages = value;
+      this.chatPartners = Object.keys(this.messages);
+      this.selectedPartner = this.chatPartners[0]
     });
 
-    this.chatPartners = Object.keys(this.messages);
-    this.selectedPartner = this.chatPartners[0]
-
-    //this.connect()
+    this.connect()
   }
 
   selectChat(partner: string) {
@@ -126,16 +87,16 @@ export class ChatComponent implements OnInit {
   sendMessage() {
     if(this.newMessage.length > 0){
       if(this.editingMessage) {
-        this.editingMessage.text = this.newMessage
+        this.editingMessage.content = this.newMessage
         this.editingMessage = null
       }
       else {
         const newMsg: Message = {
-          senderUsername: this.user.username,
-          receiverUsername: this.selectedPartner!,
-          text: this.newMessage,
-          timestamp: new Date(),
-          status: false
+          content: this.newMessage,
+          date: new Date(),
+          id: 10,
+          read: false,
+          sender: this.user
         }
         this.messages[this.selectedPartner!].push(newMsg);
         console.log(newMsg)
@@ -145,7 +106,7 @@ export class ChatComponent implements OnInit {
   }
 
   editMessage(msg: Message) {
-    this.newMessage = msg.text;
+    this.newMessage = msg.content;
     this.editingMessage = msg;
   }
 
@@ -154,4 +115,8 @@ export class ChatComponent implements OnInit {
       m => m !== msg
     );
   }
+
+  ngOnDestroy() {
+    this.client.deactivate()
+}
 }

@@ -1,7 +1,9 @@
+import {User} from "./User";
+
 export interface Message {
-  senderUsername: string;
-  receiverUsername: string;
-  text: string;
-  timestamp: Date;
-  status: boolean;
+  content: string
+  date: Date
+  id: number
+  read: boolean;
+  sender: User
 }
