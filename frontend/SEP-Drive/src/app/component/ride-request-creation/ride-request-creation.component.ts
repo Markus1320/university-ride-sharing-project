@@ -83,7 +83,7 @@ export class RideRequestCreationComponent implements OnInit{
       return;
     }
 
-    this.routeService.getRoute(this.rideRequest.start, this.rideRequest.end)
+    this.routeService.getRoute(this.rideRequest.start, this.rideRequest.end, [])
       .subscribe({
         next: (route) => {
           this.currentRoute = route;

@@ -29,6 +29,10 @@ public class RideRequest {
     private double endLat;
     private double endLng;
 
+    //Zwischenstopps
+    @JdbcTypeCode(SqlTypes.JSON)
+    private double[][] stops;
+
     private BigDecimal price;
 
     //Autoklasse
@@ -130,6 +134,14 @@ public class RideRequest {
 
     public void setEndLng(double endLng) {
         this.endLng = endLng;
+    }
+
+    public double[][] getStops() {
+        return stops;
+    }
+
+    public void setStops(double[][] stops) {
+        this.stops = stops;
     }
 
     public CarClass getCarClass() {

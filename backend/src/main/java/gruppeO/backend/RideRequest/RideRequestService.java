@@ -87,6 +87,7 @@ public class RideRequestService {
         newRideRequest.setStartLng(rideRequest.getStartDTO()[1]);
         newRideRequest.setEndLat(rideRequest.getEndDTO()[0]);
         newRideRequest.setEndLng(rideRequest.getEndDTO()[1]);
+        newRideRequest.setStops(rideRequest.getStops());
         newRideRequest.setCarClass(rideRequest.getCarClassDTO());
         newRideRequest.setStatus(RideRequestStatus.AKTIV);
         newRideRequest.setActive(true);
@@ -141,6 +142,7 @@ public class RideRequestService {
         rideRequest.setStartLng(routeCoords[0][0]);
         rideRequest.setEndLat(routeCoords[routeCoords.length - 1][1]);
         rideRequest.setEndLng(routeCoords[routeCoords.length - 1][0]);
+        rideRequest.setStops(routeInfo.getStops());
         rideRequest.setRouteCoords(routeCoords);
 
         rideRequest.setDistanceRQ(routeInfo.getDistance());
@@ -227,6 +229,7 @@ public void pay(RideRequest rideRequest) {
                      activeRideRequest.getCarClass(),user,
                             activeRideRequest.getStatus()
             );
+            activeRideRequestDTO.setStops(activeRideRequest.getStops());
             return activeRideRequestDTO;
         }
         return null;
@@ -280,6 +283,7 @@ public void pay(RideRequest rideRequest) {
                 dto.setCarClassDTO(ride.getCarClass());
                 dto.setStartDTO(new double[]{ride.getStartLng(), ride.getStartLat()});
                 dto.setEndDTO(new double[]{ride.getEndLng(), ride.getEndLat()});
+                dto.setStops(ride.getStops());
                 dto.setStatus(ride.getStatus());
                 dtos.add(dto);
             }

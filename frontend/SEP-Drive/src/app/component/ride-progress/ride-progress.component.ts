@@ -42,7 +42,7 @@ export class RideProgressComponent {
               console.log("ngOnInit - hasActive:", this.hasActive); //
               this.rideRequest = rideRequest;
               this.hasActive = true;
-              this.routeService.getRoute(this.rideRequest.start, this.rideRequest.end).subscribe((route) => {
+              this.routeService.getRoute(this.rideRequest.start, this.rideRequest.end, this.rideRequest.stops).subscribe((route) => {
                   console.log(route)
                   this.currentRoute = route.routeJSON;
                   }

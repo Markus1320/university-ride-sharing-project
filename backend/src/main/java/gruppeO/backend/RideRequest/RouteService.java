@@ -36,8 +36,7 @@ public class RouteService {
         // this.uriBuilder = uriBuilder;
     }
 
-    public String getRoute(RouteRequest coordinates, long userId) {
-        // RouteRequest routeRequest = new RouteRequest(new double[][] { start, end });
+    public RouteInfo getRoute(RouteRequest coordinates) {
 
         String response = restClient.post()
                 .uri("https://api.openrouteservice.org/v2/directions/driving-car/geojson")
@@ -47,11 +46,7 @@ public class RouteService {
                 .retrieve()
                 .body(String.class);
 
-        User user = userRepository.findById(userId).orElseThrow();
-        if (user.getRole() == Role.DRIVER) {
-            return response;
-        }
-
+        RouteInfo routeInfo = new RouteInfo();
         try {
 
             JsonNode jsonNode = objectMapper.readTree(response);
@@ -62,18 +57,17 @@ public class RouteService {
             double[][] routeCoords = objectMapper.convertValue(
                     jsonNode.path("features").path(0).path("geometry").path("coordinates"), double[][].class);
 
-            RouteInfo routeInfo = new RouteInfo();
             routeInfo.setDistance(distance);
             routeInfo.setDuration(duration);
             routeInfo.setRouteCoords(routeCoords);
+            routeInfo.setQueryCoords(coordinates.coordinates());
             routeInfo.setRouteGeoJson(response);
 
-            rideRequestService.createOrUpdateTemporaryRideRequest(routeInfo, userId);
         } catch (Exception e) {
             throw new RuntimeException("Couldn't parse json");
         }
 
-        return response;
+        return routeInfo ;
     }
 
     public String getPOIs(String request) {

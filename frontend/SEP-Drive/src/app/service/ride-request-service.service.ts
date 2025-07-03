@@ -80,6 +80,7 @@ export class RideRequestServiceService {
     rideRequest.isActive = rideRequestJSON.active;
     rideRequest.start = rideRequestJSON.startDTO;
     rideRequest.end = rideRequestJSON.endDTO;
+    rideRequest.stops = rideRequestJSON.stops;
 
     const carClassString = rideRequestJSON.carClassDTO.toString();
     rideRequest.carClass = carClassString == "SMALL" ?

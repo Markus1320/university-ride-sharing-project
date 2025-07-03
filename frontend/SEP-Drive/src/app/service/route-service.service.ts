@@ -19,8 +19,7 @@ export class RouteServiceService {
     return this.http.get('assets/TestRoute.json');
   }
 
-  //TODO Remove the hardcoded values
-  public getRoute(start: [number, number], end: [number, number], stops: [number, number][] = [[6.816943, 51.099027], [5, 51]]): Observable<Route> {
+  public getRoute(start: [number, number], end: [number, number], stops: [number, number][] = []): Observable<Route> {
     const url = backendUrl + "/api/routing/getRoute";
 
     const username = sessionStorage.getItem("username");

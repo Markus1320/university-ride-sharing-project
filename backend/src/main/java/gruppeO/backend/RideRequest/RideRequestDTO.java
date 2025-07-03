@@ -9,6 +9,8 @@ import java.time.LocalDateTime;
 public class RideRequestDTO {
     private double [] startDTO= new double[2];
     private double [] endDTO= new double[2];
+    private double[][] stops;
+
     private boolean active;
     private CarClass carClassDTO;
     private UserDTO userDTO;
@@ -38,6 +40,14 @@ public class RideRequestDTO {
 
     public void setEndDTO(double[] endDTO) {
         this.endDTO = endDTO;
+    }
+
+    public double[][] getStops() {
+        return stops;
+    }
+
+    public void setStops(double[][] stops) {
+        this.stops = stops;
     }
 
     public CarClass getCarClassDTO() {

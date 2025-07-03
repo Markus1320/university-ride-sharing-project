@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 import gruppeO.backend.RideRequest.RequestTemplates.RouteRequest;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
 import gruppeO.backend.benutzerverwaltung.UserService;
+import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.Role;
 
 @RestController
 @RequestMapping("/api/routing")
@@ -24,24 +26,37 @@ public class RouteController {
     private final RouteService routeService;
     private final UserRepository userRepository;
     private final RideRequestRepository rideRequestRepository;
+    private final RideRequestService rideRequestService;
 
-    public RouteController(RouteService routeService, UserRepository userRepository, RideRequestRepository rideRequestRepository) {
+    public RouteController(RouteService routeService, UserRepository userRepository,
+            RideRequestRepository rideRequestRepository, RideRequestService rideRequestService) {
         this.routeService = routeService;
         this.userRepository = userRepository;
         this.rideRequestRepository = rideRequestRepository;
+        this.rideRequestService = rideRequestService;
     }
 
     @PostMapping("/getRoute")
     ResponseEntity<String> getRoute(@RequestBody RouteRequest coordinates, Principal principal) {
-        
-        long userId = userRepository.findByUsername(principal.getName()).orElseThrow().getId();
-        Optional<RideRequest> activeRideRequest = rideRequestRepository.findByUserAndActive(userId);
+
+        User user = userRepository.findByUsername(principal.getName()).orElseThrow();
+        Optional<RideRequest> activeRideRequest = switch (user.getRole()) {
+            case Role.CUSTOMER -> rideRequestRepository.findByUserAndActive(user.getId());
+            case Role.DRIVER -> rideRequestRepository.findByUserAndActiveDriver(user.getId());
+        };
+
         if (activeRideRequest.isPresent()) {
             return ResponseEntity.ok(activeRideRequest.get().getRouteGeoJson());
         }
 
         try {
-            String response = routeService.getRoute(coordinates, userId);
+
+            RouteInfo routeInfo = routeService.getRoute(coordinates);
+            if (user.getRole() == Role.CUSTOMER) {
+                rideRequestService.createOrUpdateTemporaryRideRequest(routeInfo, user.getId());
+            }
+
+            String response = routeInfo.getRouteGeoJson();
             return ResponseEntity.ok(response);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
