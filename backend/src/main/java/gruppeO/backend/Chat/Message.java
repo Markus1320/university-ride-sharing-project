@@ -16,7 +16,7 @@ public class Message {
     private String content;
 
     private boolean isRead=false;
-    LocalDateTime date;
+   private LocalDateTime date;
 
     @ManyToOne
     @JsonBackReference

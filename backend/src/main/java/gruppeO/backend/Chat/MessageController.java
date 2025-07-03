@@ -26,13 +26,14 @@ public MessageController(MessageService messageService,UserService Userservice, 
 }
   @MessageMapping("/chat")
 
-    public void send (@Payload Message message, Principal principal ) {
+    public void send (@Payload MessageDTO message, Principal principal ) {
     Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
+    System.out.println("Ist im Controller");
     if(senderOpt.isPresent()) {
         try{
           User sender=senderOpt.get();
-          messageService.sendMessage(message.getChatRoom().getId(),message,sender);
-          String tosend=messageService.findUser(sender,message);
+          messageService.sendMessage(message);
+          String tosend=messageService.findUser(sender.getUsername(),message);
          /*if(sender.getRole()== Role.CUSTOMER){
               tosend=message.getChatRoom().getFahrer().getUsername();
           }else{
@@ -52,6 +53,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
 
 
     }
+    /*
     @MessageMapping("/test")
     public void sendtest (@Payload Message message, Principal principal ){
         Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
@@ -67,6 +69,8 @@ public MessageController(MessageService messageService,UserService Userservice, 
 
     }
 
+     */
+/*
  @MessageMapping("/chat/edit")
     public void edited(@Payload Message messageedit, Principal principal) {
     Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
@@ -101,6 +105,8 @@ public MessageController(MessageService messageService,UserService Userservice, 
         }
     }
     }
+
+ */
 
 
 
