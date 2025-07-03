@@ -43,38 +43,37 @@ public class ChatRoomService {
     }
 
 
+    /*
+    public List<ChatRoom> findChatRooms(User user) {
+            List<ChatRoom> chatRooms;
+         if(user.getRole()==Role.CUSTOMER){
+             chatRoomRepository.findAllByKunde_Id(user.getId());
+         }
+    }
 
+     */
+    public Map<String, List<Message>> getAllMessages(UserDTO user) {
 
-
-
-    public Map<String,List<Message>> getAllMessages(UserDTO user) {
-        List<Message> allmessages = new ArrayList<>();
         List<ChatRoom> chatRooms;
+
         if (user.getRole() == Role.DRIVER) {
             chatRooms = chatRoomRepository.findAllByFahrer_Id(user.getId());
         } else {
             chatRooms = chatRoomRepository.findAllByKunde_Id(user.getId());
         }
-        for (ChatRoom chatRoom : chatRooms) {
-            if (chatRoom.getMessages() != null) {
-                allmessages.addAll(chatRoom.getMessages());
-            }
 
-        }
         Map<String, List<Message>> map = new HashMap<>();
-        for (Message message : allmessages) {
+        for (ChatRoom chatRoom : chatRooms) {
             String key;
-            if(user.getRole() == Role.DRIVER) {
-                key=message.getChatRoom().getKunde().getUsername();
-
-            }else{
-                key=message.getChatRoom().getFahrer().getUsername();
+            if (user.getRole() == Role.DRIVER) {
+                key = chatRoom.getKunde().getUsername();
+            } else {
+                key = chatRoom.getFahrer().getUsername();
             }
-            map.computeIfAbsent(key, k -> new ArrayList<>()).add(message);
+            map.put(key, chatRoom.getMessages());
         }
-
         return map;
-
     }
 
 }
+

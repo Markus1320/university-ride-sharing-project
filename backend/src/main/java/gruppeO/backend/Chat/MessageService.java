@@ -35,56 +35,47 @@ public class MessageService {
 
     }
 
-
+//bearbeiten
 @Transactional
     public void editMessage(long chatRoomId, Message message, User sender) {
-        Optional<ChatRoom> chatRoom = chatRoomRepository.findById(chatRoomId);
+        ChatRoom chatRoom = chatRoomRepository.findById(chatRoomId).orElseThrow(() -> new IllegalArgumentException("Es existiert kein ChatRoom"));
+    if(chatRoom.getId() != message.getChatRoom().getId()) {
+        throw new IllegalArgumentException("Nachricht gehört nicht zum ChatRoom");
+    }
 
-        if(chatRoom.isPresent()) {
-           Optional<Message> messageedit =messageRepository.findById(message.getId());
-           if(messageedit.isPresent()) {
-               if(!message.getSender().equals(sender)) {
+           Message messageedit =messageRepository.findById(message.getId()).orElseThrow(() -> new IllegalArgumentException("Ihre Nachricht wurde nicht gefunden"));
+
+               if(!messageedit.getSender().equals(sender)) {
                    throw new IllegalArgumentException("Sie haben keine Berechtigung die Nachricht zu bearbeiten");
                }
 
-               if(!messageedit.get().isRead()) {
-                   messageedit.get().setContent(message.getContent());
-                   messageRepository.save(messageedit.get());
+               if(messageedit.isRead()) {
+                   throw new IllegalArgumentException("Ihre Nachricht wurde bereits gelesen");
 
                }
-               else {
-                  throw new IllegalArgumentException("Ihre Nachricht wurde bereits gelesen");
-               }
-           }
-           else {
-               throw new IllegalArgumentException("Ihre Nachricht konnte nicht gefunden werden und kann nicht bearbeitet werden");
-           }
-        }
-        else {
-            throw new IllegalArgumentException("Es existiert kein ChatRoom");
-        }
+               messageedit.setContent(message.getContent());
+               messageRepository.save(messageedit);
     }
+
+    //löschen
     @Transactional
     public void deleteMessage(long chatRoomId, Message message,User sender) {
-        Optional<ChatRoom> chatRoom = chatRoomRepository.findById(chatRoomId);
-        if(chatRoom.isPresent()) {
-            Optional<Message> messagedelete = messageRepository.findById(message.getId());
-
-            if(messagedelete.isPresent()) {
-                if(!messagedelete.get().isRead()){
-                this.messageRepository.deleteById(message.getId());
-
-            }
-            else {
-                throw new IllegalArgumentException("Ihre Nachricht wurde bereits gelesen und kann nicht gelöscht werden");
-            }
-
-            }
-            else throw new IllegalArgumentException("Ihre Nachricht konnte nicht gefunden werden");
+        //
+        ChatRoom chatRoom = chatRoomRepository.findById(chatRoomId).orElseThrow(() -> new IllegalArgumentException("Es existiert kein ChatRoom"));
+if(chatRoom.getId() != message.getChatRoom().getId()) {
+    throw new IllegalArgumentException("Nachricht gehört nicht zum ChatRoom");
+}
+            Message messagedelete = messageRepository.findById(message.getId()).orElseThrow(() -> new IllegalArgumentException("Ihre Nachricht konnte nicht gefunden werden"));
 
 
-        }
-        else throw new IllegalArgumentException("Es existiert kein ChatRoom");
+                if (!messagedelete.getSender().equals(sender)) {
+                    throw new IllegalArgumentException("Sie haben keine Berechtigung die Nachricht zu löschen");
+                }
+                if (messagedelete.isRead()) {
+                  throw new IllegalArgumentException("Ihre Nachricht wurde bereits gelesen");
+
+                }
+        this.messageRepository.deleteById(message.getId());
 
     }
 
