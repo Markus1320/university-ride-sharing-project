@@ -92,11 +92,12 @@ export class ChatComponent implements OnInit, OnDestroy {
       }
       else {
         const newMsg: Message = {
+          chatRoomid: Number(this.selectedPartner?.split(":")[1]),
           content: this.newMessage,
           date: new Date(),
           id: 10,
           read: false,
-          sender: this.user
+          sender: this.user.username
         }
         this.messages[this.selectedPartner!].push(newMsg);
         console.log(newMsg)

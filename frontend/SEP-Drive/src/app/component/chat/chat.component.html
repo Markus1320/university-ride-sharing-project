@@ -4,7 +4,7 @@
     <h3>Chat Selection</h3>
     <div *ngFor="let partner of chatPartners">
       <button class="chat-select-button" (click)="selectChat(partner)">
-        {{ partner }}
+        {{ partner.split(":")[0] }}
       </button>
     </div>
   </div>
@@ -16,14 +16,14 @@
 
       <!-- Nachrichtenbereich -->
       <div class="chat-messages">
-        <h3 class="chat-partner-name">{{ selectedPartner }}</h3>
+        <h3 class="chat-partner-name">{{ selectedPartner.split(":")[0] }}</h3>
         <div
           *ngFor="let msg of messages[selectedPartner] || []"
-          [ngClass]="msg.sender.username === user.username ? 'msg-outgoing' : 'msg-incoming'"
+          [ngClass]="msg.sender === user.username ? 'msg-outgoing' : 'msg-incoming'"
           class="chat-message"
         >
           {{ msg.content }}
-          <div *ngIf="msg.sender.username === user.username && !msg.read" class="msg-actions">
+          <div *ngIf="msg.sender === user.username && !msg.read" class="msg-actions">
             <button (click)="editMessage(msg)" class="msg-action">bearbeiten</button>
             <button (click)="deleteMessage(msg)" class="msg-action">löschen</button>
           </div>
