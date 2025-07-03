@@ -101,7 +101,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         }
         //this.messages[this.selectedPartner!].push(newMsg);
         this.client.publish({
-          destination: '/chat',
+          destination: '/app/chat',
           body: JSON.stringify(newMsg),
         })
         console.log(newMsg)
