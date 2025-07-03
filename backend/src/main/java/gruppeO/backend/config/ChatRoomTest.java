@@ -65,7 +65,7 @@ public class ChatRoomTest {
         message3.setChatRoom(chatRoom);
         messageRepository.save(message3);
 
-
+/*
         ChatRoom chatRoom2 = new ChatRoom();
         chatRoom2.setFahrer(bean);
         chatRoom2.setKunde(max);
@@ -84,6 +84,8 @@ public class ChatRoomTest {
         message5.setContent("Gerne, danke für die Bewertung");
         message5.setChatRoom(chatRoom2);
         messageRepository.save(message5);
+
+ */
 
 
 
