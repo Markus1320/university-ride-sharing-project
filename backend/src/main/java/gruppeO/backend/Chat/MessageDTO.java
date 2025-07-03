@@ -2,6 +2,8 @@ package gruppeO.backend.Chat;
 
 import gruppeO.backend.benutzerverwaltung.User;
 
+import java.time.LocalDateTime;
+
 public class MessageDTO {
     private long messageId;
     private String content;
@@ -9,6 +11,7 @@ public class MessageDTO {
     //private User KundeDTO;
     private String sender;
     private boolean read;
+    private LocalDateTime date;
 
 
     public long getMessageId() {
@@ -50,7 +53,15 @@ public class MessageDTO {
     public void setRead(boolean read) {
         this.read = read;
     }
-/*
+
+    public LocalDateTime getDate() {
+        return date;
+    }
+
+    public void setDate(LocalDateTime date) {
+        this.date = date;
+    }
+    /*
     public User getKundeDTO() {
         return KundeDTO;
     }

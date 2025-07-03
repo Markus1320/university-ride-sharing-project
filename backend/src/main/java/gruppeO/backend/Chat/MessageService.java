@@ -5,6 +5,7 @@ import gruppeO.backend.benutzerverwaltung.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service
@@ -26,7 +27,7 @@ public class MessageService {
             messagesave.setChatRoom(chatRoom.get());
             messagesave.setIsRead(false);
             messagesave.setSender(sender);
-            messagesave.setDate(message.getDate());
+            messagesave.setDate(LocalDateTime.now());
             messageRepository.save(messagesave);
         } else {
             throw new IllegalArgumentException("Es existiert kein ChatRoom");
