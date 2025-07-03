@@ -43,16 +43,24 @@ public class ChatRoomService {
     }
 
 
-    /*
-    public List<ChatRoom> findChatRooms(User user) {
-            List<ChatRoom> chatRooms;
-         if(user.getRole()==Role.CUSTOMER){
-             chatRoomRepository.findAllByKunde_Id(user.getId());
-         }
+    public List<MessageDTO> toMessageDTO(List<Message> messages) {
+        List<MessageDTO> messageDTOs = new ArrayList<>();
+        for (Message message : messages) {
+            MessageDTO messageDTO = new MessageDTO();
+            messageDTO.setContent(message.getContent());
+            messageDTO.setMessageId(message.getId());
+            //messageDTO.setFahrerDTO(message.getChatRoom().getFahrer());
+           // messageDTO.setKundeDTO(message.getChatRoom().getKunde());
+            messageDTO.setSender(message.getSender().getUsername());
+            messageDTO.setRead(message.isRead());
+            messageDTO.setChatRoomid(message.getChatRoom().getId());
+            messageDTOs.add(messageDTO);
+        }
+
+        return  messageDTOs;
     }
 
-     */
-    public Map<String, List<Message>> getAllMessages(UserDTO user) {
+    public Map<String, List<MessageDTO>> getAllMessages(UserDTO user) {
 
         List<ChatRoom> chatRooms;
 
@@ -62,7 +70,7 @@ public class ChatRoomService {
             chatRooms = chatRoomRepository.findAllByKunde_Id(user.getId());
         }
 
-        Map<String, List<Message>> map = new HashMap<>();
+        Map<String, List<MessageDTO>> map = new HashMap<>();
         for (ChatRoom chatRoom : chatRooms) {
             String key;
             if (user.getRole() == Role.DRIVER) {
@@ -70,7 +78,8 @@ public class ChatRoomService {
             } else {
                 key = chatRoom.getFahrer().getUsername();
             }
-            map.put(key, chatRoom.getMessages());
+            key+=":"+chatRoom.getId();
+            map.put(key,toMessageDTO(chatRoom.getMessages()));
         }
         return map;
     }

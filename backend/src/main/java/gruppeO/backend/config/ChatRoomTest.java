@@ -7,15 +7,10 @@ import gruppeO.backend.Chat.MessageRepository;
 import gruppeO.backend.benutzerverwaltung.User;
 
 import gruppeO.backend.benutzerverwaltung.UserRepository;
-import jakarta.annotation.PostConstruct;
+
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+
 @Component
 public class ChatRoomTest {
     private final UserRepository userRepository;
@@ -36,6 +31,7 @@ public class ChatRoomTest {
 
         User max = userRepository.findById(1).orElseThrow();
         User lisa= userRepository.findById(6).orElseThrow();
+        User bean=userRepository.findById(9).orElseThrow();
         ChatRoom chatRoom = new ChatRoom();
         chatRoom.setFahrer(lisa);
         chatRoom.setKunde(max);
@@ -69,15 +65,32 @@ public class ChatRoomTest {
         message3.setChatRoom(chatRoom);
         messageRepository.save(message3);
 
+
+        ChatRoom chatRoom2 = new ChatRoom();
+        chatRoom2.setFahrer(bean);
+        chatRoom2.setKunde(max);
+        chatRoomRepository.save(chatRoom2);
+
+        Message message4 = new Message();
+        message4.setSender(max);
+        message4.setIsRead(true);
+        message4.setContent("Danke für die tolle Fahrt");
+        message4.setChatRoom(chatRoom2);
+        messageRepository.save(message4);
+
+        Message message5 = new Message();
+        message5.setSender(bean);
+        message5.setIsRead(false);
+        message5.setContent("Gerne, danke für die Bewertung");
+        message5.setChatRoom(chatRoom2);
+        messageRepository.save(message5);
+
+
+
         System.out.println("Chat gesspeichert");
 
     }
-    /*
-    @PostConstruct
-    public void init() {
-        createTestData();
 
-     */
 
 }
 

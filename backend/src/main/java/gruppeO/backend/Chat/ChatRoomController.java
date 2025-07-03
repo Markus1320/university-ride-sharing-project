@@ -33,14 +33,14 @@ public class ChatRoomController {
     }
 
     @GetMapping("/getAll")
-    public ResponseEntity<Map<String, List<Message>>> findAll(Principal principal) {
+    public ResponseEntity<Map<String, List<MessageDTO>>> findAll(Principal principal) {
         Optional<User> user = Userservice.getUserByUsername(principal.getName());
 
 
         if (user.isPresent()) {
             UserDTO dto=userService.toDTO(user.get());
             try {
-                Map<String, List<Message>> AllMessages = chatRoomService.getAllMessages(dto);
+                Map<String, List<MessageDTO>> AllMessages = chatRoomService.getAllMessages(dto);
                 return new ResponseEntity<>(AllMessages, HttpStatus.OK);
             } catch (Exception e) {
                 return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);

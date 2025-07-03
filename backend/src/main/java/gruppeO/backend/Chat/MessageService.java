@@ -24,7 +24,7 @@ public class MessageService {
             Message messagesave = new Message();
             messagesave.setContent(message.getContent());
             messagesave.setChatRoom(chatRoom.get());
-            messagesave.setIsRead(true);
+            messagesave.setIsRead(false);
             messagesave.setSender(sender);
             messagesave.setDate(message.getDate());
             messageRepository.save(messagesave);
