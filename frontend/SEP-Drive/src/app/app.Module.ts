@@ -32,6 +32,7 @@ import {RatingStarComponent} from "./component/rating-star/rating-star.component
 import {NgxChartsModule} from "@swimlane/ngx-charts";
 import {DriverLeaderboardComponent} from "./component/driver-leaderboard/driver-leaderboard.component";
 import {StatisticsComponent} from "./component/statistics/statistics.component";
+import {StatisticsServiceService} from "./service/statistics-service.service";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -65,6 +66,7 @@ import {StatisticsComponent} from "./component/statistics/statistics.component";
     {provide: RideRequestServiceService},
     {provide: RideOfferServiceService},
     {provide: NotificationServiceService},
+    {provide: StatisticsServiceService},
     provideHttpClient(withInterceptorsFromDi())
   ]})
 export class AppModule {
