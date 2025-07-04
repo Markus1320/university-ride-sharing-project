@@ -1,5 +1,6 @@
 .sim-toolbar{
   /* position: absolute; */
+  position: fixed; /* Ignores parent/sibling margins */
   display: flex;
   flex-direction: row;
   /* flex-grow: 1; */
@@ -7,13 +8,21 @@
   justify-content: center;
   gap: 1em;
   /* background: #d3d3d3; */
-  opacity: 0.9;
+  background: white;
+  /* background-color: var(--app-blue); */
+  /* opacity: 0.9; */
   border-radius: 10px;
-  /* padding: 0.5%; */
+  padding: 0.5%;
   padding-left: 1%;
   padding-right: 1%;
 
-  /* z-index:1000; */
+  z-index:1000;
+
+  bottom: 20px; /* Adjust this value as needed */
+  left: 50%;
+  transform: translateX(-50%);
+
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   }
 
 .background {

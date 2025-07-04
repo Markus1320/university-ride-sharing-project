@@ -51,7 +51,7 @@ public class AuthService {
         user.setOtpVerified(false);
         userRepository.save(user);
 
-        emailService.sendOtpEmail(user.getEmail(), otp);
+        // emailService.sendOtpEmail(user.getEmail(), otp);
         //User wird nach dem login übergeben
         return ResponseEntity.ok(userService.toDTO(user));
     }

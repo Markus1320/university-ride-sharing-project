@@ -27,6 +27,7 @@ export class RouteServiceService {
 
     const header = getAuthenticationHeader(username!, password!);
 
+    if (stops == null) stops = [];
     const coordinates: [number, number][] = [];
     coordinates.push(start);
     for (const coord of stops) {
