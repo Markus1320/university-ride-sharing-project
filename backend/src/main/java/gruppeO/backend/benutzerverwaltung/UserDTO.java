@@ -22,7 +22,7 @@ public class UserDTO {
     private CarClass carClass;
     private BigDecimal balance;
     private double distanceDriver;
-
+    private long totalDriveTime;
 
 
     //Leerer Konstruktor für toDTO Methode
@@ -147,5 +147,13 @@ public class UserDTO {
 
     public void setDistanceDriver(double distanceDriver) {
         this.distanceDriver = distanceDriver;
+    }
+
+    public long getTotalDriveTime() {
+        return totalDriveTime;
+    }
+
+    public void setTotalDriveTime(long totalDriveTime) {
+        this.totalDriveTime = totalDriveTime;
     }
 }

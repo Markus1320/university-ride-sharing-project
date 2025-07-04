@@ -38,6 +38,7 @@ public class User {
     private CarClass carClass;
     private double totalRatings;
     private double distanceDriver;
+    private long totalDriveTime;
     // Als Base64 encodiert
     @Lob
     private String profilePictureFile;
@@ -180,7 +181,16 @@ public class User {
     public CarClass getCarClass() { return carClass; }
 
     public void setCarClass(CarClass carClass) { this.carClass = carClass; }
-    
+
+
+    public long getTotalDriveTime() {
+        return totalDriveTime;
+    }
+
+    public void setTotalDriveTime(long totalDriveTime) {
+        this.totalDriveTime = totalDriveTime;
+    }
+
     public LocalDateTime getLastVerificationDate() {
         return lastVerificationDate;
     }
@@ -216,3 +226,4 @@ public class User {
         this.distanceDriver = distanceDriver;
     }
 }
+

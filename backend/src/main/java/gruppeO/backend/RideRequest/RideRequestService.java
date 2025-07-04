@@ -39,7 +39,9 @@ public class RideRequestService {
         this.calculateRating = calculateRating;
         this.simpMessagingTemplate = simpMessagingTemplate;
     }
-
+    public void saveUser(User user) {
+        userRepository.save(user);
+    }
     public void createRideRequest(RideRequestDTO rideRequest, User user) {
 
         //Methodenaufruf der die Eingaben überprüft

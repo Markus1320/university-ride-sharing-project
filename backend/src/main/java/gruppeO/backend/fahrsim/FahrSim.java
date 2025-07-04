@@ -1,16 +1,23 @@
 package gruppeO.backend.fahrsim;
 
+import gruppeO.backend.RideRequest.RideRequestRepository;
+import gruppeO.backend.benutzerverwaltung.User;
+import gruppeO.backend.benutzerverwaltung.UserRepository;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestService;
 import gruppeO.backend.RideRequest.RideRequestStatus;
 
+
+
 public class FahrSim extends Thread {
+
 
 	private final SimpMessagingTemplate simpMessagingTemplate;
 	private final RideRequestService rideRequestService;
 
+	private long totalSimulatedTime = 0;
 	private RideRequest rideRequest;
 	private double[][] routeCoords;
 	private String customerName;
@@ -34,6 +41,7 @@ public class FahrSim extends Thread {
 		this.routeCoords = rideRequest.getRouteCoords();
 		this.rideRequestService = rideRequestService;
 
+
 		initializeMinMaxSpeed();
 	}
 
@@ -51,6 +59,7 @@ public class FahrSim extends Thread {
 
 			sendToUsers("UPDATE:" + coord[0] + ":" + coord[1]);
 			_sleep(simSpeed);
+			totalSimulatedTime += simSpeed;
 		}
 
 		finishRide();
@@ -119,6 +128,13 @@ public class FahrSim extends Thread {
 		rideRequest.setStatus(RideRequestStatus.BEENDET);
 		rideRequestService.endDrive(rideRequest);
 		rideRequestService.pay(rideRequest);
+
+		User fahrer = rideRequest.getFahrerRQ();
+		long bisherigeZeit = fahrer.getTotalDriveTime();
+		long neueZeit = bisherigeZeit + (totalSimulatedTime / 1000 / 60); // Umrechnung ms in Minuten
+		fahrer.setTotalDriveTime(neueZeit);
+		rideRequestService.saveUser(fahrer);
+
 		sendToUsers("FINISHED:" + rideRequest.getId()); 
 		FahrSimContainer.rideIdToFahrSimMap.remove(rideRequest.getId());
 	}
