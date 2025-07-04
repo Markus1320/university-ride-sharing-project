@@ -47,7 +47,6 @@ export class ChatComponent implements OnInit, OnDestroy {
       this.messages = value;
       this.chatPartners = Object.keys(this.messages);
       this.selectedPartner = this.chatPartners[0]
-      this.readMessages()
     });
 
     this.connect()
@@ -65,6 +64,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       onConnect: () => {
         console.log('[Chat] WebSocket Verbindung hergestellt');
         this.connected = true;
+        // this.readMessages()
         // Neue Nachrichten erhalten
         this.client.subscribe('/user/topic/chat', message => {
           console.log("Nachricht erhalten:")
@@ -98,9 +98,12 @@ export class ChatComponent implements OnInit, OnDestroy {
         this.client.subscribe('/user/topic/read', message => {
           console.log("Nachricht gelesen in Chatroom:")
           console.log(message.body);
-          const key = message.body
-          for (const message of this.messages[key]) {
-            if(message.sender.toLowerCase() == key.split(":")[0].toLowerCase())
+          const x = message.body
+          const match = this.chatPartners.find(entry => {
+            return entry.split(":")[1] === message.body.split(":")[1];
+          });
+          for (const message of this.messages[match!]) {
+            if(message.sender.toLowerCase() == x.split(":")[0].toLowerCase())
             message.read = true;
           }
         });
@@ -131,7 +134,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       // Neue Nachricht senden
       else {
         const newMsg: Message = {
-          chatRoomid: Number(this.selectedPartner?.split(":")[1]),
+          chatRoomid: Number(this.selectedPartner!.split(":")[1]),
           content: this.newMessage,
           date: new Date(),
           messageId: 0,
@@ -167,10 +170,10 @@ export class ChatComponent implements OnInit, OnDestroy {
   readMessages() {
     console.log("Nachrichten lesen in:")
     console.log(this.selectedPartner)
-    const chatroomid = Number(this.selectedPartner!.split(":")[1])
+    const chatRoomid = Number(this.selectedPartner!.split(":")[1])
     this.client.publish({
       destination: '/app/chat/read',
-      body: JSON.stringify(chatroomid),
+      body: JSON.stringify(chatRoomid),
     })
   }
 
