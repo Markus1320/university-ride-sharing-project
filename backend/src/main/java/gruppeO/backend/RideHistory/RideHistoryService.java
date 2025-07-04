@@ -55,6 +55,7 @@ public void saveMethod(RideRequest rideRequest) {
   User fahrer=rideRequest.getFahrerRQ();
   fahrer.setTotalRides(fahrer.getTotalRides() + 1);
   fahrer.setDistanceDriver(fahrer.getDistanceDriver() +rideRequest.getDistanceRQ());
+  fahrer.setTotalDriveTime(fahrer.getTotalDriveTime() + Math.round(rideRequest.getDurationRQ()));
  //speichern der neuen Anzahl der Gesamtfahrten+gefahrene Distanz Fahrer
   userRepository.save(kunde);
   userRepository.save(fahrer);

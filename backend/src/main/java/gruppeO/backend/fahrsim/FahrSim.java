@@ -128,13 +128,6 @@ public class FahrSim extends Thread {
 		rideRequest.setStatus(RideRequestStatus.BEENDET);
 		rideRequestService.endDrive(rideRequest);
 		rideRequestService.pay(rideRequest);
-
-		User fahrer = rideRequest.getFahrerRQ();
-		long bisherigeZeit = fahrer.getTotalDriveTime();
-		long neueZeit = bisherigeZeit + (totalSimulatedTime / 1000 / 60); // Umrechnung ms in Minuten
-		fahrer.setTotalDriveTime(neueZeit);
-		rideRequestService.saveUser(fahrer);
-
 		sendToUsers("FINISHED:" + rideRequest.getId()); 
 		FahrSimContainer.rideIdToFahrSimMap.remove(rideRequest.getId());
 	}
