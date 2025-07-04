@@ -72,8 +72,9 @@ export class ChatComponent implements OnInit, OnDestroy {
           const msg: Message = JSON.parse(message.body);
           const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
           this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
-          this.readMessages()
-
+          if(msg.receiver.toLowerCase() == this.user.username.toLowerCase()) {
+            this.readMessages()
+          }
         });
         // Zu bearbeitende Nachrichten erhalten
         this.client.subscribe('/user/topic/chat/edited', message => {
@@ -99,12 +100,9 @@ export class ChatComponent implements OnInit, OnDestroy {
         this.client.subscribe('/user/topic/read', message => {
           console.log("Nachricht gelesen in Chatroom:")
           console.log(message.body);
-          const key = this.chatPartners.find(entry => {
-            const parts = entry.split(":");
-            const id = parseInt(parts[1], 10);
-            return id === Number(message.body);
-          });
-          for (const message of this.messages[key!]) {
+          const key = message.body
+          for (const message of this.messages[key]) {
+            if(message.sender.toLowerCase() == key.split(":")[0].toLowerCase())
             message.read = true;
           }
         });
@@ -171,10 +169,9 @@ export class ChatComponent implements OnInit, OnDestroy {
   readMessages() {
     console.log("Nachrichten lesen in:")
     console.log(this.selectedPartner)
-    const chatRoomid = Number(this.selectedPartner!.split(":")[1])
     this.client.publish({
       destination: '/app/chat/read',
-      body: JSON.stringify(chatRoomid),
+      body: JSON.stringify(this.selectedPartner!),
     })
   }
 
