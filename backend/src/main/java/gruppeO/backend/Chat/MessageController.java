@@ -19,10 +19,12 @@ private final MessageService messageService;
 private static final Logger logger = LoggerFactory.getLogger(MessageController.class);
 private final UserService Userservice;
 private final SimpMessagingTemplate messagingTemplate;
-public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate) {
+private final ChatRoomService chatRoomService;
+public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate, ChatRoomService chatRoomService) {
     this.messageService = messageService;
     this.Userservice = Userservice;
     this.messagingTemplate = messagingTemplate;
+    this.chatRoomService = chatRoomService;
 }
   @MessageMapping("/chat")
 
@@ -32,7 +34,8 @@ public MessageController(MessageService messageService,UserService Userservice, 
     if(senderOpt.isPresent()) {
         try{
           User sender=senderOpt.get();
-          messageService.sendMessage(message);
+        MessageDTO  messageTosend=messageService.sendMessage(message);
+
           String tosend=messageService.findUser(sender.getUsername(),message);
          /*if(sender.getRole()== Role.CUSTOMER){
               tosend=message.getChatRoom().getFahrer().getUsername();
@@ -43,9 +46,10 @@ public MessageController(MessageService messageService,UserService Userservice, 
           */
 
             System.out.println("Username:"+tosend);
-          messagingTemplate.convertAndSendToUser(tosend,"/topic/chat",message);
+          messagingTemplate.convertAndSendToUser(tosend,"/topic/chat",messageTosend);
           System.out.println("Message sent");
-          messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat",message);
+          messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat",messageTosend);
+          System.out.println("Message sent");
         }
         catch(Exception e){
             logger.error(e.getMessage());
@@ -80,7 +84,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
           User sender=senderOpt.get();
           messageService.editMessage(messageedit);
           String tosend=messageService.findUser(sender.getUsername(),messageedit);
-          messagingTemplate.convertAndSendToUser(sender.getUsername(),"/chat/edited",messageedit);
+          messagingTemplate.convertAndSendToUser(sender.getUsername(),"topic/chat/edited",messageedit);
           messagingTemplate.convertAndSendToUser(tosend,"/topic/chat/edited",messageedit);
       }
       catch(Exception e){
@@ -92,14 +96,17 @@ public MessageController(MessageService messageService,UserService Userservice, 
 
     @MessageMapping("/chat/delete")
     public void delete(@Payload MessageDTO messagedelete, Principal principal) {
+     System.out.println("Ist im Controller:löschen");
     Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
     if(senderOpt.isPresent()) {
         try {
+            System.out.println("wird gelöscht....");
             User sender = senderOpt.get();
             messageService.deleteMessage(messagedelete);
             String tosend = messageService.findUser(sender.getUsername(), messagedelete);
-            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/chat/deleted",messagedelete);
+            messagingTemplate.convertAndSendToUser(sender.getUsername(),"topic/chat/deleted",messagedelete);
             messagingTemplate.convertAndSendToUser(tosend, "/topic/chat/deleted", messagedelete);
+            System.out.println("Message deleted");
         }
         catch(Exception e){
             logger.error(e.getMessage());

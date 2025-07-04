@@ -42,8 +42,19 @@ public class ChatRoomService {
         throw new IllegalArgumentException("Sie können keine Nachrichten senden, weil keine Anfrage besteht");
     }
 
+    public MessageDTO toMessageDTO(Message message) {
+        MessageDTO messageDTO = new MessageDTO();
+        messageDTO.setMessageId(message.getId());
+        messageDTO.setContent(message.getContent());
+        messageDTO.setSender(message.getSender().getUsername());
+        messageDTO.setReceiver(message.getReceiver().getUsername());
+        messageDTO.setDate(message.getDate());
+        messageDTO.setRead(message.isRead());
+        return messageDTO;
+    }
 
-    public List<MessageDTO> toMessageDTO(List<Message> messages) {
+
+    public List<MessageDTO> toMessageDTOList(List<Message> messages) {
         List<MessageDTO> messageDTOs = new ArrayList<>();
         for (Message message : messages) {
             MessageDTO messageDTO = new MessageDTO();
@@ -81,7 +92,7 @@ public class ChatRoomService {
                 key = chatRoom.getFahrer().getUsername();
             }
             key+=":"+chatRoom.getId();
-            map.put(key,toMessageDTO(chatRoom.getMessages()));
+            map.put(key,toMessageDTOList(chatRoom.getMessages()));
         }
         return map;
     }

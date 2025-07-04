@@ -14,15 +14,17 @@ public class MessageService {
     private final MessageRepository messageRepository;
     private final ChatRoomRepository chatRoomRepository;
     private final UserRepository userRepository;
+    private final ChatRoomService chatRoomService;
 
-    public MessageService(MessageRepository messageRepository, ChatRoomRepository chatRoomRepository, UserRepository userRepository) {
+    public MessageService(MessageRepository messageRepository, ChatRoomRepository chatRoomRepository, UserRepository userRepository, ChatRoomService chatRoomService) {
         this.messageRepository = messageRepository;
         this.chatRoomRepository = chatRoomRepository;
         this.userRepository = userRepository;
+        this.chatRoomService = chatRoomService;
     }
 
     @Transactional
-    public void sendMessage(MessageDTO message){
+    public MessageDTO sendMessage(MessageDTO message){
         Optional<ChatRoom> chatRoom = chatRoomRepository.findById(message.getChatRoomid());
        Optional<User>  sender= userRepository.findByUsername(message.getSender());
        Optional<User>  receiver= userRepository.findByUsername(message.getReceiver());
@@ -36,6 +38,7 @@ public class MessageService {
             messagesave.setDate(LocalDateTime.now());
             messagesave.setReceiver(receiver.get());
             messageRepository.save(messagesave);
+            return chatRoomService.toMessageDTO(messagesave);
         } else {
             throw new IllegalArgumentException("Es existiert kein ChatRoom");
         }
