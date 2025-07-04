@@ -34,22 +34,22 @@ public class ScheduledDevTests {
         this.userRepository = userRepository;
     }
 
-    @Scheduled(initialDelay = 1 * 60 * 1000)
+    @Scheduled(initialDelay = 1000)
     public void sendToAnna() {
-        // LocalDateTime timestamp = LocalDateTime.now();
-        // simpMessagingTemplate.convertAndSendToUser("Anna", "/topic/listen", "Anna: "
-        // + timestamp.toString());
+        LocalDateTime timestamp = LocalDateTime.now();
+        simpMessagingTemplate.convertAndSendToUser("Max", "/topic/chat", "hi Markus: "
+        + timestamp.toString());
         // simpMessagingTemplate.convertAndSendToUser("Max", "/topic/listen", "Max: " +
         // timestamp.toString());
 
-        User lisa = userRepository.findByUsername("Lisa").orElseThrow();
-        Optional<RideRequest> rideRequest = rideRequestRepository.findByUserId(3);
-        if (rideRequest.isPresent() && rideRequest.get().isActive()) {
-            rideRequest.get().setFahrerRQ(lisa);
-            rideRequest.get().setStatus(RideRequestStatus.ANGENOMMEN);
-            rideRequestRepository.save(rideRequest.get());
-            System.out.println("Lisa zu Jacks Fahranfrage als Fahrer hinzugefügt");
-        }
+        // User lisa = userRepository.findByUsername("Lisa").orElseThrow();
+        // Optional<RideRequest> rideRequest = rideRequestRepository.findByUserId(3);
+        // if (rideRequest.isPresent() && rideRequest.get().isActive()) {
+        //     rideRequest.get().setFahrerRQ(lisa);
+        //     rideRequest.get().setStatus(RideRequestStatus.ANGENOMMEN);
+        //     rideRequestRepository.save(rideRequest.get());
+        //     System.out.println("Lisa zu Jacks Fahranfrage als Fahrer hinzugefügt");
+        // }
 
         // // 51.455643, 7.011555, 50.937531, 6.960279
         // // 51.458296, 7.016224, 50.937682, 6.956738,
