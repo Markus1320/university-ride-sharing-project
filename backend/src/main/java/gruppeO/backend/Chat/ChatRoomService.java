@@ -45,6 +45,7 @@ public class ChatRoomService {
     public MessageDTO toMessageDTO(Message message) {
         MessageDTO messageDTO = new MessageDTO();
         messageDTO.setMessageId(message.getId());
+        messageDTO.setChatRoomid(message.getChatRoom().getId());
         messageDTO.setContent(message.getContent());
         messageDTO.setSender(message.getSender().getUsername());
         messageDTO.setReceiver(message.getReceiver().getUsername());
