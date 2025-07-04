@@ -70,6 +70,7 @@ export class ChatComponent implements OnInit, OnDestroy {
           console.log(message.body);
           const msg: Message = JSON.parse(message.body);
           const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
+          console.log(chatPartner)
           this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
         });
         // Zu löschende Nachrichten erhalten
@@ -79,7 +80,7 @@ export class ChatComponent implements OnInit, OnDestroy {
           const msg: Message = JSON.parse(message.body);
           const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
           this.messages[chatPartner + ":" + msg.chatRoomid] = this.messages[msg.receiver + ":" + msg.chatRoomid].filter(
-            m => m !== msg
+            m => m.messageId !== msg.messageId
           );
         });
       },
@@ -103,7 +104,7 @@ export class ChatComponent implements OnInit, OnDestroy {
           chatRoomid: Number(this.selectedPartner?.split(":")[1]),
           content: this.newMessage,
           date: new Date(),
-          id: 0,
+          messageId: 0,
           read: false,
           sender: this.user.username,
           receiver: this.selectedPartner!.split(":")[0],
@@ -128,7 +129,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     console.log("Nachricht löschen:")
     console.log(msg)
     this.client.publish({
-      destination: '/app/chat/deleted',
+      destination: '/app/chat/delete',
       body: JSON.stringify(msg),
     })
   }

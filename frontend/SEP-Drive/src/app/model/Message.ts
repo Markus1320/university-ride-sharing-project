@@ -4,7 +4,7 @@ export interface Message {
   chatRoomid: number
   content: string
   date: Date
-  id: number
+  messageId: number
   read: boolean
   sender: string
   receiver: string
