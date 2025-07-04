@@ -117,11 +117,14 @@ public class MessageService {
         }
     }
 @Transactional
-    public void readMessage(long id) {
+    public void readMessage(long id, User sender) {
         ChatRoom chatRoom=chatRoomRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Es existiert kein ChatRoom"));
 
         for(Message message:chatRoom.getMessages()) {
-            message.setIsRead(true);
+            if(!(message.getSender().getUsername().equals(sender.getUsername()))) {
+                message.setIsRead(true);
+            }
+
             messageRepository.save(message);
         }
 

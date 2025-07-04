@@ -64,22 +64,25 @@ public MessageController(MessageService messageService,UserService Userservice, 
 
     @MessageMapping("/chat/read")
     public void read(@Payload String id, Principal principal) {
-    System.out.println("Ist im Controller:lesen");
+    System.out.println("Ist im Controller"+id);
+
+    //System.out.println(message);
         Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
         if(senderOpt.isPresent()) {
+            long ChatRoomid=Long.parseLong(id);
             User sender=senderOpt.get();
             User tosend;
-          ChatRoom chatRoom=  chatRoomRepository.findById(Long.parseLong(id)).orElse(null);
+          ChatRoom chatRoom=  chatRoomRepository.findById(ChatRoomid).orElse(null);
 
             if(sender.getRole()== Role.CUSTOMER){
               tosend=chatRoom.getFahrer();
           }else{
               tosend=chatRoom.getKunde();
           }
-            messageService.readMessage(Long.parseLong(id));
+            messageService.readMessage(ChatRoomid,sender);
 
-            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/read",id);
-            messagingTemplate.convertAndSendToUser(tosend.getUsername(),"/topic/read",id);
+            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/read",tosend.getUsername()+":"+id);
+            messagingTemplate.convertAndSendToUser(tosend.getUsername(),"/topic/read",sender.getUsername()+":"+id);
             System.out.println("Message read");
         }
 
