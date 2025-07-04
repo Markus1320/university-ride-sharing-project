@@ -47,6 +47,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       this.messages = value;
       this.chatPartners = Object.keys(this.messages);
       this.selectedPartner = this.chatPartners[0]
+      this.readMessages()
     });
 
     this.connect()
@@ -168,11 +169,11 @@ export class ChatComponent implements OnInit, OnDestroy {
   }
 
   readMessages() {
-    console.log("Nachrichten gelesen in:")
+    console.log("Nachrichten lesen in:")
     console.log(this.selectedPartner)
     const chatRoomid = Number(this.selectedPartner!.split(":")[1])
     this.client.publish({
-      destination: '/app/chat/delete',
+      destination: '/app/chat/read',
       body: JSON.stringify(chatRoomid),
     })
   }
