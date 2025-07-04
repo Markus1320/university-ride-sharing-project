@@ -34,12 +34,12 @@ public class ScheduledDevTests {
         this.userRepository = userRepository;
     }
 
-    @Scheduled(initialDelay = 45 * 1000, fixedDelay = 1000)
-    public void sendToAnna() {
-        System.out.println("sending to Max");
-        LocalDateTime timestamp = LocalDateTime.now();
-        simpMessagingTemplate.convertAndSendToUser("Max", "/topic/chat", "hi Markus: "
-        + timestamp.toString());
+    // @Scheduled(initialDelay = 45 * 1000, fixedDelay = 1000)
+    // public void sendToAnna() {
+        // System.out.println("sending to Max");
+        // LocalDateTime timestamp = LocalDateTime.now();
+        // simpMessagingTemplate.convertAndSendToUser("Max", "/topic/chat", "hi Markus: "
+        // + timestamp.toString());
         // simpMessagingTemplate.convertAndSendToUser("Max", "/topic/listen", "Max: " +
         // timestamp.toString());
 
@@ -63,6 +63,6 @@ public class ScheduledDevTests {
         //
         // RideRequest rideRequest = rideRequestRepository.findByUserAndActive(2).get();
         // System.out.println(rideRequest.getRouteInfo().getDistance());
-    }
+    // }
 
 }
