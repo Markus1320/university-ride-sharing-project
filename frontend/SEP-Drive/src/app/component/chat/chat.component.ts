@@ -60,23 +60,25 @@ export class ChatComponent implements OnInit, OnDestroy {
 
     this.client = new Client({
       brokerURL: backendUrlWs + "/ws?" + credentials,
-      reconnectDelay: 5000,
+      reconnectDelay: -1,
       onConnect: () => {
         console.log('[Chat] WebSocket Verbindung hergestellt');
         this.connected = true;
-
+        // Neue Nachrichten erhalten
         this.client.subscribe('/user/topic/chat', message => {
           console.log("Nachricht erhalten:")
           console.log(message.body);
           const msg: Message = JSON.parse(message.body);
-          this.messages[msg.receiver + ":" + msg.chatRoomid].push(msg)
+          const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
+          this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
         });
-
+        // Zu löschende Nachrichten erhalten
         this.client.subscribe('/user/topic/chat/deleted', message => {
           console.log("Nachricht gelöscht:")
           console.log(message.body);
           const msg: Message = JSON.parse(message.body);
-          this.messages[msg.receiver + ":" + msg.chatRoomid] = this.messages[msg.receiver + ":" + msg.chatRoomid].filter(
+          const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
+          this.messages[chatPartner + ":" + msg.chatRoomid] = this.messages[msg.receiver + ":" + msg.chatRoomid].filter(
             m => m !== msg
           );
         });
@@ -88,15 +90,6 @@ export class ChatComponent implements OnInit, OnDestroy {
     });
 
     this.client.activate();
-  }
-
-  selectChat(partner: string) {
-    this.selectedPartner = partner
-  }
-
-  private onMessageReceived({ body }: { body: string }) {
-    const msg: Message = JSON.parse(body);
-    console.log('Nachricht empfangen:', msg);
   }
 
   sendMessage() {
@@ -132,9 +125,6 @@ export class ChatComponent implements OnInit, OnDestroy {
   }
 
   deleteMessage(msg: Message) {
-    //this.messages[this.selectedPartner!] = this.messages[this.selectedPartner!].filter(
-    //  m => m !== msg
-    //);
     console.log("Nachricht löschen:")
     console.log(msg)
     this.client.publish({
@@ -149,5 +139,9 @@ export class ChatComponent implements OnInit, OnDestroy {
       this.connected = false;
       console.log("[Chat] Websocket Verbindung geschlossen");
     }
+  }
+
+  selectChat(partner: string) {
+    this.selectedPartner = partner
   }
 }
