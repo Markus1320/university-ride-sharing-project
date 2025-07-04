@@ -72,9 +72,7 @@ export class ChatComponent implements OnInit, OnDestroy {
           const msg: Message = JSON.parse(message.body);
           const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
           this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
-          if(msg.receiver.toLowerCase() == this.user.username.toLowerCase()) {
-            this.readMessages()
-          }
+          this.readMessages()
         });
         // Zu bearbeitende Nachrichten erhalten
         this.client.subscribe('/user/topic/chat/edited', message => {
@@ -171,7 +169,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     console.log(this.selectedPartner)
     this.client.publish({
       destination: '/app/chat/read',
-      body: JSON.stringify(this.selectedPartner!),
+      body: JSON.stringify(this.selectedPartner!.split(":")[1]),
     })
   }
 
