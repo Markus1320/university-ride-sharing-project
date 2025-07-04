@@ -65,22 +65,22 @@ export class ChatComponent implements OnInit, OnDestroy {
         console.log('[Chat] WebSocket Verbindung hergestellt');
         this.connected = true;
         // Neue Nachrichten erhalten
+        this.client.subscribe('/user/topic/edited', message => {
+            console.log("Nachricht erhalten:")
+            console.log(message.body);
+            const msg: Message = JSON.parse(message.body);
+            const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
+            this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
+        });
+        // Zu bearbeitende Nachrichten erhalten
         this.client.subscribe('/user/topic/chat', message => {
-          console.log("Nachricht erhalten:")
+          console.log("Zu bearbeitende Nachricht erhalten:")
           console.log(message.body);
           const msg: Message = JSON.parse(message.body);
           const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
           const messageList = this.messages[chatPartner + ":" + msg.chatRoomid]
           const index = messageList.findIndex(m => m.messageId === msg.messageId)
           messageList[index].content = msg.content
-        });
-        // Zu bearbeitende Nachrichten erhalten
-        this.client.subscribe('/user/topic/edited', message => {
-          console.log("Zu bearbeitende Nachricht erhalten:")
-          console.log(message.body);
-          const msg: Message = JSON.parse(message.body);
-          const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
-          this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
         });
         // Zu löschende Nachrichten erhalten
         this.client.subscribe('/user/topic/chat/deleted', message => {
