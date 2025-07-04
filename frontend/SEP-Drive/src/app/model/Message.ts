@@ -5,6 +5,7 @@ export interface Message {
   content: string
   date: Date
   id: number
-  read: boolean;
+  read: boolean
   sender: string
+  receiver: string
 }

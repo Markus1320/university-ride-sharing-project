@@ -42,6 +42,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     });
 
     this.chatService.getMessages(username, password).subscribe((value: any) => {
+      console.log("Vergangene Nachrichten:")
       console.log(value);
       this.messages = value;
       this.chatPartners = Object.keys(this.messages);
@@ -68,7 +69,16 @@ export class ChatComponent implements OnInit, OnDestroy {
           console.log("Nachricht erhalten:")
           console.log(message.body);
           const msg: Message = JSON.parse(message.body);
-          this.messages[this.selectedPartner!].push(msg)
+          this.messages[msg.receiver + ":" + msg.chatRoomid].push(msg)
+        });
+
+        this.client.subscribe('/user/topic/chat/deleted', message => {
+          console.log("Nachricht gelöscht:")
+          console.log(message.body);
+          const msg: Message = JSON.parse(message.body);
+          this.messages[msg.receiver + ":" + msg.chatRoomid] = this.messages[msg.receiver + ":" + msg.chatRoomid].filter(
+            m => m !== msg
+          );
         });
       },
       onStompError: (frame) => {
@@ -100,15 +110,17 @@ export class ChatComponent implements OnInit, OnDestroy {
           chatRoomid: Number(this.selectedPartner?.split(":")[1]),
           content: this.newMessage,
           date: new Date(),
-          id: 10,
+          id: 0,
           read: false,
-          sender: this.user.username
+          sender: this.user.username,
+          receiver: this.selectedPartner!.split(":")[0],
         }
         this.client.publish({
           destination: '/app/chat',
           body: JSON.stringify(newMsg),
         })
-        //console.log(newMsg)
+        console.log("Nachricht gesendet:")
+        console.log(newMsg)
       }
       this.newMessage = ""
     }
@@ -120,9 +132,15 @@ export class ChatComponent implements OnInit, OnDestroy {
   }
 
   deleteMessage(msg: Message) {
-    this.messages[this.selectedPartner!] = this.messages[this.selectedPartner!].filter(
-      m => m !== msg
-    );
+    //this.messages[this.selectedPartner!] = this.messages[this.selectedPartner!].filter(
+    //  m => m !== msg
+    //);
+    console.log("Nachricht löschen:")
+    console.log(msg)
+    this.client.publish({
+      destination: '/app/chat/deleted',
+      body: JSON.stringify(msg),
+    })
   }
 
   async ngOnDestroy() {
