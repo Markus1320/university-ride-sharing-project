@@ -81,8 +81,8 @@ public MessageController(MessageService messageService,UserService Userservice, 
           }
             messageService.readMessage(ChatRoomid,sender);
 
-            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/read",sender.getUsername()+":"+id);
-            messagingTemplate.convertAndSendToUser(tosend.getUsername(),"/topic/read",sender.getUsername()+":"+id);
+            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/read",tosend.getUsername()+":"+id);
+            messagingTemplate.convertAndSendToUser(tosend.getUsername(),"/topic/read",tosend.getUsername()+":"+id);
             System.out.println("Message read");
         }
 
