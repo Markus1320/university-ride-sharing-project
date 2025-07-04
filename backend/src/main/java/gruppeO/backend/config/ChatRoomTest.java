@@ -42,6 +42,7 @@ public class ChatRoomTest {
         message.setIsRead(true);
         message.setContent("Hallo, kannst du mich fahren?");
         message.setChatRoom(chatRoom);
+        message.setReceiver(lisa);
         messageRepository.save(message);
 
         Message message1 = new Message();
@@ -49,6 +50,7 @@ public class ChatRoomTest {
         message1.setIsRead(true);
         message1.setContent("Ja, klar");
         message1.setChatRoom(chatRoom);
+        message1.setReceiver(max);
         messageRepository.save(message1);
 
         Message message2 = new Message();
@@ -56,6 +58,7 @@ public class ChatRoomTest {
         message2.setIsRead(true);
         message2.setContent("Ich verspäte mich etwas");
         message2.setChatRoom(chatRoom);
+        message2.setReceiver(lisa);
         messageRepository.save(message2);
 
         Message message3 = new Message();
@@ -63,6 +66,7 @@ public class ChatRoomTest {
         message3.setIsRead(false);
         message3.setContent("Nicht schlimm!");
         message3.setChatRoom(chatRoom);
+        message3.setReceiver(max);
         messageRepository.save(message3);
 
 /*
@@ -89,7 +93,7 @@ public class ChatRoomTest {
 
 
 
-        System.out.println("Chat gesspeichert");
+        System.out.println("Chat gespeichert");
 
     }
 
