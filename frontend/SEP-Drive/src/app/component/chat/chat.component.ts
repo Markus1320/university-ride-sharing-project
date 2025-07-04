@@ -66,11 +66,13 @@ export class ChatComponent implements OnInit, OnDestroy {
         this.connected = true;
         // Neue Nachrichten erhalten
         this.client.subscribe('/user/topic/chat', message => {
-            console.log("Nachricht erhalten:")
-            console.log(message.body);
-            const msg: Message = JSON.parse(message.body);
-            const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
-            this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
+          console.log("Nachricht erhalten:")
+          console.log(message.body);
+          const msg: Message = JSON.parse(message.body);
+          const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
+          this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
+          this.readMessages()
+
         });
         // Zu bearbeitende Nachrichten erhalten
         this.client.subscribe('/user/topic/chat/edited', message => {
@@ -91,6 +93,19 @@ export class ChatComponent implements OnInit, OnDestroy {
           this.messages[chatPartner + ":" + msg.chatRoomid] = this.messages[msg.receiver + ":" + msg.chatRoomid].filter(
             m => m.messageId !== msg.messageId
           );
+        });
+        // Nachrichten gelesen
+        this.client.subscribe('/user/topic/read', message => {
+          console.log("Nachricht gelesen in Chatroom:")
+          console.log(message.body);
+          const key = this.chatPartners.find(entry => {
+            const parts = entry.split(":");
+            const id = parseInt(parts[1], 10);
+            return id === Number(message.body);
+          });
+          for (const message of this.messages[key!]) {
+            message.read = true;
+          }
         });
       },
       onStompError: (frame) => {
@@ -152,15 +167,26 @@ export class ChatComponent implements OnInit, OnDestroy {
     })
   }
 
+  readMessages() {
+    console.log("Nachrichten gelesen in:")
+    console.log(this.selectedPartner)
+    const chatRoomid = Number(this.selectedPartner!.split(":")[1])
+    this.client.publish({
+      destination: '/app/chat/delete',
+      body: JSON.stringify(chatRoomid),
+    })
+  }
+
+  selectChat(partner: string) {
+    this.selectedPartner = partner
+    this.readMessages()
+  }
+
   async ngOnDestroy() {
     if (this.client && this.client.active) {
       await this.client.deactivate();
       this.connected = false;
       console.log("[Chat] Websocket Verbindung geschlossen");
     }
-  }
-
-  selectChat(partner: string) {
-    this.selectedPartner = partner
   }
 }
