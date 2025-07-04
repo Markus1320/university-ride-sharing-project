@@ -45,7 +45,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
             System.out.println("Username:"+tosend);
           messagingTemplate.convertAndSendToUser(tosend,"/topic/chat",message);
           System.out.println("Message sent");
-          //messagingTemplate.convertAndSendToUser(sender.getUsername(),"/chat",message);
+          messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat",message);
         }
         catch(Exception e){
             logger.error(e.getMessage());
