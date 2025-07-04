@@ -24,6 +24,8 @@ public class Message {
 
     @ManyToOne
     private User sender;
+    @ManyToOne
+    User receiver;
     public Message() {}
 
     public Long getId() {
@@ -71,4 +73,14 @@ public class Message {
     public void setDate(LocalDateTime date) {
         this.date = date;
     }
+
+    public User getReceiver() {
+        return receiver;
+    }
+
+    public void setReceiver(User receiver) {
+        this.receiver = receiver;
+    }
+
+
 }

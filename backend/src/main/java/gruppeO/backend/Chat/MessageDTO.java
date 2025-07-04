@@ -12,6 +12,7 @@ public class MessageDTO {
     private String sender;
     private boolean read;
     private LocalDateTime date;
+    private String receiver;
 
 
     public long getMessageId() {
@@ -60,6 +61,14 @@ public class MessageDTO {
 
     public void setDate(LocalDateTime date) {
         this.date = date;
+    }
+
+    public String getReceiver() {
+        return receiver;
+    }
+
+    public void setReceiver(String receiver) {
+        this.receiver = receiver;
     }
     /*
     public User getKundeDTO() {

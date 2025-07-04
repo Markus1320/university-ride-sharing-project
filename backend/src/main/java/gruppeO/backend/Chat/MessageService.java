@@ -25,14 +25,16 @@ public class MessageService {
     public void sendMessage(MessageDTO message){
         Optional<ChatRoom> chatRoom = chatRoomRepository.findById(message.getChatRoomid());
        Optional<User>  sender= userRepository.findByUsername(message.getSender());
+       Optional<User>  receiver= userRepository.findByUsername(message.getReceiver());
 
-        if (chatRoom.isPresent()&&sender.isPresent()) {
+        if (chatRoom.isPresent()&&sender.isPresent()&&receiver.isPresent()) {
             Message messagesave = new Message();
             messagesave.setContent(message.getContent());
             messagesave.setChatRoom(chatRoom.get());
             messagesave.setIsRead(false);
             messagesave.setSender(sender.get());
             messagesave.setDate(LocalDateTime.now());
+            messagesave.setReceiver(receiver.get());
             messageRepository.save(messagesave);
         } else {
             throw new IllegalArgumentException("Es existiert kein ChatRoom");
@@ -93,6 +95,7 @@ public class MessageService {
 
         Optional<User> sender= userRepository.findByUsername(from);
         Optional<ChatRoom> chatRoom = chatRoomRepository.findById(message.getChatRoomid());
+
         if(sender.isPresent()&&chatRoom.isPresent()) {
             User sendto=sender.get();
             ChatRoom chat=chatRoom.get();
@@ -101,6 +104,7 @@ public class MessageService {
             } else {
                 sendto = chat.getKunde();
             }
+
             return sendto.getUsername();
         }
         else {

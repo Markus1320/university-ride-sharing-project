@@ -55,6 +55,7 @@ public class ChatRoomService {
             messageDTO.setRead(message.isRead());
             messageDTO.setChatRoomid(message.getChatRoom().getId());
             messageDTO.setDate(message.getDate());
+            messageDTO.setReceiver(message.getReceiver().getUsername());
             messageDTOs.add(messageDTO);
         }
 
