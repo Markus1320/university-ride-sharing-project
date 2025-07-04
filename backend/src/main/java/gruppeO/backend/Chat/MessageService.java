@@ -6,7 +6,9 @@ import gruppeO.backend.benutzerverwaltung.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.security.Principal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -113,6 +115,16 @@ public class MessageService {
         else {
             throw new IllegalArgumentException("Es existiert kein User");
         }
+    }
+@Transactional
+    public void readMessage(long id) {
+        ChatRoom chatRoom=chatRoomRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Es existiert kein ChatRoom"));
+
+        for(Message message:chatRoom.getMessages()) {
+            message.setIsRead(true);
+            messageRepository.save(message);
+        }
+
     }
 
 }

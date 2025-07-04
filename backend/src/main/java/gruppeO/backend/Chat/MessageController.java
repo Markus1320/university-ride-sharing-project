@@ -20,11 +20,13 @@ private static final Logger logger = LoggerFactory.getLogger(MessageController.c
 private final UserService Userservice;
 private final SimpMessagingTemplate messagingTemplate;
 private final ChatRoomService chatRoomService;
-public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate, ChatRoomService chatRoomService) {
+private final ChatRoomRepository chatRoomRepository;
+public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate, ChatRoomService chatRoomService, ChatRoomRepository chatRoomRepository) {
     this.messageService = messageService;
     this.Userservice = Userservice;
     this.messagingTemplate = messagingTemplate;
     this.chatRoomService = chatRoomService;
+    this.chatRoomRepository = chatRoomRepository;
 }
   @MessageMapping("/chat")
 
@@ -37,6 +39,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
         MessageDTO  messageTosend=messageService.sendMessage(message);
 
           String tosend=messageService.findUser(sender.getUsername(),message);
+
          /*if(sender.getRole()== Role.CUSTOMER){
               tosend=message.getChatRoom().getFahrer().getUsername();
           }else{
@@ -58,6 +61,29 @@ public MessageController(MessageService messageService,UserService Userservice, 
 
 
     }
+
+    @MessageMapping("/chat/read")
+    public void read(@Payload String id, Principal principal) {
+    System.out.println("Ist im Controller:lesen");
+        Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
+        if(senderOpt.isPresent()) {
+            User sender=senderOpt.get();
+            User tosend;
+          ChatRoom chatRoom=  chatRoomRepository.findById(Long.parseLong(id)).orElse(null);
+
+            if(sender.getRole()== Role.CUSTOMER){
+              tosend=chatRoom.getFahrer();
+          }else{
+              tosend=chatRoom.getKunde();
+          }
+            messageService.readMessage(Long.parseLong(id));
+
+            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/read",id);
+            messagingTemplate.convertAndSendToUser(tosend.getUsername(),"/topic/read",id);
+            System.out.println("Message read");
+        }
+
+    }
     /*
     @MessageMapping("/test")
     public void sendtest (@Payload Message message, Principal principal ){
@@ -75,18 +101,21 @@ public MessageController(MessageService messageService,UserService Userservice, 
     }
 
      */
-/*
+
  @MessageMapping("/chat/edit")
     public void edited(@Payload MessageDTO messageedit, Principal principal) {
+     System.out.println("Ist im Controller:bearbeiten");
     Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
     if(senderOpt.isPresent()) {
       try{
+          System.out.println("wird bearbeitet.....");
           User sender=senderOpt.get();
           messageService.editMessage(messageedit);
           String tosend=messageService.findUser(sender.getUsername(),messageedit);
-          MessageDTO  messageTosend=messageService.sendMessage(messageedit);
+
           messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat/edited",messageedit);
           messagingTemplate.convertAndSendToUser(tosend,"/topic/chat/edited",messageedit);
+          System.out.println("Message edited");
       }
       catch(Exception e){
           logger.error(e.getMessage());
@@ -95,7 +124,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
 
     }
 
- */
+
 
     @MessageMapping("/chat/delete")
     public void delete(@Payload MessageDTO messagedelete, Principal principal) {
