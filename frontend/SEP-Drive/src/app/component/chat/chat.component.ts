@@ -167,9 +167,10 @@ export class ChatComponent implements OnInit, OnDestroy {
   readMessages() {
     console.log("Nachrichten lesen in:")
     console.log(this.selectedPartner)
+    const chatroomid = Number(this.selectedPartner!.split(":")[1])
     this.client.publish({
       destination: '/app/chat/read',
-      body: JSON.stringify(this.selectedPartner!.split(":")[1]),
+      body: JSON.stringify(chatroomid),
     })
   }
 
