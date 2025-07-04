@@ -1,0 +1,73 @@
+.driver-leaderboard {
+  display: flex;
+  flex-direction: row;
+  padding: 0 20px;
+}
+
+.driver-leaderboard-container {
+  border-radius: 20px;
+  background-color: white;
+  padding: 20px;
+  width: 100%;
+  height: fit-content;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.driver-leaderboard-table {
+  border-collapse: collapse;
+  width: 100%;
+  height: fit-content;
+}
+
+.driver-leaderboard-table td, th {
+  border-bottom: 1px solid #aaaaaa;
+  text-align: left;
+  padding: 8px;
+}
+
+.driver-leaderboard-table th {
+  border-bottom: 2px solid #aaaaaa;
+}
+
+.driver-leaderboard-table-header {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.driver-leaderboard-table-header-gap {
+  flex-grow: 1;
+}
+
+.driver-leaderboard-table-headers th:hover {
+  background-color: rgba(103, 145, 230, 0.3);
+  cursor: pointer;
+}
+
+.hidden-sort-symbol {
+  visibility: hidden;
+}
+
+.search-box {
+  text-align: center;
+  margin-bottom: 30px;
+  align-self: flex-start;
+}
+
+.search-box input {
+  padding: 10px 16px;
+  width: 280px;
+  font-size: 1em;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}

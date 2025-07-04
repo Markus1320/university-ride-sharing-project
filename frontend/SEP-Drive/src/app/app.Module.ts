@@ -30,6 +30,8 @@ import {NotificationServiceService} from "./service/notification-service.service
 import {ChatComponent} from "./component/chat/chat.component";
 import {RatingStarComponent} from "./component/rating-star/rating-star.component";
 import {NgxChartsModule} from "@swimlane/ngx-charts";
+import {DriverLeaderboardComponent} from "./component/driver-leaderboard/driver-leaderboard.component";
+import {StatisticsComponent} from "./component/statistics/statistics.component";
 
 @NgModule({ declarations: [
     AppComponent,
@@ -50,7 +52,9 @@ import {NgxChartsModule} from "@swimlane/ngx-charts";
     RideHistoryComponent,
     RideRequestOffersComponent,
     ChatComponent,
-    RatingStarComponent
+    RatingStarComponent,
+    DriverLeaderboardComponent,
+    StatisticsComponent
   ],
   bootstrap: [AppComponent],
   imports: [AppRoutingModule, BrowserModule,

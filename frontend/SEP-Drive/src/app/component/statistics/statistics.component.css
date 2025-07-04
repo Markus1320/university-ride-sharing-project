@@ -1,0 +1,18 @@
+.settings-container {
+  display: flex;
+  gap: 25px;
+  margin: 0 40px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 748px;
+  padding: 16px;
+  text-align: center;
+}
+
+.settings-field {
+  flex-grow: 0;
+  height: 30px;
+  width: 120px;
+  max-height: none;
+}

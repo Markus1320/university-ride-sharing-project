@@ -1,0 +1,30 @@
+<body class="driver-leaderboard">
+<div class="driver-leaderboard-container">
+
+  <div class="search-box">
+    <input type="text" [(ngModel)]="searchText" (change)="onSearchTextChanged()" placeholder="Benutzername suchen...">
+  </div>
+
+  <table class="driver-leaderboard-table">
+    <tr class="driver-leaderboard-table-headers">
+      <th *ngFor="let sortOption of getSortOptions()" (click)="sortRideRequests(sortOption)">
+        <div class="driver-leaderboard-table-header">
+          <span [textContent]="sortOption"></span>
+          <div class="driver-leaderboard-table-header-gap"></div>
+          <span [textContent]="getSortSymbol(sortOption)"
+                [class.hidden-sort-symbol]="currentSortOption != sortOption"></span>
+        </div>
+      </th>
+    </tr>
+    <tr class="driver-leaderboard-table-rows" *ngFor="let driver of drivers">
+      <td [textContent]="driver.username"></td>
+      <td [textContent]="driver.firstName + ' ' + driver.lastName"></td>
+      <td [textContent]="getDistanceString(driver.totalDistance)"></td>
+      <td [textContent]="driver.rating"></td>
+      <td [textContent]="'10h'"></td>
+      <td [textContent]="driver.totalRides"></td>
+      <td [textContent]="'100€'"></td>
+    </tr>
+  </table>
+</div>
+</body>

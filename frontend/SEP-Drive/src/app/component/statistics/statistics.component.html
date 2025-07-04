@@ -1,0 +1,36 @@
+<div>
+  <div class="settings-container">
+
+    <select class="input-field settings-field" [(ngModel)]="statisticOption" (ngModelChange)="onStatisticOptionChanged()">
+      <option *ngFor="let statisticOption of getStatisticOptions()" [textContent]="statisticOption"></option>
+    </select>
+
+    <select class="input-field settings-field" [(ngModel)]="rangeOption" (ngModelChange)="onRangeOptionChanged()">
+      <option *ngFor="let rangeOption of getRangeOptions()" [textContent]="rangeOption"></option>
+    </select>
+
+    <select class="input-field settings-field" *ngIf="rangeOption == RangeOption.DAILY">
+      <option *ngFor="let month of availableMonths.keys()" [textContent]="month"></option>
+    </select>
+
+    <select class="input-field settings-field">
+      <option *ngFor="let year of availableYears" [textContent]="year"></option>
+    </select>
+  </div>
+
+
+  <ngx-charts-bar-vertical class="settings-container"
+    [view]="[700, 400]"
+    [scheme]="colorScheme"
+    [results]="data"
+    [xAxis]="true"
+    [yAxis]="true"
+    [legend]="false"
+    [showXAxisLabel]="true"
+    [showYAxisLabel]="true"
+    [xAxisLabel]="rangeOption"
+    [yAxisLabel]="statisticOption"
+    [roundEdges]="true"
+    [showGridLines]="false">
+  </ngx-charts-bar-vertical>
+</div>

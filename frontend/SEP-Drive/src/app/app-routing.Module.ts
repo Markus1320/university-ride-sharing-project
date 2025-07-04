@@ -8,6 +8,8 @@ import {RideRequestComponent} from "./component/ride-request/ride-request.compon
 import {ChatComponent} from "./component/chat/chat.component";
 import {RideRequestSelectionComponent} from "./component/ride-request-selection/ride-request-selection.component";
 import { RideProgressComponent } from "./component/ride-progress/ride-progress.component";
+import {DriverLeaderboardComponent} from "./component/driver-leaderboard/driver-leaderboard.component";
+import {StatisticsComponent} from "./component/statistics/statistics.component";
 
 export const routes: Routes = [
   {path: '', component: LoginComponent },  // Startseite = LoginComponent
@@ -16,6 +18,8 @@ export const routes: Routes = [
   {path: 'user-profiles', component: UserprofilesComponent},
   {path: 'userprofile/:id', component: UserprofileComponent},
   {path: 'chat', component: ChatComponent},
+  {path: 'leaderboard', component: DriverLeaderboardComponent},
+  {path: 'statistics', component: StatisticsComponent},
 ];
 
 @NgModule({
@@ -24,3 +28,4 @@ export const routes: Routes = [
 })
 export class AppRoutingModule {
 }
+
