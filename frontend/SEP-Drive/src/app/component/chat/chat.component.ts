@@ -65,7 +65,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         console.log('[Chat] WebSocket Verbindung hergestellt');
         this.connected = true;
         // Neue Nachrichten erhalten
-        this.client.subscribe('/user/topic/edited', message => {
+        this.client.subscribe('/user/topic/chat', message => {
             console.log("Nachricht erhalten:")
             console.log(message.body);
             const msg: Message = JSON.parse(message.body);
@@ -73,7 +73,7 @@ export class ChatComponent implements OnInit, OnDestroy {
             this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
         });
         // Zu bearbeitende Nachrichten erhalten
-        this.client.subscribe('/user/topic/chat', message => {
+        this.client.subscribe('/user/topic/chat/edited', message => {
           console.log("Zu bearbeitende Nachricht erhalten:")
           console.log(message.body);
           const msg: Message = JSON.parse(message.body);
@@ -104,6 +104,7 @@ export class ChatComponent implements OnInit, OnDestroy {
 
   sendMessage() {
     if(this.newMessage.length > 0){
+      // Bearbeitete Nachricht senden
       if(this.editingMessage) {
         const copy = Object.assign({}, this.editingMessage);
         copy.content = this.newMessage
@@ -115,6 +116,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         console.log(copy)
         this.editingMessage = null
       }
+      // Neue Nachricht senden
       else {
         const newMsg: Message = {
           chatRoomid: Number(this.selectedPartner?.split(":")[1]),
