@@ -75,7 +75,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
     }
 
      */
-
+/*
  @MessageMapping("/chat/edit")
     public void edited(@Payload MessageDTO messageedit, Principal principal) {
     Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
@@ -84,7 +84,8 @@ public MessageController(MessageService messageService,UserService Userservice, 
           User sender=senderOpt.get();
           messageService.editMessage(messageedit);
           String tosend=messageService.findUser(sender.getUsername(),messageedit);
-          messagingTemplate.convertAndSendToUser(sender.getUsername(),"topic/chat/edited",messageedit);
+          MessageDTO  messageTosend=messageService.sendMessage(messageedit);
+          messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat/edited",messageedit);
           messagingTemplate.convertAndSendToUser(tosend,"/topic/chat/edited",messageedit);
       }
       catch(Exception e){
@@ -93,6 +94,8 @@ public MessageController(MessageService messageService,UserService Userservice, 
     }
 
     }
+
+ */
 
     @MessageMapping("/chat/delete")
     public void delete(@Payload MessageDTO messagedelete, Principal principal) {
@@ -104,7 +107,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
             User sender = senderOpt.get();
             messageService.deleteMessage(messagedelete);
             String tosend = messageService.findUser(sender.getUsername(), messagedelete);
-            messagingTemplate.convertAndSendToUser(sender.getUsername(),"topic/chat/deleted",messagedelete);
+            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat/deleted",messagedelete);
             messagingTemplate.convertAndSendToUser(tosend, "/topic/chat/deleted", messagedelete);
             System.out.println("Message deleted");
         }
