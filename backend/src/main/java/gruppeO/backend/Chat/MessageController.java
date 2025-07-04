@@ -42,9 +42,10 @@ public MessageController(MessageService messageService,UserService Userservice, 
 
           */
 
-
-
-          messagingTemplate.convertAndSendToUser(tosend,"/chat",message);
+            System.out.println("Username:"+tosend);
+          messagingTemplate.convertAndSendToUser(tosend,"/topic/chat",message);
+          System.out.println("Message sent");
+          //messagingTemplate.convertAndSendToUser(sender.getUsername(),"/chat",message);
         }
         catch(Exception e){
             logger.error(e.getMessage());
@@ -70,17 +71,17 @@ public MessageController(MessageService messageService,UserService Userservice, 
     }
 
      */
-/*
+
  @MessageMapping("/chat/edit")
-    public void edited(@Payload Message messageedit, Principal principal) {
+    public void edited(@Payload MessageDTO messageedit, Principal principal) {
     Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
     if(senderOpt.isPresent()) {
       try{
           User sender=senderOpt.get();
-          messageService.editMessage(messageedit.getChatRoom().getId(),messageedit,sender);
-          String tosend=messageService.findUser(sender,messageedit);
+          messageService.editMessage(messageedit);
+          String tosend=messageService.findUser(sender.getUsername(),messageedit);
           messagingTemplate.convertAndSendToUser(sender.getUsername(),"/chat/edited",messageedit);
-          messagingTemplate.convertAndSendToUser(tosend,"/chat/edited",messageedit);
+          messagingTemplate.convertAndSendToUser(tosend,"/topic/chat/edited",messageedit);
       }
       catch(Exception e){
           logger.error(e.getMessage());
@@ -90,23 +91,22 @@ public MessageController(MessageService messageService,UserService Userservice, 
     }
 
     @MessageMapping("/chat/delete")
-    public void delete(@Payload Message messagedelete, Principal principal) {
+    public void delete(@Payload MessageDTO messagedelete, Principal principal) {
     Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
     if(senderOpt.isPresent()) {
         try {
             User sender = senderOpt.get();
-            messageService.deleteMessage(messagedelete.getChatRoom().getId(), messagedelete, sender);
-            String tosend = messageService.findUser(sender, messagedelete);
+            messageService.deleteMessage(messagedelete);
+            String tosend = messageService.findUser(sender.getUsername(), messagedelete);
             messagingTemplate.convertAndSendToUser(sender.getUsername(),"/chat/deleted",messagedelete);
-            messagingTemplate.convertAndSendToUser(tosend, "/chat/deleted", messagedelete);
+            messagingTemplate.convertAndSendToUser(tosend, "/topic/chat/deleted", messagedelete);
         }
         catch(Exception e){
             logger.error(e.getMessage());
         }
     }
-    }
 
- */
+    }
 
 
 

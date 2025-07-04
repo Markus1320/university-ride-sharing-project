@@ -22,8 +22,7 @@ public class MessageService {
     }
 
     @Transactional
-   // public void sendMessage(long chatRoomId, Message message, User sender) {
-            public void sendMessage(MessageDTO message){
+    public void sendMessage(MessageDTO message){
         Optional<ChatRoom> chatRoom = chatRoomRepository.findById(message.getChatRoomid());
        Optional<User>  sender= userRepository.findByUsername(message.getSender());
 
@@ -43,48 +42,52 @@ public class MessageService {
     }
 
 //bearbeiten
-@Transactional
-    public void editMessage(long chatRoomId, Message message, User sender) {
-        ChatRoom chatRoom = chatRoomRepository.findById(chatRoomId).orElseThrow(() -> new IllegalArgumentException("Es existiert kein ChatRoom"));
-    if(chatRoom.getId() != message.getChatRoom().getId()) {
-        throw new IllegalArgumentException("Nachricht gehört nicht zum ChatRoom");
-    }
+    @Transactional
+    public void editMessage(MessageDTO messageedit) {
+        ChatRoom chatRoom = chatRoomRepository.findById(messageedit.getChatRoomid()).orElseThrow(() -> new IllegalArgumentException("Es existiert kein ChatRoom"));
+         if(chatRoom.getId() != messageedit.getChatRoomid()) {
 
-           Message messageedit =messageRepository.findById(message.getId()).orElseThrow(() -> new IllegalArgumentException("Ihre Nachricht wurde nicht gefunden"));
+         throw new IllegalArgumentException("Nachricht gehört nicht zum ChatRoom");
+      }
 
-               if(!messageedit.getSender().equals(sender)) {
+           Message messageToedit =messageRepository.findById(messageedit.getMessageId()).orElseThrow(() -> new IllegalArgumentException("Ihre Nachricht wurde nicht gefunden"));
+
+               if(!messageedit.getSender().equals(messageToedit.getSender().getUsername())) {
                    throw new IllegalArgumentException("Sie haben keine Berechtigung die Nachricht zu bearbeiten");
                }
 
-               if(messageedit.isRead()) {
+               if(messageToedit.isRead()) {
                    throw new IllegalArgumentException("Ihre Nachricht wurde bereits gelesen");
 
                }
-               messageedit.setContent(message.getContent());
-               messageRepository.save(messageedit);
+               messageToedit.setContent(messageedit.getContent());
+               messageRepository.save(messageToedit);
     }
 
     //löschen
     @Transactional
-    public void deleteMessage(long chatRoomId, Message message,User sender) {
-        //
-        ChatRoom chatRoom = chatRoomRepository.findById(chatRoomId).orElseThrow(() -> new IllegalArgumentException("Es existiert kein ChatRoom"));
-if(chatRoom.getId() != message.getChatRoom().getId()) {
-    throw new IllegalArgumentException("Nachricht gehört nicht zum ChatRoom");
-}
-            Message messagedelete = messageRepository.findById(message.getId()).orElseThrow(() -> new IllegalArgumentException("Ihre Nachricht konnte nicht gefunden werden"));
+    public void deleteMessage(MessageDTO messagedelete) {
+
+        ChatRoom chatRoom = chatRoomRepository.findById(messagedelete.getChatRoomid()).orElseThrow(() -> new IllegalArgumentException("Es existiert kein ChatRoom"));
+
+    if(chatRoom.getId() != messagedelete.getChatRoomid()) {
+     throw new IllegalArgumentException("Nachricht gehört nicht zum ChatRoom");
+    }
+            Message messageTodelete = messageRepository.findById(messagedelete.getMessageId()).orElseThrow(() -> new IllegalArgumentException("Ihre Nachricht konnte nicht gefunden werden"));
 
 
-                if (!messagedelete.getSender().equals(sender)) {
+                if (!messagedelete.getSender().equals(messageTodelete.getSender().getUsername())) {
                     throw new IllegalArgumentException("Sie haben keine Berechtigung die Nachricht zu löschen");
                 }
-                if (messagedelete.isRead()) {
+                if (messageTodelete.isRead()) {
                   throw new IllegalArgumentException("Ihre Nachricht wurde bereits gelesen");
 
                 }
-        this.messageRepository.deleteById(message.getId());
+        this.messageRepository.deleteById(messageTodelete.getId());
 
     }
+
+
 
     public String findUser(String from, MessageDTO message) {
 
