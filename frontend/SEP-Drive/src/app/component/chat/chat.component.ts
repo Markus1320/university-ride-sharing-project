@@ -1,7 +1,7 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import { ChatService } from "../../service/chat-service.service";
 import { UserServiceService } from "../../service/user-service.service";
-import { Client, IMessage } from "@stomp/stompjs";
+import { Client } from "@stomp/stompjs";
 import { backendUrlWs } from "../../../environments/environment";
 import { Message } from "../../model/Message";
 import { User } from "../../model/User";
@@ -61,10 +61,15 @@ export class ChatComponent implements OnInit, OnDestroy {
       brokerURL: backendUrlWs + "/ws?" + credentials,
       reconnectDelay: 5000,
       onConnect: () => {
-        console.log('[ChatService] WebSocket Verbindung hergestellt');
+        console.log('[Chat] WebSocket Verbindung hergestellt');
         this.connected = true;
 
-        this.client.subscribe('/test', this.onMessageReceived.bind(this));
+        this.client.subscribe('/user/topic/chat', message => {
+          console.log("Nachricht erhalten:")
+          console.log(message.body);
+          const msg: Message = JSON.parse(message.body);
+          this.messages[this.selectedPartner!].push(msg)
+        });
       },
       onStompError: (frame) => {
         console.error('[Chat] Websocket Verbindung fehlerhaft:', frame.headers['message']);
@@ -79,8 +84,8 @@ export class ChatComponent implements OnInit, OnDestroy {
     this.selectedPartner = partner
   }
 
-  private onMessageReceived(frame: IMessage) {
-    const msg: Message = JSON.parse(frame.body);
+  private onMessageReceived({ body }: { body: string }) {
+    const msg: Message = JSON.parse(body);
     console.log('Nachricht empfangen:', msg);
   }
 
@@ -99,12 +104,11 @@ export class ChatComponent implements OnInit, OnDestroy {
           read: false,
           sender: this.user.username
         }
-        //this.messages[this.selectedPartner!].push(newMsg);
         this.client.publish({
           destination: '/app/chat',
           body: JSON.stringify(newMsg),
         })
-        console.log(newMsg)
+        //console.log(newMsg)
       }
       this.newMessage = ""
     }
