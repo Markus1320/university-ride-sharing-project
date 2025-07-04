@@ -70,7 +70,16 @@ export class ChatComponent implements OnInit, OnDestroy {
           console.log(message.body);
           const msg: Message = JSON.parse(message.body);
           const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
-          console.log(chatPartner)
+          const messageList = this.messages[chatPartner + ":" + msg.chatRoomid]
+          const index = messageList.findIndex(m => m.messageId === msg.messageId)
+          messageList[index].content = msg.content
+        });
+        // Zu bearbeitende Nachrichten erhalten
+        this.client.subscribe('/user/topic/edited', message => {
+          console.log("Zu bearbeitende Nachricht erhalten:")
+          console.log(message.body);
+          const msg: Message = JSON.parse(message.body);
+          const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
           this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
         });
         // Zu löschende Nachrichten erhalten
@@ -96,7 +105,14 @@ export class ChatComponent implements OnInit, OnDestroy {
   sendMessage() {
     if(this.newMessage.length > 0){
       if(this.editingMessage) {
-        this.editingMessage.content = this.newMessage
+        const copy = Object.assign({}, this.editingMessage);
+        copy.content = this.newMessage
+        this.client.publish({
+          destination: '/app/chat/edit',
+          body: JSON.stringify(copy),
+        })
+        console.log("Bearbeitete Nachricht gesendet:")
+        console.log(copy)
         this.editingMessage = null
       }
       else {
