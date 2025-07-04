@@ -47,9 +47,8 @@ export class ChatComponent implements OnInit, OnDestroy {
       this.messages = value;
       this.chatPartners = Object.keys(this.messages);
       this.selectedPartner = this.chatPartners[0]
+      this.connect()
     });
-
-    this.connect()
   }
 
   connect() {
@@ -64,7 +63,6 @@ export class ChatComponent implements OnInit, OnDestroy {
       onConnect: () => {
         console.log('[Chat] WebSocket Verbindung hergestellt');
         this.connected = true;
-        // this.readMessages()
         // Neue Nachrichten erhalten
         this.client.subscribe('/user/topic/chat', message => {
           console.log("Nachricht erhalten:")
@@ -107,6 +105,7 @@ export class ChatComponent implements OnInit, OnDestroy {
             message.read = true;
           }
         });
+        this.readMessages()
       },
       onStompError: (frame) => {
         console.error('[Chat] Websocket Verbindung fehlerhaft:', frame.headers['message']);
