@@ -87,7 +87,6 @@ public class RouteService {
     public String getAddressCoordinates(String address) {
         // RouteRequest routeRequest = new RouteRequest(new double[][] { start, end });
 
-        System.out.println("inside getAddress");
         String response = restClient.get()
                 .uri("https://api.openrouteservice.org/geocode/search?api_key=" + apiKey + "&text=" + address)
                 // .path("https://api.openrouteservice.org/geocode/search")
@@ -99,7 +98,6 @@ public class RouteService {
                 .retrieve()
                 .body(String.class);
 
-        System.out.println("reponse is:" + response);
         return response;
     }
 

@@ -50,7 +50,6 @@ public class RouteInfo {
     }
 
     public double[][] getStops() {
-        System.out.println("Query: " + Arrays.deepToString(queryCoords));
 
         if (queryCoords == null || queryCoords.length < 3) {
             return null;

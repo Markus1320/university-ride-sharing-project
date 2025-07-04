@@ -66,9 +66,7 @@ public class RouteController {
     @PostMapping("/getPOIs")
     ResponseEntity<String> getPOIs(@RequestBody String request) {
         try {
-            System.out.println(request);
             String response = routeService.getPOIs(request);
-            System.out.println(response);
             return ResponseEntity.ok(response);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
@@ -79,9 +77,7 @@ public class RouteController {
     @GetMapping("/getAddressCoordinates")
     ResponseEntity<String> getAddressCoordinates(@RequestParam("text") String address) {
         try {
-            System.out.println(address);
             String response = routeService.getAddressCoordinates(address);
-            System.out.println(response);
             return ResponseEntity.ok(response);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());

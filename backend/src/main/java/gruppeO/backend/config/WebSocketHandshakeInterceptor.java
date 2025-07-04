@@ -35,13 +35,11 @@ public class WebSocketHandshakeInterceptor implements HandshakeInterceptor {
                                                 Map<String, Object> attributes) throws Exception {
 
                                 try {
-                                                System.out.println("Inside Handshake:");
                                                 String query = request.getURI().getRawQuery();
                                                 String cred = java.net.URLDecoder.decode(query, StandardCharsets.UTF_8);
                                                 String username = cred.split(":", 2)[0];
                                                 String password = cred.split(":", 2)[1];
 
-                                                System.out.println("Handshake:" + username + " " + password);
                                                 UsernamePasswordAuthenticationToken authReq = new UsernamePasswordAuthenticationToken(
                                                                                 username, password);
                                                 Authentication auth = authMan.authenticate(authReq);
