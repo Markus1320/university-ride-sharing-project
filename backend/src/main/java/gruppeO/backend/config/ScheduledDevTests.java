@@ -34,8 +34,9 @@ public class ScheduledDevTests {
         this.userRepository = userRepository;
     }
 
-    @Scheduled(initialDelay = 1000)
+    @Scheduled(initialDelay = 45 * 1000, fixedDelay = 1000)
     public void sendToAnna() {
+        System.out.println("sending to Max");
         LocalDateTime timestamp = LocalDateTime.now();
         simpMessagingTemplate.convertAndSendToUser("Max", "/topic/chat", "hi Markus: "
         + timestamp.toString());
