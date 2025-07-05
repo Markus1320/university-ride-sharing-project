@@ -142,6 +142,7 @@ public class RideRequestService {
         rideRequest.setStartLng(routeCoords[0][0]);
         rideRequest.setEndLat(routeCoords[routeCoords.length - 1][1]);
         rideRequest.setEndLng(routeCoords[routeCoords.length - 1][0]);
+        rideRequest.setWaypoint_indices(routeInfo.getWaypoint_indices());
         rideRequest.setStops(routeInfo.getStops());
         rideRequest.setRouteCoords(routeCoords);
 

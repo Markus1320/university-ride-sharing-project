@@ -1,5 +1,6 @@
 package gruppeO.backend.RideRequest;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
 
@@ -57,10 +58,19 @@ public class RouteService {
             double[][] routeCoords = objectMapper.convertValue(
                     jsonNode.path("features").path(0).path("geometry").path("coordinates"), double[][].class);
 
+            int[] waypoint_indices = objectMapper.convertValue(
+                    jsonNode.path("features").path(0).path("properties").path("way_points"), int[].class);
+            var waypoints = new ArrayList<double[]>();
+            for (int waypoint_index: waypoint_indices) {
+                waypoints.add(routeCoords[waypoint_index]);
+            }
+
             routeInfo.setDistance(distance);
             routeInfo.setDuration(duration);
             routeInfo.setRouteCoords(routeCoords);
             routeInfo.setQueryCoords(coordinates.coordinates());
+            routeInfo.setWaypoint_indices(waypoint_indices);
+            routeInfo.setWaypoints(waypoints.toArray(new double[0][]));
             routeInfo.setRouteGeoJson(response);
 
         } catch (Exception e) {

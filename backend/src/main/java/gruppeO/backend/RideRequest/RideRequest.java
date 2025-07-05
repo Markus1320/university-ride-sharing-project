@@ -29,9 +29,13 @@ public class RideRequest {
     private double endLat;
     private double endLng;
 
-    //Zwischenstopps
+    //Zwischenstopps (snapped waypoints)
     @JdbcTypeCode(SqlTypes.JSON)
     private double[][] stops;
+
+    //Indices der snapped to waypoints in den routeCoords
+    @JdbcTypeCode(SqlTypes.JSON)
+    private int[] waypoint_indices;
 
     private BigDecimal price;
 
@@ -268,6 +272,14 @@ public class RideRequest {
 
     public void setRouteGeoJson(String routeGeoJson) {
         this.routeGeoJson = routeGeoJson;
+    }
+
+    public int[] getWaypoint_indices() {
+        return waypoint_indices;
+    }
+
+    public void setWaypoint_indices(int[] waypoint_indices) {
+        this.waypoint_indices = waypoint_indices;
     }
 }
 

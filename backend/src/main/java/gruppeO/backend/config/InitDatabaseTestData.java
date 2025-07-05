@@ -56,7 +56,7 @@ public class InitDatabaseTestData {
                 newUser.setLastVerificationDate(LocalDateTime.now());
 
                 Account account = new Account();
-                account.setBalance(new BigDecimal(200));
+                account.setBalance(new BigDecimal(4200));
                 account.setUser(newUser);
                 newUser.setAccount(account);
 

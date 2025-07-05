@@ -8,6 +8,8 @@ public class RouteInfo {
     private double duration;
     private String routeGeoJson;
     private double[][] queryCoords;
+    private double[][] waypoints;
+    private int[] waypoint_indices;
 
     public double[][] getRouteCoords() {
         return routeCoords;
@@ -41,6 +43,22 @@ public class RouteInfo {
         this.queryCoords = queryCoords;
     }
 
+    public double[][] getWaypoints() {
+        return waypoints;
+    }
+
+    public void setWaypoints(double[][] waypoints) {
+        this.waypoints = waypoints;
+    }
+
+    public int[] getWaypoint_indices() {
+        return waypoint_indices;
+    }
+
+    public void setWaypoint_indices(int[] waypoint_indices) {
+        this.waypoint_indices = waypoint_indices;
+    }
+
     public void setDistance(double distance) {
         this.distance = distance;
     }
@@ -51,10 +69,10 @@ public class RouteInfo {
 
     public double[][] getStops() {
 
-        if (queryCoords == null || queryCoords.length < 3) {
+        if (waypoints.length < 3) {
             return null;
         }
 
-        return Arrays.copyOfRange(queryCoords, 1, queryCoords.length - 1);
+        return Arrays.copyOfRange(waypoints, 1, waypoints.length - 1);
     }
 }
