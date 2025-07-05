@@ -66,8 +66,8 @@ export class ChatComponent implements OnInit, OnDestroy {
         // Neue Nachrichten erhalten
         this.client.subscribe('/user/topic/chat', message => {
           console.log("Nachricht erhalten:")
-          console.log(message.body);
           const msg: Message = JSON.parse(message.body);
+          console.log(message.body);
           const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
           this.messages[chatPartner + ":" + msg.chatRoomid].push(msg)
           this.readMessages()
@@ -75,8 +75,8 @@ export class ChatComponent implements OnInit, OnDestroy {
         // Zu bearbeitende Nachrichten erhalten
         this.client.subscribe('/user/topic/chat/edited', message => {
           console.log("Zu bearbeitende Nachricht erhalten:")
-          console.log(message.body);
           const msg: Message = JSON.parse(message.body);
+          console.log(message.body);
           const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
           const messageList = this.messages[chatPartner + ":" + msg.chatRoomid]
           const index = messageList.findIndex(m => m.messageId === msg.messageId)
@@ -85,10 +85,11 @@ export class ChatComponent implements OnInit, OnDestroy {
         // Zu löschende Nachrichten erhalten
         this.client.subscribe('/user/topic/chat/deleted', message => {
           console.log("Nachricht gelöscht:")
-          console.log(message.body);
           const msg: Message = JSON.parse(message.body);
+          console.log(message.body);
           const chatPartner = msg.receiver != this.user.username ? msg.receiver : msg.sender
-          this.messages[chatPartner + ":" + msg.chatRoomid] = this.messages[msg.receiver + ":" + msg.chatRoomid].filter(
+          const key = chatPartner + ":" + msg.chatRoomid
+          this.messages[key] = this.messages[key].filter(
             m => m.messageId !== msg.messageId
           );
         });
@@ -103,6 +104,10 @@ export class ChatComponent implements OnInit, OnDestroy {
           for (const message of this.messages[match!]) {
             if(message.sender.toLowerCase() == x.split(":")[0].toLowerCase())
             message.read = true;
+          }
+          if(match == this.selectedPartner && this.editingMessage) {
+            this.newMessage = "";
+            this.editingMessage = null;
           }
         });
         this.readMessages()
