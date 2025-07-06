@@ -3,11 +3,19 @@ package gruppeO.backend.fahrsim;
 import gruppeO.backend.RideRequest.RideRequestRepository;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
+import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Arrays;
+
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+
 
 import gruppeO.backend.RideRequest.RideRequest;
 import gruppeO.backend.RideRequest.RideRequestService;
 import gruppeO.backend.RideRequest.RideRequestStatus;
+import gruppeO.backend.RideRequest.RouteInfo;
 
 
 
@@ -17,9 +25,10 @@ public class FahrSim extends Thread {
 	private final SimpMessagingTemplate simpMessagingTemplate;
 	private final RideRequestService rideRequestService;
 
-	private long totalSimulatedTime = 0;
 	private RideRequest rideRequest;
 	private double[][] routeCoords;
+	private double[] currentPosition;
+	private int currentIndex;
 	private String customerName;
 	private String driverName;
 
@@ -28,6 +37,10 @@ public class FahrSim extends Thread {
 
 	private boolean isSimRunning = false;
 	private boolean isSimPaused = false;
+	private boolean isSimFinished = false;
+
+	private boolean isRecalculating = false;
+	private boolean needRestart = false;
 
 	private int minSpeed;
 	private int maxSpeed;
@@ -51,18 +64,28 @@ public class FahrSim extends Thread {
 		this.isSimRunning = true;
 		sendToUsers("Die Fahrt hat begonnen!");
 
-		for (double[] coord : routeCoords) {
+		while(!isSimFinished) {
 
-			while (this.isSimPaused) {
-				_sleep(500);
+			currentIndex = 0;
+			currentPosition = routeCoords[0];
+			for (double[] coord : routeCoords) {
+
+				while (this.isSimPaused) {
+					_sleep(500);
+
+					if (needRestart) {
+						break;
+					}
+				}
+
+				currentIndex++;
+				currentPosition = coord;
+				sendToUsers("UPDATE:" + coord[0] + ":" + coord[1]);
+				_sleep(simSpeed);
 			}
 
-			sendToUsers("UPDATE:" + coord[0] + ":" + coord[1]);
-			_sleep(simSpeed);
-			totalSimulatedTime += simSpeed;
+			finishRide();
 		}
-
-		finishRide();
 	}
 
 	public void startSim() {
@@ -86,6 +109,11 @@ public class FahrSim extends Thread {
 		}
 
 		if (this.isSimPaused && this.isSimRunning) {
+
+			if (isRecalculating) {
+				sendToUsers("Route wird neuberechnet. Bitte warten Sie!");
+				return;
+			}
 
 			sendToUsers("START");
 
@@ -130,6 +158,36 @@ public class FahrSim extends Thread {
 		rideRequestService.pay(rideRequest);
 		sendToUsers("FINISHED:" + rideRequest.getId()); 
 		FahrSimContainer.rideIdToFahrSimMap.remove(rideRequest.getId());
+		isSimFinished = true;
+		isSimRunning = false;
+	}
+
+	public void recalculate(RouteInfo newRouteInfo, BigDecimal newPrice) {
+		routeCoords = newRouteInfo.getRouteCoords();	
+		rideRequest.updateFromRouteInfo(newRouteInfo, newPrice);
+		initializeMinMaxSpeed();
+		needRestart = true;
+		isRecalculating = false;
+	}
+
+	public double[][] getRemainingWaypointCoords() {
+		int[] waypoint_indices = rideRequest.getWaypoint_indices();
+
+		int firstIndex = 0;
+		for (int waypoint_index: waypoint_indices) {
+			if (currentIndex < waypoint_index) {
+				break;
+			}
+			firstIndex++;
+		}
+
+		var waypointCoords = new ArrayList<double[]>();
+		for (int i = firstIndex; i < waypoint_indices.length; i++) {
+			waypointCoords.add(routeCoords[i]);
+		}
+		
+		System.out.println(firstIndex + " " + Arrays.toString(waypoint_indices) + " " +Arrays.deepToString(waypointCoords.toArray(new double[0][])));
+		return waypointCoords.toArray(new double[0][]);
 	}
 
 	private void _sleep(int ms) {
@@ -149,5 +207,25 @@ public class FahrSim extends Thread {
 		maxSpeed = 3 * 1000 / len;
 		simSpeed = (minSpeed + maxSpeed) / 2;
 
+	}
+
+	public boolean isSimPaused() {
+		return isSimPaused();
+	}
+
+	public boolean isSimFinished() {
+		return isSimFinished;
+	}
+
+	public boolean isSimRunning() {
+		return isSimRunning;
+	}
+
+	public double[] getCurrentPosition() {
+		return currentPosition;
+	}
+
+	public CarClass getCarClass() {
+		return rideRequest.getCarClass();
 	}
 }

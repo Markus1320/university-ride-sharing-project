@@ -3,7 +3,8 @@ import { LatLngTuple, Map, Marker, Point, icon, marker } from 'leaflet';
 import { Position } from 'geojson';
 import { Client } from '@stomp/stompjs';
 import { backendUrlWs } from '../../../environments/environment';
-
+import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import { FahrsimServiceService } from '../../service/fahrsim-service.service';
 @Component({
   selector: 'app-fahrsim',
   standalone: false,
@@ -13,6 +14,7 @@ import { backendUrlWs } from '../../../environments/environment';
 export class FahrsimComponent {
   @Input() map!: Map;
   @Input() routeCoords!: Position[];
+  stops!: Position[];
 
   protected isSimFinished: boolean = false;
   protected isSimRunning: boolean = false;
@@ -34,14 +36,18 @@ export class FahrsimComponent {
 
   private client!: Client;
 
-  constructor() { }
+  constructor(private fahrsimService: FahrsimServiceService) {
+  }
+
 
   ngAfterViewInit() {
     this.carMarker = marker([this.routeCoords[0][1], this.routeCoords[0][0]], { icon: this.carIcon, opacity: 0 })
     this.carMarker.addTo(this.map);
+
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
     const credentials = encodeURI(`${username}:${password}`)
+
     this.client = new Client({
       brokerURL: backendUrlWs + '/ws?' + credentials,
       onConnect: () => {
@@ -54,7 +60,6 @@ export class FahrsimComponent {
         this.client.publish({ destination: '/app/send', body: 'REGISTER' });
       },
     });
-
     this.client.activate();
   }
 
@@ -66,6 +71,7 @@ export class FahrsimComponent {
 
   startSim() {
 
+    console.log(this.stops);
     if (this.isSimPaused && this.isSimRunning) {
       this.isSimPaused = false;
       return;
@@ -79,6 +85,10 @@ export class FahrsimComponent {
 
   pauseSim() {
     this.isSimPaused = true;
+    this.fahrsimService.getRemainingWaypointCoords().subscribe(
+      (next) => {this.stops = next},
+      (error) => {this.infoMessage = error.error}
+    )
   }
 
   sleep(ms: number) {
@@ -130,4 +140,6 @@ export class FahrsimComponent {
     this.map.setView(coord);
 
   }
+
+  drop(event: CdkDragDrop<Position[]>) { moveItemInArray(this.stops, event.previousIndex, event.currentIndex); }
 }

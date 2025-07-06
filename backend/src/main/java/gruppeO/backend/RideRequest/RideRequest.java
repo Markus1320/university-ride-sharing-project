@@ -97,6 +97,22 @@ public class RideRequest {
         this.driverRating = driverRating;
     }
 
+    public void updateFromRouteInfo(RouteInfo newRouteInfo, BigDecimal newPrice) {
+        this.routeGeoJson = newRouteInfo.getRouteGeoJson();
+        this.routeCoords = newRouteInfo.getRouteCoords();
+        this.distanceRQ = newRouteInfo.getDistance();
+        this.durationRQ = newRouteInfo.getDuration();
+        this.waypoint_indices = newRouteInfo.getWaypoint_indices();
+        this.stops = newRouteInfo.getStops();
+
+        this.startLat = this.routeCoords[0][1];
+        this.startLng = this.routeCoords[0][0];
+        this.endLat = this.routeCoords[this.routeCoords.length - 1][1];
+        this.endLng = this.routeCoords[this.routeCoords.length - 1][0];
+
+        this.price = newPrice;
+    }
+
     //Getter und Setter
 
 

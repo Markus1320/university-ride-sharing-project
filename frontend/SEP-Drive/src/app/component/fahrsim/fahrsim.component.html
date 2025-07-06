@@ -15,3 +15,9 @@
 <div class="sim-toolbar">
 <app-rating *ngIf="isSimFinished" [rideRequestId]="rideRequestId"></app-rating>
 </div>
+<div *ngIf="isSimPaused"class="stops-menu">
+<div cdkDropList class="example-list" (cdkDropListDropped)="drop($event)">
+  <div class="example-box" *ngFor="let point of stops" cdkDrag>stop: {{point}}</div>
+</div>
+</div>
+

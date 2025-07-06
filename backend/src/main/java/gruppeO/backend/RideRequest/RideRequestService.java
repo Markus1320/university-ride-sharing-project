@@ -9,6 +9,8 @@ import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
+import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
+
 import org.springframework.context.annotation.Lazy;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
@@ -196,6 +198,20 @@ public class RideRequestService {
         return BigDecimal.valueOf(rate*distance / 1000).setScale(2, RoundingMode.HALF_UP);
     }
 
+    public BigDecimal calculatePrice(CarClass carClass ,double distance){
+        double rate=0;
+        switch(carClass) {
+            case SMALL:
+                rate=1.0;
+                break;
+            case MEDIUM:
+                rate=2.0;
+                break;
+            case DELUXE:
+                rate=10.0;
+        }
+        return BigDecimal.valueOf(rate*distance / 1000).setScale(2, RoundingMode.HALF_UP);
+    }
 
 
 public void endDrive(RideRequest rideRequest) {
