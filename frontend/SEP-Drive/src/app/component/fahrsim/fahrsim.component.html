@@ -12,12 +12,23 @@
     <p>Info: {{infoMessage}}</p>
 </div>
 </div>
-<div class="sim-toolbar">
+<div *ngIf="isSimFinished" class="sim-toolbar">
 <app-rating *ngIf="isSimFinished" [rideRequestId]="rideRequestId"></app-rating>
 </div>
 <div *ngIf="isSimPaused"class="stops-menu">
 <div cdkDropList class="example-list" (cdkDropListDropped)="drop($event)">
-  <div class="example-box" *ngFor="let point of stops" cdkDrag>stop: {{point}}</div>
+<div class="example-box" style="cursor: pointer;">
+      <img class=stop-menu-img src="assets/car-svgrepo-com.svg"/>
+{{waypoints[0]}}</div>
+  <div class="example-box" *ngFor="let point of stops" cdkDrag>
+      <img class=stop-menu-img src="assets/drag-svgrepo-com.svg"/>
+      <img class=stop-menu-img src="assets/marker-icon-2x-yellow.png"/>
+{{point}}</div>
+<div class="example-box" style="cursor: pointer;">
+      <img class=stop-menu-img src="assets/marker-icon-2x-red.png"/>
+{{waypoints[waypoints.length - 1]}}</div>
+
 </div>
+<button [disabled]="disableRecalculate" (click)="buttonRecalculateRoute()">Route neu-berechnen</button>
 </div>
 

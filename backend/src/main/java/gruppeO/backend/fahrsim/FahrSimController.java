@@ -2,6 +2,7 @@ package gruppeO.backend.fahrsim;
 
 import java.math.BigDecimal;
 import java.security.Principal;
+import java.util.Arrays;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -84,7 +85,6 @@ public class FahrSimController {
 		}
 	}
 
-
 	@GetMapping("/api/fahrsim/getRemainingWaypointCoords")
 	ResponseEntity<double[][]> getRemainingWaypointCoords(Principal principal) {
 		FahrSim fahrSim;
@@ -101,8 +101,8 @@ public class FahrSimController {
 		return new ResponseEntity<double[][]>(result, HttpStatus.OK);
 	}
 
-	@PostMapping("/api/fahrsim/recalculate")
-	ResponseEntity<String> recalculate(@RequestBody RouteRequest coordinates, Principal principal) {
+	@PostMapping("/api/fahrsim/recalculateRoute")
+	ResponseEntity<String> recalculateRoute(@RequestBody RouteRequest coordinates, Principal principal) {
 		FahrSim fahrSim;
 		RouteInfo newRouteInfo;
 		BigDecimal newPrice;
@@ -114,9 +114,10 @@ public class FahrSimController {
 			fahrSim = fahrSimContainer.getFahrSimByUserId(userId);
 			if (!fahrSim.isSimPaused()){throw new IllegalArgumentException("Die Fahrt hat noch nicht begonnen!");}
 			if (!fahrSim.isSimPaused()){throw new IllegalArgumentException("Die Fahrt ist nicht pausiert!");}
-			if (!fahrSim.isSimFinished()){throw new IllegalArgumentException("Die Fahrt ist bereits beendet!");}
+			if (fahrSim.isSimFinished()){throw new IllegalArgumentException("Die Fahrt ist bereits beendet!");}
 
-			if (!fahrSim.getCurrentPosition().equals(coordinates.coordinates()[0])){throw new IllegalArgumentException("Aktuelle Position ist falsch!");}
+			System.out.println("[Recalculate] coordinates: " + Arrays.deepToString(coordinates.coordinates()) + " " + fahrSim.getCurrentPosition()[0] + " " + fahrSim.getCurrentPosition()[1]);
+			if (!Arrays.equals(fahrSim.getCurrentPosition(), coordinates.coordinates()[0])){throw new IllegalArgumentException("Aktuelle Position ist falsch!");}
 
 			newRouteInfo = routeService.getRoute(coordinates);	
 			
@@ -128,6 +129,7 @@ public class FahrSimController {
 			return ResponseEntity.badRequest().body(e.getMessage());
 		}	
 		
+		System.out.println("[Recalculate] Just before fahrsim call " + Arrays.deepToString(coordinates.coordinates()));
 		fahrSim.recalculate(newRouteInfo, newPrice);
 		return ResponseEntity.ok(newRouteInfo.getRouteGeoJson());
 

@@ -1,5 +1,5 @@
 <div class="ride-progress-container">
-<app-map *ngIf="hasActive" class="ride-progress-map" [route]="currentRoute" [showFahrSim]="true"></app-map>
+<app-map *ngIf="hasActive" class="ride-progress-map" [route]="currentRoute" [showFahrSim]="true" (routeChanged)="onRouteChange()"></app-map>
 <p *ngIf="!hasActive">Keine aktive Fahranfrage</p>
 </div>
 

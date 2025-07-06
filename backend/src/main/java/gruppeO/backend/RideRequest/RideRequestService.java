@@ -309,4 +309,7 @@ public void pay(RideRequest rideRequest) {
         return dtos;
     }
 
+    public void saveRideRequest(RideRequest rideRequest) {
+        repository.save(rideRequest);
+    }
 }

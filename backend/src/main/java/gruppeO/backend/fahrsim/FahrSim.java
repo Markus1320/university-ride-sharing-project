@@ -65,27 +65,31 @@ public class FahrSim extends Thread {
 		sendToUsers("Die Fahrt hat begonnen!");
 
 		while(!isSimFinished) {
+			runSim();
+		}
+	}
 
-			currentIndex = 0;
-			currentPosition = routeCoords[0];
-			for (double[] coord : routeCoords) {
+	private void runSim() {
+		currentIndex = 0;
+		currentPosition = routeCoords[0];
+		for (double[] coord : routeCoords) {
 
-				while (this.isSimPaused) {
-					_sleep(500);
+			while (this.isSimPaused) {
+				_sleep(500);
 
-					if (needRestart) {
-						break;
-					}
+				if (needRestart) {
+					needRestart = false;
+					return;
 				}
-
-				currentIndex++;
-				currentPosition = coord;
-				sendToUsers("UPDATE:" + coord[0] + ":" + coord[1]);
-				_sleep(simSpeed);
 			}
 
-			finishRide();
+			currentIndex++;
+			currentPosition = coord;
+			sendToUsers("UPDATE:" + coord[0] + ":" + coord[1]);
+			_sleep(simSpeed);
 		}
+
+		finishRide();
 	}
 
 	public void startSim() {
@@ -165,8 +169,10 @@ public class FahrSim extends Thread {
 	public void recalculate(RouteInfo newRouteInfo, BigDecimal newPrice) {
 		routeCoords = newRouteInfo.getRouteCoords();	
 		rideRequest.updateFromRouteInfo(newRouteInfo, newPrice);
+		rideRequestService.saveRideRequest(rideRequest);
 		initializeMinMaxSpeed();
 		needRestart = true;
+		sendToUsers("UPDATE-ROUTE"); 
 		isRecalculating = false;
 	}
 
@@ -182,11 +188,13 @@ public class FahrSim extends Thread {
 		}
 
 		var waypointCoords = new ArrayList<double[]>();
+		waypointCoords.add(currentPosition);
 		for (int i = firstIndex; i < waypoint_indices.length; i++) {
-			waypointCoords.add(routeCoords[i]);
+			waypointCoords.add(routeCoords[waypoint_indices[i]]);
 		}
 		
 		System.out.println(firstIndex + " " + Arrays.toString(waypoint_indices) + " " +Arrays.deepToString(waypointCoords.toArray(new double[0][])));
+		System.out.println(routeCoords[firstIndex]);
 		return waypointCoords.toArray(new double[0][]);
 	}
 
@@ -210,7 +218,7 @@ public class FahrSim extends Thread {
 	}
 
 	public boolean isSimPaused() {
-		return isSimPaused();
+		return isSimPaused;
 	}
 
 	public boolean isSimFinished() {
@@ -227,5 +235,9 @@ public class FahrSim extends Thread {
 
 	public CarClass getCarClass() {
 		return rideRequest.getCarClass();
+	}
+
+	public String getGeoJson() {
+		return rideRequest.getRouteGeoJson();
 	}
 }

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, Output } from '@angular/core';
 import * as leaflet from 'leaflet';
 import { Feature, LineString, Point, Position } from 'geojson';
 
@@ -43,6 +43,7 @@ export class MapComponent implements AfterViewInit {
   }
 
   @Input("showFahrSim") public showFahrSim: boolean = false;
+  @Output() routeChanged = new EventEmitter();
   ngAfterViewInit() {
     this.markerIcon = leaflet.icon({
       iconUrl: 'assets/marker-icon-2x-yellow.png',
