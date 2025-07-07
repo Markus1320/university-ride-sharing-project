@@ -35,6 +35,7 @@ import { DriverLeaderboardComponent } from "./component/driver-leaderboard/drive
 import { StatisticsComponent } from "./component/statistics/statistics.component";
 import { StatisticsServiceService } from "./service/statistics-service.service";
 import { DragDropModule } from '@angular/cdk/drag-drop';
+import { FahrsimLiveChangeComponent } from './component/fahrsim-live-change/fahrsim-live-change.component';
 
 @NgModule({
   declarations: [
@@ -49,6 +50,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
     NavBarComponent,
     RideRequestComponent,
     FahrsimComponent,
+    FahrsimLiveChangeComponent,
     RideProgressComponent,
     RideRequestSelectionComponent,
     PositionSelectionComponent,

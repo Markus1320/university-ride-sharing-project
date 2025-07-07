@@ -3,7 +3,6 @@ import { LatLngTuple, Map, Marker, Point, icon, marker } from 'leaflet';
 import { Position } from 'geojson';
 import { Client } from '@stomp/stompjs';
 import { backendUrlWs } from '../../../environments/environment';
-import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { FahrsimServiceService } from '../../service/fahrsim-service.service';
 @Component({
   selector: 'app-fahrsim',
@@ -14,8 +13,6 @@ import { FahrsimServiceService } from '../../service/fahrsim-service.service';
 export class FahrsimComponent {
   @Input() map!: Map;
   @Input() routeCoords!: Position[];
-  waypoints: [number, number][] = [];
-  stops!: [number, number][];
 
   @Output() routeChanged = new EventEmitter();
   protected isSimFinished: boolean = false;
@@ -24,7 +21,6 @@ export class FahrsimComponent {
 
   protected simSpeed: number = 50;
 
-  protected disableRecalculate: boolean = false;
   protected rideRequestId: number = NaN;
   private carIcon = icon({
     iconUrl: 'assets/car-svgrepo-com.svg',
@@ -38,10 +34,6 @@ export class FahrsimComponent {
   protected infoMessage: String = ""
 
   private client!: Client;
-
-  constructor(private fahrsimService: FahrsimServiceService) {
-  }
-
 
   ngAfterViewInit() {
     this.carMarker = marker([this.routeCoords[0][1], this.routeCoords[0][0]], { icon: this.carIcon, opacity: 0 })
@@ -87,16 +79,6 @@ export class FahrsimComponent {
 
   pauseSim() {
     this.isSimPaused = true;
-    this.fahrsimService.getRemainingWaypointCoords().subscribe({
-      next: (waypoints) => {
-        this.waypoints = waypoints;
-        this.stops = [];
-        for (let i = 1; i < waypoints.length - 1; i++) {
-          this.stops.push(waypoints[i]);
-        }
-      },
-      error: (error) => { this.infoMessage = error.error }
-    })
   }
 
   sleep(ms: number) {
@@ -111,19 +93,6 @@ export class FahrsimComponent {
     this.client.publish({ destination: '/app/send', body: 'PAUSE' });
   }
 
-  buttonRecalculateRoute() {
-    this.disableRecalculate = true;
-    this.fahrsimService.recalculateRoute(this.waypoints).subscribe({
-      next: () => { this.infoMessage = "Route neu-berechnet!"; this.disableRecalculate = false; },
-      error: (error) => {
-        this.infoMessage = error.error;
-        console.log(error.error);
-        this.disableRecalculate = false;
-      }
-    }
-    )
-
-  }
   parse(message: String) {
     if (message === "START") {
       this.startSim();
@@ -166,14 +135,4 @@ export class FahrsimComponent {
 
   }
 
-  drop(event: CdkDragDrop<Position[]>) {
-    moveItemInArray(this.stops, event.previousIndex, event.currentIndex);
-    this.waypoints = [this.waypoints[0], ...this.stops, this.waypoints[this.waypoints.length - 1]];
-    console.log(this.waypoints);
-  }
-
-  deleteStop(index: number) {
-    this.stops.splice(index, 1);
-    this.waypoints.splice(index + 1, 1);
-  }
 }
