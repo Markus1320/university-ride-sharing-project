@@ -20,10 +20,17 @@
 <div class="example-box" style="cursor: pointer;">
       <img class=stop-menu-img src="assets/car-svgrepo-com.svg"/>
 {{waypoints[0]}}</div>
-  <div class="example-box" *ngFor="let point of stops" cdkDrag>
+  @for (stop of stops; track $index) {
+  <div class="example-box" cdkDrag>
       <img class=stop-menu-img src="assets/drag-svgrepo-com.svg"/>
       <img class=stop-menu-img src="assets/marker-icon-2x-yellow.png"/>
-{{point}}</div>
+      <p>{{stop}}</p>
+      <div style="flex-grow: 1;"></div>
+      <button (click)="deleteStop($index)" style="">
+      <img class=stop-menu-img src="assets/delete-one-svgrepo-com.svg"/>
+      </button>
+  </div>
+  }
 <div class="example-box" style="cursor: pointer;">
       <img class=stop-menu-img src="assets/marker-icon-2x-red.png"/>
 {{waypoints[waypoints.length - 1]}}</div>

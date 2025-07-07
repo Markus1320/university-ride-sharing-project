@@ -115,9 +115,11 @@ export class FahrsimComponent {
     this.disableRecalculate = true;
     this.fahrsimService.recalculateRoute(this.waypoints).subscribe({
       next: () => { this.infoMessage = "Route neu-berechnet!"; this.disableRecalculate = false; },
-      error: (error) => { this.infoMessage = error.error;
+      error: (error) => {
+        this.infoMessage = error.error;
         console.log(error.error);
-        this.disableRecalculate = false;}
+        this.disableRecalculate = false;
+      }
     }
     )
 
@@ -166,6 +168,12 @@ export class FahrsimComponent {
 
   drop(event: CdkDragDrop<Position[]>) {
     moveItemInArray(this.stops, event.previousIndex, event.currentIndex);
-    this.waypoints = [this.waypoints[0], ...this.stops, this.waypoints[this.waypoints.length -1]];
-    console.log(this.waypoints); }
+    this.waypoints = [this.waypoints[0], ...this.stops, this.waypoints[this.waypoints.length - 1]];
+    console.log(this.waypoints);
+  }
+
+  deleteStop(index: number) {
+    this.stops.splice(index, 1);
+    this.waypoints.splice(index + 1, 1);
+  }
 }
