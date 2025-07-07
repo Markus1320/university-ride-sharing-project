@@ -15,4 +15,4 @@
 <div *ngIf="isSimFinished" class="sim-toolbar">
 <app-rating *ngIf="isSimFinished" [rideRequestId]="rideRequestId"></app-rating>
 </div>
-<app-fahrsim-live-change *ngIf="isSimPaused"></app-fahrsim-live-change>
+<app-fahrsim-live-change *ngIf="isSimPaused && isCustomer"></app-fahrsim-live-change>

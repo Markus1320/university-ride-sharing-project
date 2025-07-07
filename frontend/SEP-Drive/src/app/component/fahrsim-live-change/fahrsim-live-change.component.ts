@@ -2,6 +2,8 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FahrsimServiceService } from '../../service/fahrsim-service.service';
 import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Position } from 'geojson';
+import { PositionSelectionOption } from '../../model/PositionSelectionOption';
+import { UserRole } from '../../model/UserRole';
 
 @Component({
   selector: 'app-fahrsim-live-change',
@@ -14,7 +16,7 @@ export class FahrsimLiveChangeComponent {
   stops!: [number, number][];
 
   protected disableRecalculate: boolean = false;
-  protected infoMessage: String = ""
+  protected routeErrorMsg: String = ""
 
   constructor(private fahrsimService: FahrsimServiceService) {
   }
@@ -32,7 +34,7 @@ export class FahrsimLiveChangeComponent {
           this.stops.push(waypoints[i]);
         }
       },
-      error: (error) => { this.infoMessage = error.error }
+      error: (error) => { this.routeErrorMsg = error.error }
     })
   }
 
@@ -50,14 +52,49 @@ export class FahrsimLiveChangeComponent {
   buttonRecalculateRoute() {
     this.disableRecalculate = true;
     this.fahrsimService.recalculateRoute(this.waypoints).subscribe({
-      next: () => { this.infoMessage = "Route neu-berechnet!"; this.disableRecalculate = false; },
+      next: () => { this.routeErrorMsg = "Route neu-berechnet!"; this.disableRecalculate = false; },
       error: (error) => {
-        this.infoMessage = error.error;
+        this.routeErrorMsg = error.error;
         console.log(error.error);
         this.disableRecalculate = false;
       }
     }
     )
+  }
+
+  //Insertion
+  protected readonly PointSelectionOption = PositionSelectionOption;
+  stopCoordToBeInserted!: [number, number];
+  hasValidStop : boolean = false;
+  stopErrorMsg : string = '';
+
+  addStop() {
+    const found = this.waypoints.find(element => (element[0] === this.stopCoordToBeInserted[0]) && (element[1] === this.stopCoordToBeInserted[1]));
+    if (found) {
+      console.log("found" + found)
+      console.log(this.waypoints)
+      this.stopErrorMsg = "Zwischenstopp existiert bereits!";
+      this.hasValidStop = false;
+      return;
+    }
+    this.stops.push(this.stopCoordToBeInserted);
+    this.waypoints.splice(this.waypoints.length - 1, 0, this.stopCoordToBeInserted);
+  }
+  onStopError(error : string) {
+    this.hasValidStop = false;
+    this.stopErrorMsg = error;
+  }
+
+  onStopEntered(coordinates : [number, number])
+  {
+    console.log(this.stopCoordToBeInserted)
+    this.stopCoordToBeInserted = [...coordinates];
+    this.hasValidStop = true;
+    this.resetErrors();
+  }
+
+  resetErrors() {
+    this.stopErrorMsg = '';
   }
 
 }

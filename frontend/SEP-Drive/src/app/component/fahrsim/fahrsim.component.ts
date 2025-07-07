@@ -4,6 +4,7 @@ import { Position } from 'geojson';
 import { Client } from '@stomp/stompjs';
 import { backendUrlWs } from '../../../environments/environment';
 import { FahrsimServiceService } from '../../service/fahrsim-service.service';
+
 @Component({
   selector: 'app-fahrsim',
   standalone: false,
@@ -15,6 +16,9 @@ export class FahrsimComponent {
   @Input() routeCoords!: Position[];
 
   @Output() routeChanged = new EventEmitter();
+
+  protected isCustomer!: boolean;
+
   protected isSimFinished: boolean = false;
   protected isSimRunning: boolean = false;
   protected isSimPaused: boolean = false;
@@ -41,6 +45,12 @@ export class FahrsimComponent {
 
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
+    const userRole = sessionStorage.getItem("role");
+
+    if (userRole === "CUSTOMER") {
+      this.isCustomer = true;
+    }
+
     const credentials = encodeURI(`${username}:${password}`)
 
     this.client = new Client({
