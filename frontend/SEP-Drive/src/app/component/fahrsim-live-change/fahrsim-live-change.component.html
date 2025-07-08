@@ -2,12 +2,22 @@
 
   <div class=fahrsim-stops>
   <div class="fahrsim-label">Zwischenstopps</div>
-  <app-position-selection [firstSelectedOption]="PointSelectionOption.CURRENTPOSITION"
+  <app-position-selection [firstSelectedOption]="PointSelectionOption.POI"
                           (positionChange) = "onStopEntered($event)"
                           (positionError) = "onStopError($event)"/>
   <div *ngIf="!hasValidStop" [textContent]="stopErrorMsg" class="fahrsim-error"></div>
   </div>
   <button class="route-button" [disabled]="disableRecalculate || !hasValidStop" (click)="addStop()"> Zwischenstopp hinzufügen</button>
+
+  <div class=fahrsim-stops>
+  <div class="fahrsim-label">Ziel</div>
+  <app-position-selection [firstSelectedOption]="PointSelectionOption.POI"
+                          (positionChange) = "onEndEntered($event)"
+                          (positionError) = "onEndError($event)"/>
+  <div *ngIf="!hasValidEnd" [textContent]="endErrorMsg" class="fahrsim-error"></div>
+  </div>
+  <button class="route-button" [disabled]="disableRecalculate || !hasValidEnd" (click)="changeEnd()"> Ziel ändern</button>
+
 <div cdkDropList class="example-list" (cdkDropListDropped)="drop($event)">
 <div class="example-box" style="cursor: pointer;">
       <img class=stop-menu-img src="assets/car-svgrepo-com.svg"/>

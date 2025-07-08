@@ -65,8 +65,8 @@ export class FahrsimLiveChangeComponent {
   //Insertion
   protected readonly PointSelectionOption = PositionSelectionOption;
   stopCoordToBeInserted!: [number, number];
-  hasValidStop : boolean = false;
-  stopErrorMsg : string = '';
+  hasValidStop: boolean = false;
+  stopErrorMsg: string = '';
 
   addStop() {
     const found = this.waypoints.find(element => (element[0] === this.stopCoordToBeInserted[0]) && (element[1] === this.stopCoordToBeInserted[1]));
@@ -80,21 +80,41 @@ export class FahrsimLiveChangeComponent {
     this.stops.push(this.stopCoordToBeInserted);
     this.waypoints.splice(this.waypoints.length - 1, 0, this.stopCoordToBeInserted);
   }
-  onStopError(error : string) {
+  onStopError(error: string) {
     this.hasValidStop = false;
     this.stopErrorMsg = error;
   }
 
-  onStopEntered(coordinates : [number, number])
-  {
+  onStopEntered(coordinates: [number, number]) {
     console.log(this.stopCoordToBeInserted)
     this.stopCoordToBeInserted = [...coordinates];
     this.hasValidStop = true;
-    this.resetErrors();
-  }
-
-  resetErrors() {
     this.stopErrorMsg = '';
   }
 
+  endCoordToBeInserted!: [number, number];
+  hasValidEnd: boolean = false;
+  endErrorMsg: string = '';
+
+  onEndError(error: string) {
+    this.hasValidEnd = false;
+    this.endErrorMsg = error;
+  }
+
+  onEndEntered(coordinates: [number, number]) {
+    this.endCoordToBeInserted = [...coordinates];
+    this.hasValidEnd = true;
+    this.endErrorMsg = '';
+  }
+
+  changeEnd() {
+    let currentEnd = this.waypoints[this.waypoints.length - 1];
+    if (this.endCoordToBeInserted[0] == currentEnd[0] && this.endCoordToBeInserted[1] == currentEnd[1]) {
+      this.endErrorMsg = "Ziel ist identisch!";
+      this.hasValidEnd = false;
+      return;
+    }
+
+    this.waypoints[this.waypoints.length - 1] = this.endCoordToBeInserted;
+  }
 }
