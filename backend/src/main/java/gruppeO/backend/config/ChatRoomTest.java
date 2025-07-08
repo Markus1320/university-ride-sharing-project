@@ -5,10 +5,9 @@ import gruppeO.backend.Chat.ChatRoomRepository;
 import gruppeO.backend.Chat.Message;
 import gruppeO.backend.Chat.MessageRepository;
 import gruppeO.backend.benutzerverwaltung.User;
-
 import gruppeO.backend.benutzerverwaltung.UserRepository;
-
 import org.springframework.stereotype.Component;
+import java.time.LocalDateTime;
 
 
 @Component
@@ -43,6 +42,7 @@ public class ChatRoomTest {
         message.setContent("Hallo, kannst du mich fahren?");
         message.setChatRoom(chatRoom);
         message.setReceiver(lisa);
+        message.setDate(LocalDateTime.of(2025,7,18,12,0));
         messageRepository.save(message);
 
         Message message1 = new Message();
@@ -51,6 +51,7 @@ public class ChatRoomTest {
         message1.setContent("Ja, klar");
         message1.setChatRoom(chatRoom);
         message1.setReceiver(max);
+        message1.setDate(LocalDateTime.of(2025,7,18,12,3));
         messageRepository.save(message1);
 
         Message message2 = new Message();
@@ -59,6 +60,7 @@ public class ChatRoomTest {
         message2.setContent("Ich verspäte mich etwas");
         message2.setChatRoom(chatRoom);
         message2.setReceiver(lisa);
+        message2.setDate(LocalDateTime.of(2025,7,18,12,15));
         messageRepository.save(message2);
 
         Message message3 = new Message();
@@ -67,6 +69,7 @@ public class ChatRoomTest {
         message3.setContent("Nicht schlimm!");
         message3.setChatRoom(chatRoom);
         message3.setReceiver(max);
+        message3.setDate(LocalDateTime.of(2025,7,18,12,19));
         messageRepository.save(message3);
 
 /*
