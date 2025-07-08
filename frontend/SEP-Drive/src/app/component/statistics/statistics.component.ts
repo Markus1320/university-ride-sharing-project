@@ -1,4 +1,6 @@
 import {Component, OnInit} from '@angular/core';
+import {StatisticsServiceService} from "../../service/statistics-service.service";
+import {Statistics} from "../../model/Statistics";
 
 enum RangeOption {
   DAILY = "Tag",
@@ -23,74 +25,16 @@ export class StatisticsComponent implements OnInit {
   colorScheme = 'vivid';
   rangeOption : RangeOption = RangeOption.DAILY;
   statisticOption : StatisticOption = StatisticOption.MONEY;
+  selectedMonth : string = "Januar";
+  selectedYear : number = 2025;
   availableYears : number[] = [];
   yearCount : number = 25;
   availableMonths : Map<string, number> = new Map<string, number>();
 
-  monthlyData = [
-    {
-      "name": "Januar",
-      "value": 1200
-    },
-    {
-      "name": "Februar",
-      "value": 950
-    },
-    {
-      "name": "März",
-      "value": 1120
-    },
-    {
-      "name": "April",
-      "value": 1340
-    },
-    {
-      "name": "Mai",
-      "value": 880
-    },
-    {
-      "name": "Juni",
-      "value": 1200
-    },
-    {
-      "name": "Juli",
-      "value": 950
-    },
-    {
-      "name": "August",
-      "value": 1120
-    },
-    {
-      "name": "September",
-      "value": 1340
-    },
-    {
-      "name": "Oktober",
-      "value": 880
-    },
-    {
-      "name": "November",
-      "value": 1340
-    },
-    {
-      "name": "Dezember",
-      "value": 880
-    },
-  ];
-
-  dailyData = [
-    {
-      "name": "01",
-      "value": 1200
-    },
-    {
-      "name": "02",
-      "value": 950
-    }
-  ];
+  constructor(private statisticService : StatisticsServiceService) {
+  }
 
   ngOnInit(): void {
-    this.data = this.dailyData;
 
     for (let i: number = 2025; i > 2025-this.yearCount; i--) {
       this.availableYears.push(i);
@@ -108,13 +52,70 @@ export class StatisticsComponent implements OnInit {
     this.availableMonths.set("Oktober", 10);
     this.availableMonths.set("November", 11);
     this.availableMonths.set("Dezember", 12);
+
+    this.updateData();
+  }
+
+  updateData() {
+    switch (this.rangeOption) {
+
+      case RangeOption.DAILY: {
+        const month = this.availableMonths.get(this.selectedMonth);
+        if(month == undefined) return;
+
+        this.statisticService.getDailyStatistics(month, this.selectedYear).subscribe({
+          next: (value : Statistics[]) => {
+            this.applyData(value);
+          }
+        })
+        break;
+      }
+      case RangeOption.MONTHLY: {
+        this.statisticService.getMonthlyStatistics(this.selectedYear).subscribe({
+          next: (value : Statistics[]) => {
+            this.applyData(value);
+          }
+        })
+        break;
+      }
+    }
+  }
+
+  applyData(currentData : Statistics[]) {
+    let i = 1;
+    this.data = [];
+    for(let statistic of currentData) {
+      this.data.push({
+        "name": i,
+        "value": this.getStatisticValue(statistic)
+      });
+      i++;
+    }
+  }
+
+  getStatisticValue(statistic : Statistics) {
+    switch (this.statisticOption) {
+      case StatisticOption.MONEY: return statistic.earnings;
+      case StatisticOption.DISTANCE: return statistic.distance;
+      case StatisticOption.DURATION: return statistic.duration;
+      case StatisticOption.RATING: return statistic.rating;
+    }
   }
 
   onRangeOptionChanged() {
-    this.data = this.rangeOption == RangeOption.DAILY ? this.dailyData : this.monthlyData;
+    this.updateData();
   }
 
   onStatisticOptionChanged() {
+    this.updateData();
+  }
+
+  onMonthOptionChanged() {
+    this.updateData();
+  }
+
+  onYearOptionChanged() {
+    this.updateData();
   }
 
   getRangeOptions() {

@@ -82,9 +82,9 @@ export class DriverLeaderboardComponent implements OnInit {
       case SortOption.NAME: {
         this.drivers.sort((a, b) => {
           if(this.isAsc)
-            return this.compare(a.id, b.id);
+            return this.compare(a.firstName+a.lastName, b.firstName+b.lastName);
 
-          return this.compare(b.id, a.id);
+          return this.compare(b.firstName+b.lastName, a.firstName+a.lastName);
         })
         break;
       }

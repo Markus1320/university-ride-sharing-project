@@ -9,11 +9,11 @@
       <option *ngFor="let rangeOption of getRangeOptions()" [textContent]="rangeOption"></option>
     </select>
 
-    <select class="input-field settings-field" *ngIf="rangeOption == RangeOption.DAILY">
+    <select class="input-field settings-field" [(ngModel)]="selectedMonth" *ngIf="rangeOption == RangeOption.DAILY" (ngModelChange)="onMonthOptionChanged()">
       <option *ngFor="let month of availableMonths.keys()" [textContent]="month"></option>
     </select>
 
-    <select class="input-field settings-field">
+    <select class="input-field settings-field" [(ngModel)]="selectedYear" (ngModelChange)="onYearOptionChanged()">
       <option *ngFor="let year of availableYears" [textContent]="year"></option>
     </select>
   </div>
