@@ -27,14 +27,8 @@ public class StatisticsService {
         List<RideHistory> rides = rideHistoryRepository.findByEndTimeBetween(start, end);
 
         // Gruppierung nach Monat
-        Map<Integer, List<RideHistory>> grouped = new HashMap<>();
-        for (RideHistory ride : rides) {
-            int month = ride.getEndTime().getMonthValue();
-            if (!grouped.containsKey(month)) {
-                grouped.put(month, new ArrayList<>());
-            }
-            grouped.get(month).add(ride);
-        }
+        Map<Integer, List<RideHistory>> grouped = rides.stream()
+                .collect(Collectors.groupingBy(ride -> ride.getEndTime().getMonthValue()));
 
         // Ergebnisliste
         List<MonthlyStatisticDTO> statistics = new ArrayList<>();
@@ -69,7 +63,6 @@ public class StatisticsService {
 
             statistics.add(dto);
         }
-
         return statistics;
 
     }
@@ -82,19 +75,13 @@ public class StatisticsService {
         List<RideHistory> rides = rideHistoryRepository.findByEndTimeBetween(start, end);
 
         // Gruppierung nach Tagen
-        Map<Integer, List<RideHistory>> grouped = new HashMap<>();
-        for (RideHistory ride : rides) {
-            int day = ride.getEndTime().getDayOfMonth();
-            if (!grouped.containsKey(day)) {
-                grouped.put(day, new ArrayList<>());
-            }
-            grouped.get(day).add(ride);
-        }
+        Map<Integer, List<RideHistory>> grouped = rides.stream()
+                .collect(Collectors.groupingBy(ride -> ride.getEndTime().getDayOfMonth()));
 
         // Ergebnisliste vorbereiten
         List<DailyStatisticDTO> statistics = new ArrayList<>();
 
-        // Monate sortieren
+        // Tage sortieren
         List<Integer> sortedDays = new ArrayList<>(grouped.keySet());
         Collections.sort(sortedDays);
 
@@ -119,13 +106,12 @@ public class StatisticsService {
 
             double avgRating = ratingCount > 0 ? totalRating / ratingCount : 0;
 
-            DailyStatisticDTO dto = new DailyStatisticDTO(month, totalEarnings, totalDistance,
+            DailyStatisticDTO dto = new DailyStatisticDTO(day, totalEarnings, totalDistance,
                     totalDuration, avgRating);
 
             statistics.add(dto);
         }
         return statistics;
-
     }
 
 }
