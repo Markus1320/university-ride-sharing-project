@@ -1,155 +1,132 @@
 package gruppeO.backend.Chat;
 
-import gruppeO.backend.benutzerverwaltung.Role;
+
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.stereotype.Controller;
-
+import org.springframework.web.bind.annotation.RestController;
 import java.security.Principal;
-import java.util.Optional;
 
-@Controller
+
+@RestController
 public class MessageController {
 private final MessageService messageService;
-private static final Logger logger = LoggerFactory.getLogger(MessageController.class);
 private final UserService Userservice;
 private final SimpMessagingTemplate messagingTemplate;
-private final ChatRoomService chatRoomService;
-private final ChatRoomRepository chatRoomRepository;
-public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate, ChatRoomService chatRoomService, ChatRoomRepository chatRoomRepository) {
+
+public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate) {
     this.messageService = messageService;
     this.Userservice = Userservice;
     this.messagingTemplate = messagingTemplate;
-    this.chatRoomService = chatRoomService;
-    this.chatRoomRepository = chatRoomRepository;
+
 }
+
   @MessageMapping("/chat")
 
     public void send (@Payload MessageDTO message, Principal principal ) {
-    Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
-    System.out.println("Ist im Controller");
-    if(senderOpt.isPresent()) {
-        try{
-          User sender=senderOpt.get();
-        MessageDTO  messageTosend=messageService.sendMessage(message);
+      User sender = this.Userservice.getUserByUsername(principal.getName()).orElseThrow(() -> new IllegalArgumentException("Der Sender konnte nicht gefunden werden"));
+      System.out.println("Ist im Controller");
 
-          String tosend=messageService.findUser(sender.getUsername(),message);
+   try {
+       MessageDTO messageTosend = messageService.sendMessage(message);
 
-         /*if(sender.getRole()== Role.CUSTOMER){
-              tosend=message.getChatRoom().getFahrer().getUsername();
-          }else{
-              tosend=message.getChatRoom().getKunde().getUsername();
-          }
+       String tosend = messageService.findUser(sender.getUsername(), message.getChatRoomid());
 
-          */
 
-            System.out.println("Username:"+tosend);
-          messagingTemplate.convertAndSendToUser(tosend,"/topic/chat",messageTosend);
-          System.out.println("Message sent");
-          messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat",messageTosend);
-          System.out.println("Message sent");
-        }
+       System.out.println("Username:" + tosend);
+       messagingTemplate.convertAndSendToUser(tosend, "/topic/chat", messageTosend);
+       System.out.println("Message sent");
+       messagingTemplate.convertAndSendToUser(sender.getUsername(), "/topic/chat", messageTosend);
+       System.out.println("Message sent");
+   }
         catch(Exception e){
-            logger.error(e.getMessage());
-        }
-    }
+       MessageDTO error = new MessageDTO();
+       error.setContent(e.getMessage());
+          messagingTemplate.convertAndSendToUser(sender.getUsername(), "/topic/chat",error);
+
+      }
 
 
     }
 
-    @MessageMapping("/chat/read")
-    public void read(@Payload String id, Principal principal) {
-    System.out.println("Ist im Controller"+id);
 
-    //System.out.println(message);
-        Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
-        if(senderOpt.isPresent()) {
-            long ChatRoomid=Long.parseLong(id);
-            User sender=senderOpt.get();
-            User tosend;
-          ChatRoom chatRoom=  chatRoomRepository.findById(ChatRoomid).orElse(null);
-
-            if(sender.getRole()== Role.CUSTOMER){
-              tosend=chatRoom.getFahrer();
-          }else{
-              tosend=chatRoom.getKunde();
-          }
-            messageService.readMessage(ChatRoomid,sender);
-
-            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/read",tosend.getUsername()+":"+id);
-            messagingTemplate.convertAndSendToUser(tosend.getUsername(),"/topic/read",tosend.getUsername()+":"+id);
-            System.out.println("Message read");
-        }
-
-    }
-    /*
-    @MessageMapping("/test")
-    public void sendtest (@Payload Message message, Principal principal ){
-        Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
-        if(senderOpt.isPresent()) {
-            try{
-                User sender=senderOpt.get();
-                String tosend=messageService.findUser(sender,message);
-                messagingTemplate.convertAndSendToUser(tosend,"/test",message);
-            }
-            catch(Exception e){
-            logger.error(e.getMessage());}
-        }
-
-    }
-
-     */
 
  @MessageMapping("/chat/edit")
     public void edited(@Payload MessageDTO messageedit, Principal principal) {
      System.out.println("Ist im Controller:bearbeiten");
-    Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
-    if(senderOpt.isPresent()) {
+    User sender=this.Userservice.getUserByUsername(principal.getName()).orElseThrow(() -> new IllegalArgumentException("Der Sender konnte nicht gefunden"));
+
       try{
           System.out.println("wird bearbeitet.....");
-          User sender=senderOpt.get();
+
           messageService.editMessage(messageedit);
-          String tosend=messageService.findUser(sender.getUsername(),messageedit);
+          String tosend=messageService.findUser(sender.getUsername(),messageedit.getChatRoomid());
 
           messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat/edited",messageedit);
           messagingTemplate.convertAndSendToUser(tosend,"/topic/chat/edited",messageedit);
           System.out.println("Message edited");
       }
       catch(Exception e){
-          logger.error(e.getMessage());
+          MessageDTO error = new MessageDTO();
+          error.setContent(e.getMessage());
+          messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat/edited",error);
       }
     }
 
-    }
+
 
 
 
     @MessageMapping("/chat/delete")
     public void delete(@Payload MessageDTO messagedelete, Principal principal) {
      System.out.println("Ist im Controller:löschen");
-    Optional<User> senderOpt=this.Userservice.getUserByUsername(principal.getName());
-    if(senderOpt.isPresent()) {
+    User sender=this.Userservice.getUserByUsername(principal.getName()).orElseThrow(()-> new IllegalArgumentException("Der Sender konnte nicht gefunden"));
+
         try {
             System.out.println("wird gelöscht....");
-            User sender = senderOpt.get();
+
             messageService.deleteMessage(messagedelete);
-            String tosend = messageService.findUser(sender.getUsername(), messagedelete);
+            String tosend = messageService.findUser(sender.getUsername(), messagedelete.getChatRoomid());
             messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat/deleted",messagedelete);
             messagingTemplate.convertAndSendToUser(tosend, "/topic/chat/deleted", messagedelete);
             System.out.println("Message deleted");
         }
         catch(Exception e){
-            logger.error(e.getMessage());
+           MessageDTO error = new MessageDTO();
+           error.setContent(e.getMessage());
+            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat/edited",error);
         }
-    }
+
 
     }
 
+
+
+    @MessageMapping("/chat/read")
+    public void read(@Payload String id, Principal principal) {
+        System.out.println("Ist im Controller"+id);
+
+        User sender=this.Userservice.getUserByUsername(principal.getName()).orElseThrow(()-> new IllegalArgumentException("Der Sender konnte nicht gefunden"));
+        try {
+            long ChatRoomid = Long.parseLong(id);
+
+            String tosend = messageService.findUser(sender.getUsername(), ChatRoomid);
+
+            messageService.readMessage(ChatRoomid, sender);
+
+            messagingTemplate.convertAndSendToUser(sender.getUsername(), "/topic/read", tosend + ":" + id);
+            messagingTemplate.convertAndSendToUser(tosend, "/topic/read", tosend + ":" + id);
+            System.out.println("Message read");
+        }
+        catch (Exception e) {
+            MessageDTO error = new MessageDTO();
+            error.setContent(e.getMessage());
+            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/read",error);
+        }
+
+    }
 
 
 }

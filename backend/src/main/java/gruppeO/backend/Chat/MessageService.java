@@ -5,8 +5,6 @@ import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -95,11 +93,11 @@ public class MessageService {
     }
 
 
-
-    public String findUser(String from, MessageDTO message) {
+//Empfänger suchen
+    public String findUser(String from, long roomid) {
 
         Optional<User> sender= userRepository.findByUsername(from);
-        Optional<ChatRoom> chatRoom = chatRoomRepository.findById(message.getChatRoomid());
+        Optional<ChatRoom> chatRoom = chatRoomRepository.findById(roomid);
 
         if(sender.isPresent()&&chatRoom.isPresent()) {
             User sendto=sender.get();
@@ -113,14 +111,18 @@ public class MessageService {
             return sendto.getUsername();
         }
         else {
-            throw new IllegalArgumentException("Es existiert kein User");
+            throw new IllegalArgumentException("Es existiert kein Empfänger");
         }
     }
+
+ //lesen von Nachrichten
 @Transactional
     public void readMessage(long id, User sender) {
         ChatRoom chatRoom=chatRoomRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Es existiert kein ChatRoom"));
+        List<Message> unread=messageRepository.findByUnread(chatRoom.getId());
 
-        for(Message message:chatRoom.getMessages()) {
+
+        for(Message message:unread) {
             if(!(message.getSender().getUsername().equals(sender.getUsername()))) {
                 message.setIsRead(true);
             }

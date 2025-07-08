@@ -2,16 +2,13 @@ package gruppeO.backend.Chat;
 
 
 import gruppeO.backend.benutzerverwaltung.Role;
-import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.rideoffer.OfferStatus;
 import gruppeO.backend.rideoffer.RideOffer;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.*;
-import java.util.stream.Collectors;
+
 
 @Service
 public class ChatRoomService {
@@ -23,23 +20,25 @@ public class ChatRoomService {
 
     }
 
+    //erstellen bzw finden von Chatroom
     @Transactional
-    public ChatRoom createChatRoom(RideOffer rideOffer) {
+    public void createChatRoom(RideOffer rideOffer) {
         Optional<ChatRoom> chatRoomOptional = chatRoomRepository.findByIds(rideOffer.getFahrerRQ().getId(), rideOffer.getRideRequest().getKundeRQ().getId());
         if (chatRoomOptional.isPresent()) {
-            return chatRoomOptional.get();
+            return;
         }
 
         if (rideOffer.getStatus() == OfferStatus.PENDING) {
             ChatRoom chatRoom = new ChatRoom();
-            //chatRoom.setRideOffer(rideOffer);
             chatRoom.setFahrer(rideOffer.getFahrerRQ());
             chatRoom.setKunde(rideOffer.getRideRequest().getKundeRQ());
-            return chatRoomRepository.save(chatRoom);
+            chatRoomRepository.save(chatRoom);
 
         }
+        else {
 
-        throw new IllegalArgumentException("Sie können keine Nachrichten senden, weil keine Anfrage besteht");
+            throw new IllegalArgumentException("Sie können keine Nachrichten senden, weil keine Anfrage besteht");
+        }
     }
 
     public MessageDTO toMessageDTO(Message message) {
@@ -61,8 +60,6 @@ public class ChatRoomService {
             MessageDTO messageDTO = new MessageDTO();
             messageDTO.setContent(message.getContent());
             messageDTO.setMessageId(message.getId());
-            //messageDTO.setFahrerDTO(message.getChatRoom().getFahrer());
-           // messageDTO.setKundeDTO(message.getChatRoom().getKunde());
             messageDTO.setSender(message.getSender().getUsername());
             messageDTO.setRead(message.isRead());
             messageDTO.setChatRoomid(message.getChatRoom().getId());
@@ -74,6 +71,7 @@ public class ChatRoomService {
         return  messageDTOs;
     }
 
+    //sammeln der bereits gesendete Nachrichten
     public Map<String, List<MessageDTO>> getAllMessages(UserDTO user) {
 
         List<ChatRoom> chatRooms;
