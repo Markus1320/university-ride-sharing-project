@@ -87,7 +87,7 @@ export class RouteServiceService {
     }));
   }
 
-  public getPOIs(): Observable<PointOfInterest[]> {
+  public getPOIs(searchPoint: [number, number] = [7.011384, 51.462302]): Observable<PointOfInterest[]> {
     const url = backendUrl + "/api/routing/getPOIs";
 
     const username = sessionStorage.getItem("username");
@@ -100,7 +100,7 @@ export class RouteServiceService {
       geometry: {
         geojson: {
           type: 'Point',
-          coordinates: [7.011384, 51.462302]
+          coordinates: searchPoint
         },
         buffer: 150
       }

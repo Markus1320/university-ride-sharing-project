@@ -15,6 +15,7 @@ export class FahrsimLiveChangeComponent {
   waypoints: [number, number][] = [];
   stops!: [number, number][];
 
+  protected areWaypointsLoaded: boolean = false;
   protected disableRecalculate: boolean = false;
   protected routeErrorMsg: String = ""
 
@@ -33,6 +34,7 @@ export class FahrsimLiveChangeComponent {
         for (let i = 1; i < waypoints.length - 1; i++) {
           this.stops.push(waypoints[i]);
         }
+        this.areWaypointsLoaded = true;
       },
       error: (error) => { this.routeErrorMsg = error.error }
     })

@@ -14,8 +14,8 @@
   <!-- Start - POI Input -->
   <div class="ride-request-point-input" *ngIf="currentOption == PointSelectionOption.POI">
     <input class="input-field" (change)="onPOIChanged()" [(ngModel)]="selectedPOI"
-           list="ride-request-creation-start-poi-list"/>
-    <datalist id="ride-request-creation-start-poi-list">
+           [attr.list]="datalistId"/>
+    <datalist [id]="datalistId">
       <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
     </datalist>
   </div>

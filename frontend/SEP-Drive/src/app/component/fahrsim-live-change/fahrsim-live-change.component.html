@@ -2,7 +2,7 @@
 
   <div class=fahrsim-stops>
   <div class="fahrsim-label">Zwischenstopps</div>
-  <app-position-selection [firstSelectedOption]="PointSelectionOption.POI"
+  <app-position-selection *ngIf="areWaypointsLoaded" [searchPoint]="this.waypoints[0]" [firstSelectedOption]="PointSelectionOption.POI"
                           (positionChange) = "onStopEntered($event)"
                           (positionError) = "onStopError($event)"/>
   <div *ngIf="!hasValidStop" [textContent]="stopErrorMsg" class="fahrsim-error"></div>
@@ -11,7 +11,7 @@
 
   <div class=fahrsim-stops>
   <div class="fahrsim-label">Ziel</div>
-  <app-position-selection [firstSelectedOption]="PointSelectionOption.POI"
+  <app-position-selection *ngIf="areWaypointsLoaded" [searchPoint]="this.waypoints[this.waypoints.length - 1]" [firstSelectedOption]="PointSelectionOption.POI"
                           (positionChange) = "onEndEntered($event)"
                           (positionError) = "onEndError($event)"/>
   <div *ngIf="!hasValidEnd" [textContent]="endErrorMsg" class="fahrsim-error"></div>
