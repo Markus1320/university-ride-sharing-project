@@ -3,6 +3,9 @@ package gruppeO.backend.Chat;
 import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
+import gruppeO.backend.rideoffer.OfferStatus;
+import gruppeO.backend.rideoffer.RideOfferRepository;
+import gruppeO.backend.rideoffer.RideOfferService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
@@ -15,12 +18,15 @@ public class MessageService {
     private final ChatRoomRepository chatRoomRepository;
     private final UserRepository userRepository;
     private final ChatRoomService chatRoomService;
+    private final RideOfferRepository rideOfferRepository;
 
-    public MessageService(MessageRepository messageRepository, ChatRoomRepository chatRoomRepository, UserRepository userRepository, ChatRoomService chatRoomService) {
+    public MessageService(MessageRepository messageRepository, ChatRoomRepository chatRoomRepository, UserRepository userRepository, ChatRoomService chatRoomService,RideOfferService rideOfferService,RideOfferRepository rideOfferRepository) {
         this.messageRepository = messageRepository;
         this.chatRoomRepository = chatRoomRepository;
         this.userRepository = userRepository;
         this.chatRoomService = chatRoomService;
+        this.rideOfferRepository = rideOfferRepository;
+
     }
 
     @Transactional
@@ -29,7 +35,9 @@ public class MessageService {
        Optional<User>  sender= userRepository.findByUsername(message.getSender());
        Optional<User>  receiver= userRepository.findByUsername(message.getReceiver());
 
+
         if (chatRoom.isPresent()&&sender.isPresent()&&receiver.isPresent()) {
+            rideOfferRepository.findByFahrerRQAndStatus(chatRoom.get().getFahrer(), OfferStatus.PENDING).orElseThrow(()->new RuntimeException("Sie haben kein Angebot vorliegen und können keine Nachrichten schicken"));
             Message messagesave = new Message();
             messagesave.setContent(message.getContent());
             messagesave.setChatRoom(chatRoom.get());
