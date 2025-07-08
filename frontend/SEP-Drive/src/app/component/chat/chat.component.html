@@ -33,7 +33,7 @@
               ✔
             </div>
           </div>
-          <div *ngIf="msg.sender === user.username && !msg.read">
+          <div *ngIf="msg.sender === user.username && !msg.read" class="msg-actions">
             <button (click)="editMessage(msg)" class="msg-action">✏️</button>
             <button (click)="deleteMessage(msg)" class="msg-action">🗑️</button>
           </div>
