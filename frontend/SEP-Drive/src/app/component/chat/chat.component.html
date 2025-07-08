@@ -22,9 +22,20 @@
           class="chat-message"
         >
           {{ msg.content }}
-          <div *ngIf="msg.sender === user.username && !msg.read" class="msg-actions">
-            <button (click)="editMessage(msg)" class="msg-action">bearbeiten</button>
-            <button (click)="deleteMessage(msg)" class="msg-action">löschen</button>
+          <div class="msg-infos">
+            <div class="msg-info-time">
+              {{ msg.date.toString().substring(11, 16) }}
+            </div>
+            <div *ngIf="msg.read" class="msg-info-read">
+              ✔✔
+            </div>
+            <div *ngIf="!msg.read" class="msg-info-read">
+              ✔
+            </div>
+          </div>
+          <div *ngIf="msg.sender === user.username && !msg.read">
+            <button (click)="editMessage(msg)" class="msg-action">✏️</button>
+            <button (click)="deleteMessage(msg)" class="msg-action">🗑️</button>
           </div>
         </div>
       </div>

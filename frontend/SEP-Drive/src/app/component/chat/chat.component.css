@@ -89,7 +89,7 @@ h3 {
   background-color: #d2e4ff;
   align-self: flex-end;
   margin-left: auto;
-  text-align: right;
+  text-align: center;
   border-top-right-radius: 0;
 }
 
@@ -97,15 +97,42 @@ h3 {
   background-color: #f1f1f1;
   align-self: flex-start;
   margin-right: auto;
-  text-align: left;
+  text-align: center;
   border-top-left-radius: 0;
 }
 
 .msg-action {
   border-radius: 6px;
   border-style: none;
-  background-color: #ffffff;
+  background-color: #d2e4ff;
   font-family: Arial, sans-serif;
+  margin-top: 3px;
+  margin-right: 3px;
+  margin-left: 1px;
+}
+
+.msg-infos {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+.msg-info-read {
+  border-radius: 6px;
+  border-style: none;
+  font-family: Arial, sans-serif;
+  font-size: small;
+  color: #007bff;
+  margin-top: 3px;
+  margin-right: 3px;
+  margin-left: 3px;
+}
+
+.msg-info-time {
+  border-radius: 6px;
+  border-style: none;
+  font-family: Arial, sans-serif;
+  font-size: small;
   margin-top: 3px;
   margin-right: 3px;
   margin-left: 3px;
