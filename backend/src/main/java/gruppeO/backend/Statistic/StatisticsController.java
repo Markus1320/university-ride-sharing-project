@@ -31,10 +31,6 @@ public class StatisticsController {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Nicht authentifiziert");
             }
 
-            String userName = principal.getName();
-            User driver = userRepository.findByUsername(userName).
-                    orElseThrow(() -> new UsernameNotFoundException("User not found"));
-
             if (year < 2000 || year > LocalDateTime.now().getYear()) {
                 throw new IllegalArgumentException("Ungültiges Jahr");
             }
@@ -43,8 +39,6 @@ public class StatisticsController {
 
             return ResponseEntity.ok(statistics);
 
-        } catch (UsernameNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Benutzer nicht gefunden");
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         } catch (Exception e) {
@@ -56,13 +50,9 @@ public class StatisticsController {
     @GetMapping("/daily")
     public ResponseEntity<?> getDailyStatistics(Principal principal, @RequestParam int month, @RequestParam int year) {
         try {
-
             if (principal == null) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Nicht authentifiziert");
             }
-            String username = principal.getName();
-            User driver = userRepository.findByUsername(username).
-                    orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
             if (month < 1 || month > 12) {
                 throw new IllegalArgumentException("Ungültiger Monat");
@@ -75,8 +65,6 @@ public class StatisticsController {
 
             return ResponseEntity.ok(statistics);
 
-        } catch (UsernameNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Benutzer nicht gefunden");
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         } catch (Exception e) {
