@@ -15,11 +15,13 @@ public class MessageController {
 private final MessageService messageService;
 private final UserService Userservice;
 private final SimpMessagingTemplate messagingTemplate;
+private final ChatRoomService chatRoomService;
 
-public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate) {
+public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate, ChatRoomService chatRoomService) {
     this.messageService = messageService;
     this.Userservice = Userservice;
     this.messagingTemplate = messagingTemplate;
+    this.chatRoomService = chatRoomService;
 
 }
 
@@ -121,9 +123,8 @@ public MessageController(MessageService messageService,UserService Userservice, 
             System.out.println("Message read");
         }
         catch (Exception e) {
-            MessageDTO error = new MessageDTO();
-            error.setContent(e.getMessage());
-            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/read",error);
+
+            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/read",e.getMessage());
         }
 
     }

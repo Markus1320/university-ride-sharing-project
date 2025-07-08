@@ -3,7 +3,6 @@ package gruppeO.backend.Chat;
 import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
-import gruppeO.backend.rideoffer.OfferStatus;
 import gruppeO.backend.rideoffer.RideOfferRepository;
 import gruppeO.backend.rideoffer.RideOfferService;
 import org.springframework.stereotype.Service;
@@ -37,7 +36,7 @@ public class MessageService {
 
 
         if (chatRoom.isPresent()&&sender.isPresent()&&receiver.isPresent()) {
-            rideOfferRepository.findByFahrerRQAndStatus(chatRoom.get().getFahrer(), OfferStatus.PENDING).orElseThrow(()->new RuntimeException("Sie haben kein Angebot vorliegen und können keine Nachrichten schicken"));
+            //rideOfferRepository.findByFahrerRQAndStatus(chatRoom.get().getFahrer(), OfferStatus.PENDING).orElseThrow(()->new RuntimeException("Sie haben kein Angebot vorliegen und können keine Nachrichten schicken"));
             Message messagesave = new Message();
             messagesave.setContent(message.getContent());
             messagesave.setChatRoom(chatRoom.get());

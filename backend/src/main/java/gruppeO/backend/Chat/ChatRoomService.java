@@ -5,6 +5,7 @@ import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.UserDTO;
 import gruppeO.backend.rideoffer.OfferStatus;
 import gruppeO.backend.rideoffer.RideOffer;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.*;
@@ -14,9 +15,11 @@ import java.util.*;
 public class ChatRoomService {
 
     private final ChatRoomRepository chatRoomRepository;
+    private final SimpMessagingTemplate messagingTemplate;
 
-    public ChatRoomService(ChatRoomRepository chatRoomRepository) {
+    public ChatRoomService(ChatRoomRepository chatRoomRepository,SimpMessagingTemplate messagingTemplate) {
         this.chatRoomRepository = chatRoomRepository;
+        this.messagingTemplate = messagingTemplate;
 
     }
 
@@ -33,12 +36,14 @@ public class ChatRoomService {
             chatRoom.setFahrer(rideOffer.getFahrerRQ());
             chatRoom.setKunde(rideOffer.getRideRequest().getKundeRQ());
             chatRoomRepository.save(chatRoom);
+            messagingTemplate.convertAndSendToUser(chatRoom.getKunde().getUsername(),"/topic/chat/new",chatRoom.getFahrer().getUsername()+":"+chatRoom.getId());
 
         }
         else {
 
             throw new IllegalArgumentException("Sie können keine Nachrichten senden, weil keine Anfrage besteht");
         }
+
     }
 
     public MessageDTO toMessageDTO(Message message) {
