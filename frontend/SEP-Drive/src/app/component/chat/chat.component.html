@@ -2,7 +2,7 @@
   <!-- Chat-Auswahl -->
   <div class="chat-selection">
     <h3>{{ selectedPartner ? "Chat Auswahl" : "Kein Chat Partner vorhanden"}}</h3>
-    <div *ngFor="let partner of chatPartners">
+    <div *ngFor="let partner of chatPartners" class="chat-partners">
       <button class="chat-select-button" (click)="selectChat(partner)">
         {{ partner.split(":")[0] }}
       </button>

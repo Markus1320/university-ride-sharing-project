@@ -28,6 +28,10 @@ h3 {
   margin-right: 1%;
 }
 
+.chat-partners {
+  overflow-y: auto;
+}
+
 .chat-select-button {
   width: 80%;
   height: 40px;
