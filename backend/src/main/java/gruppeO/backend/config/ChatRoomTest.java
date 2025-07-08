@@ -95,7 +95,6 @@ public class ChatRoomTest {
  */
 
 
-
         System.out.println("Chat gespeichert");
 
     }

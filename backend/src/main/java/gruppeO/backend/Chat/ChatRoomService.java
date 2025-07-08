@@ -36,7 +36,7 @@ public class ChatRoomService {
             chatRoom.setFahrer(rideOffer.getFahrerRQ());
             chatRoom.setKunde(rideOffer.getRideRequest().getKundeRQ());
             chatRoomRepository.save(chatRoom);
-            messagingTemplate.convertAndSendToUser(chatRoom.getKunde().getUsername(),"/topic/chat/new",chatRoom.getFahrer().getUsername()+":"+chatRoom.getId());
+            messagingTemplate.convertAndSendToUser(chatRoom.getKunde().getUsername(),"/topic/chat/offer",chatRoom.getFahrer().getUsername()+":"+chatRoom.getId());
 
         }
         else {

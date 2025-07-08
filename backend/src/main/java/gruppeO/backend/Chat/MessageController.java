@@ -25,7 +25,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
 
 }
 
-  @MessageMapping("/chat")
+  @MessageMapping("/chat/send")
 
     public void send (@Payload MessageDTO message, Principal principal ) {
       User sender = this.Userservice.getUserByUsername(principal.getName()).orElseThrow(() -> new IllegalArgumentException("Der Sender konnte nicht gefunden werden"));
@@ -38,9 +38,9 @@ public MessageController(MessageService messageService,UserService Userservice, 
 
 
        System.out.println("Username:" + tosend);
-       messagingTemplate.convertAndSendToUser(tosend, "/topic/chat", messageTosend);
+       messagingTemplate.convertAndSendToUser(tosend, "/topic/chat/send", messageTosend);
        System.out.println("Message sent");
-       messagingTemplate.convertAndSendToUser(sender.getUsername(), "/topic/chat", messageTosend);
+       messagingTemplate.convertAndSendToUser(sender.getUsername(), "/topic/chat/send", messageTosend);
        System.out.println("Message sent");
    }
         catch(Exception e){
@@ -118,8 +118,8 @@ public MessageController(MessageService messageService,UserService Userservice, 
 
             messageService.readMessage(ChatRoomid, sender);
 
-            messagingTemplate.convertAndSendToUser(sender.getUsername(), "/topic/read", tosend + ":" + id);
-            messagingTemplate.convertAndSendToUser(tosend, "/topic/read", tosend + ":" + id);
+            messagingTemplate.convertAndSendToUser(sender.getUsername(), "/topic/chat/read", tosend + ":" + id);
+            messagingTemplate.convertAndSendToUser(tosend, "/topic/chat/read", tosend + ":" + id);
             System.out.println("Message read");
         }
         catch (Exception e) {
