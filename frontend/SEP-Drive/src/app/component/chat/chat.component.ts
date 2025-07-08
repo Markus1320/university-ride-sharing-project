@@ -112,10 +112,11 @@ export class ChatComponent implements OnInit, OnDestroy {
         });
         // Neuer Chatroom
         this.client.subscribe('/user/topic/chat/offer', message => {
-          const key = message.body
-          console.log("Neuer Chatroom:")
-          console.log(key)
+          const key = message.body;
+          console.log("Neuer Chatroom:");
+          console.log(key);
           this.messages[key] = [];
+          this.chatPartners.push(key);
         });
         this.readMessages()
       },
