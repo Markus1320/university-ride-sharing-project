@@ -128,3 +128,8 @@
   margin-left: 10px;
   margin-right: 10px;
 }
+
+.fahrsim-position-label {
+  display: flex;
+  flex-direction: column;
+}

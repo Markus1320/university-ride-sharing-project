@@ -16,7 +16,8 @@ export class PositionSelectionComponent implements OnInit {
   positionChange = new EventEmitter<[number, number]>();
   @Output()
   positionError = new EventEmitter<string>();
-
+  @Output()
+  positionChangeLabel = new EventEmitter<string>();
   @Input()
   excludedSelectionOptions: PositionSelectionOption[] = [];
 
@@ -78,6 +79,7 @@ export class PositionSelectionComponent implements OnInit {
           this.positionError.emit("Aktuelle Position nicht verfügbar, überprüfen sie ihre einstellungen");
         else {
           this.positionChange.emit(this.currentPosition);
+          this.positionChangeLabel.emit("Aktuelle Position");
         }
 
         break;
@@ -105,6 +107,7 @@ export class PositionSelectionComponent implements OnInit {
     this.routeService.getAddressCoordinates(this.currentAddress).subscribe({
       next: (coords) => {
         this.positionChange.emit(coords);
+        this.positionChangeLabel.emit(this.currentAddress.toString());
       },
       error: (error: Error) => {
         this.positionError.emit(error.message);
@@ -120,6 +123,7 @@ export class PositionSelectionComponent implements OnInit {
 
     let poi = this.pois.get(this.selectedPOI) as PointOfInterest;
     this.positionChange.emit(poi.coordinates);
+    this.positionChangeLabel.emit(poi.name);
   }
 
   onCoordinatesChanged() {

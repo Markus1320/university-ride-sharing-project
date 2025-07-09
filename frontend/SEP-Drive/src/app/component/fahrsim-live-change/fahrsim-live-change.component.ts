@@ -79,10 +79,13 @@ export class FahrsimLiveChangeComponent {
   }
 
   onStopEntered(coordinates: [number, number]) {
-    console.log(this.stopCoordToBeInserted)
     this.stopCoordToBeInserted = {coord: [...coordinates]};
     this.hasValidStop = true;
     this.stopErrorMsg = '';
+  }
+
+  onStopEnteredLabel(label: string) {
+    this.stopCoordToBeInserted.label = label;
   }
 
   endCoordToBeInserted!: Waypoint;
@@ -100,6 +103,10 @@ export class FahrsimLiveChangeComponent {
     this.endErrorMsg = '';
   }
 
+  onEndEnteredLabel(label: string) {
+    this.endCoordToBeInserted.label = label;
+  }
+
   changeEnd() {
     let currentEnd = this.waypoints[this.waypoints.length - 1];
     if (this.endCoordToBeInserted.coord[0] === currentEnd.coord[0] && this.endCoordToBeInserted.coord[1] === currentEnd.coord[1]) {
@@ -108,6 +115,6 @@ export class FahrsimLiveChangeComponent {
       return;
     }
 
-    this.waypoints[this.waypoints.length - 1].coord = this.endCoordToBeInserted.coord;
+    this.waypoints[this.waypoints.length - 1] = this.endCoordToBeInserted;
   }
 }

@@ -1,44 +1,98 @@
 <div *ngIf="areWaypointsLoaded" class="stops-menu">
-
-  <div class=fahrsim-stops>
-  <div class="fahrsim-label">Zwischenstopps</div>
-  <app-position-selection *ngIf="areWaypointsLoaded" [searchPoint]="waypoints[0].coord" [firstSelectedOption]="PointSelectionOption.POI"
-                          (positionChange) = "onStopEntered($event)"
-                          (positionError) = "onStopError($event)"/>
-  <div *ngIf="!hasValidStop" [textContent]="stopErrorMsg" class="fahrsim-error"></div>
+  <div class="fahrsim-stops">
+    <div class="fahrsim-label">Zwischenstopps</div>
+    <app-position-selection
+      *ngIf="areWaypointsLoaded"
+      [searchPoint]="waypoints[0].coord"
+      [firstSelectedOption]="PointSelectionOption.POI"
+      (positionChange)="onStopEntered($event)"
+      (positionChangeLabel)="onStopEnteredLabel($event)"
+      (positionError)="onStopError($event)"
+    />
+    <div
+      *ngIf="!hasValidStop"
+      [textContent]="stopErrorMsg"
+      class="fahrsim-error"
+    ></div>
   </div>
-  <button class="route-button" [disabled]="disableRecalculate || !hasValidStop" (click)="addStop()"> Zwischenstopp hinzufügen</button>
+  <button
+    class="route-button"
+    [disabled]="disableRecalculate || !hasValidStop"
+    (click)="addStop()"
+  >
+    Zwischenstopp hinzufügen
+  </button>
 
-  <div class=fahrsim-stops>
-  <div class="fahrsim-label">Ziel</div>
-  <app-position-selection *ngIf="areWaypointsLoaded" [searchPoint]="waypoints[waypoints.length - 1].coord" [firstSelectedOption]="PointSelectionOption.POI"
-                          (positionChange) = "onEndEntered($event)"
-                          (positionError) = "onEndError($event)"/>
-  <div *ngIf="!hasValidEnd" [textContent]="endErrorMsg" class="fahrsim-error"></div>
+  <div class="fahrsim-stops">
+    <div class="fahrsim-label">Ziel</div>
+    <app-position-selection
+      *ngIf="areWaypointsLoaded"
+      [searchPoint]="waypoints[waypoints.length - 1].coord"
+      [firstSelectedOption]="PointSelectionOption.POI"
+      (positionChange)="onEndEntered($event)"
+      (positionChangeLabel)="onEndEnteredLabel($event)"
+      (positionError)="onEndError($event)"
+    />
+    <div
+      *ngIf="!hasValidEnd"
+      [textContent]="endErrorMsg"
+      class="fahrsim-error"
+    ></div>
   </div>
-  <button class="route-button" [disabled]="disableRecalculate || !hasValidEnd" (click)="changeEnd()"> Ziel ändern</button>
+  <button
+    class="route-button"
+    [disabled]="disableRecalculate || !hasValidEnd"
+    (click)="changeEnd()"
+  >
+    Ziel ändern
+  </button>
 
-<div cdkDropList class="example-list" (cdkDropListDropped)="drop($event)">
-<div class="example-box" style="cursor: pointer;">
-      <img class=stop-menu-img src="assets/car-svgrepo-com.svg"/>
-{{waypoints[0].coord}}</div>
-  @for (waypoint of waypoints; track $index) {
-  <div *ngIf="$index > 0 && $index < waypoints.length - 1" class="example-box" cdkDrag>
-      <img class=stop-menu-img src="assets/drag-svgrepo-com.svg"/>
-      <img class=stop-menu-img src="assets/marker-icon-2x-yellow.png"/>
-      <p>{{waypoint.coord}}</p>
-      <div style="flex-grow: 1;"></div>
-      <button (click)="deleteStop($index)" style="">
-      <img class=stop-menu-img src="assets/delete-one-svgrepo-com.svg"/>
-      </button>
+  <div cdkDropList class="example-list" (cdkDropListDropped)="drop($event)">
+    <div class="example-box" style="cursor: pointer">
+      <img class="stop-menu-img" src="assets/car-svgrepo-com.svg" />
+      {{ waypoints[0].coord }}
+    </div>
+    @for (waypoint of waypoints; track $index) {
+      <div
+        *ngIf="$index > 0 && $index < waypoints.length - 1"
+        class="example-box"
+        cdkDrag
+      >
+        <img class="stop-menu-img" src="assets/drag-svgrepo-com.svg" />
+        <img class="stop-menu-img" src="assets/marker-icon-2x-yellow.png" />
+        <div class="fahrsim-position-label">
+          @if (waypoints[$index].label) {
+            <h4>{{ waypoints[$index].label }}</h4>
+            {{ waypoints[$index].coord }}
+          } @else {
+            {{ waypoints[$index].coord }}
+          }
+        </div>
+        <div style="flex-grow: 1"></div>
+        <button (click)="deleteStop($index)" style="">
+          <img class="stop-menu-img" src="assets/delete-one-svgrepo-com.svg" />
+        </button>
+      </div>
+    }
+    <div class="example-box" style="cursor: pointer">
+      <img class="stop-menu-img" src="assets/marker-icon-2x-red.png" />
+      <div class="fahrsim-position-label">
+        @if (waypoints[waypoints.length - 1].label) {
+          <h4>{{ waypoints[waypoints.length - 1].label }}</h4>
+          {{ waypoints[waypoints.length - 1].coord }}
+        } @else {
+          {{ waypoints[waypoints.length - 1].coord }}
+        }
+      </div>
+    </div>
   </div>
-  }
-<div class="example-box" style="cursor: pointer;">
-      <img class=stop-menu-img src="assets/marker-icon-2x-red.png"/>
-{{waypoints[waypoints.length - 1].coord}}</div>
 
-</div>
-
-<div [textContent]="routeErrorMsg" class="fahrsim-error"></div>
-<button class="route-button" [disabled]="disableRecalculate" (click)="buttonRecalculateRoute()">Route neu-berechnen</button>
+  <div [textContent]="routeErrorMsg" class="fahrsim-error"></div>
+  <button
+    class="route-button"
+    [disabled]="disableRecalculate"
+    (click)="buttonRecalculateRoute()"
+  >
+    Route neu-berechnen
+  </button>
 </div>
