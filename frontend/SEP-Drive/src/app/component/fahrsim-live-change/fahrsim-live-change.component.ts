@@ -4,6 +4,7 @@ import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk
 import { Position } from 'geojson';
 import { PositionSelectionOption } from '../../model/PositionSelectionOption';
 import { UserRole } from '../../model/UserRole';
+import { Waypoint } from '../../model/Waypoint';
 
 @Component({
   selector: 'app-fahrsim-live-change',
@@ -12,48 +13,41 @@ import { UserRole } from '../../model/UserRole';
   styleUrl: './fahrsim-live-change.component.css'
 })
 export class FahrsimLiveChangeComponent {
-  waypoints: [number, number][] = [];
-  stops!: [number, number][];
+  waypoints: Waypoint[] = [];
 
   protected areWaypointsLoaded: boolean = false;
   protected disableRecalculate: boolean = false;
-  protected routeErrorMsg: String = ""
+  protected routeErrorMsg: String = "";
 
   constructor(private fahrsimService: FahrsimServiceService) {
   }
 
   ngAfterViewInit() {
+
     this.getWaypoints();
   }
 
   getWaypoints() {
     this.fahrsimService.getRemainingWaypointCoords().subscribe({
       next: (waypoints) => {
-        this.waypoints = waypoints;
-        this.stops = [];
-        for (let i = 1; i < waypoints.length - 1; i++) {
-          this.stops.push(waypoints[i]);
-        }
-        this.areWaypointsLoaded = true;
+      this.waypoints = waypoints.map((coord) => {return {coord: coord}});
+      this.areWaypointsLoaded = true;
       },
       error: (error) => { this.routeErrorMsg = error.error }
     })
   }
 
   drop(event: CdkDragDrop<Position[]>) {
-    moveItemInArray(this.stops, event.previousIndex, event.currentIndex);
-    this.waypoints = [this.waypoints[0], ...this.stops, this.waypoints[this.waypoints.length - 1]];
-    console.log(this.waypoints);
+    moveItemInArray(this.waypoints, event.previousIndex + 1, event.currentIndex + 1);
   }
 
   deleteStop(index: number) {
-    this.stops.splice(index, 1);
-    this.waypoints.splice(index + 1, 1);
+    this.waypoints.splice(index, 1);
   }
 
   buttonRecalculateRoute() {
     this.disableRecalculate = true;
-    this.fahrsimService.recalculateRoute(this.waypoints).subscribe({
+    this.fahrsimService.recalculateRoute(this.waypoints.map((waypoint) => {return waypoint.coord})).subscribe({
       next: () => { this.routeErrorMsg = "Route neu-berechnet!"; this.disableRecalculate = false; },
       error: (error) => {
         this.routeErrorMsg = error.error;
@@ -66,20 +60,17 @@ export class FahrsimLiveChangeComponent {
 
   //Insertion
   protected readonly PointSelectionOption = PositionSelectionOption;
-  stopCoordToBeInserted!: [number, number];
+  stopCoordToBeInserted!: Waypoint;
   hasValidStop: boolean = false;
   stopErrorMsg: string = '';
 
   addStop() {
-    const found = this.waypoints.find(element => (element[0] === this.stopCoordToBeInserted[0]) && (element[1] === this.stopCoordToBeInserted[1]));
+    const found = this.waypoints.find(element => (element.coord[0] === this.stopCoordToBeInserted.coord[0]) && (element.coord[1] === this.stopCoordToBeInserted.coord[1]));
     if (found) {
-      console.log("found" + found)
-      console.log(this.waypoints)
       this.stopErrorMsg = "Zwischenstopp existiert bereits!";
       this.hasValidStop = false;
       return;
     }
-    this.stops.push(this.stopCoordToBeInserted);
     this.waypoints.splice(this.waypoints.length - 1, 0, this.stopCoordToBeInserted);
   }
   onStopError(error: string) {
@@ -89,12 +80,12 @@ export class FahrsimLiveChangeComponent {
 
   onStopEntered(coordinates: [number, number]) {
     console.log(this.stopCoordToBeInserted)
-    this.stopCoordToBeInserted = [...coordinates];
+    this.stopCoordToBeInserted = {coord: [...coordinates]};
     this.hasValidStop = true;
     this.stopErrorMsg = '';
   }
 
-  endCoordToBeInserted!: [number, number];
+  endCoordToBeInserted!: Waypoint;
   hasValidEnd: boolean = false;
   endErrorMsg: string = '';
 
@@ -104,19 +95,19 @@ export class FahrsimLiveChangeComponent {
   }
 
   onEndEntered(coordinates: [number, number]) {
-    this.endCoordToBeInserted = [...coordinates];
+    this.endCoordToBeInserted = {coord: [...coordinates]};
     this.hasValidEnd = true;
     this.endErrorMsg = '';
   }
 
   changeEnd() {
     let currentEnd = this.waypoints[this.waypoints.length - 1];
-    if (this.endCoordToBeInserted[0] == currentEnd[0] && this.endCoordToBeInserted[1] == currentEnd[1]) {
+    if (this.endCoordToBeInserted.coord[0] === currentEnd.coord[0] && this.endCoordToBeInserted.coord[1] === currentEnd.coord[1]) {
       this.endErrorMsg = "Ziel ist identisch!";
       this.hasValidEnd = false;
       return;
     }
 
-    this.waypoints[this.waypoints.length - 1] = this.endCoordToBeInserted;
+    this.waypoints[this.waypoints.length - 1].coord = this.endCoordToBeInserted.coord;
   }
 }

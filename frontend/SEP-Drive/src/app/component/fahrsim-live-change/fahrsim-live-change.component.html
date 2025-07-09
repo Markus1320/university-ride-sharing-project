@@ -1,8 +1,8 @@
-<div class="stops-menu">
+<div *ngIf="areWaypointsLoaded" class="stops-menu">
 
   <div class=fahrsim-stops>
   <div class="fahrsim-label">Zwischenstopps</div>
-  <app-position-selection *ngIf="areWaypointsLoaded" [searchPoint]="this.waypoints[0]" [firstSelectedOption]="PointSelectionOption.POI"
+  <app-position-selection *ngIf="areWaypointsLoaded" [searchPoint]="waypoints[0].coord" [firstSelectedOption]="PointSelectionOption.POI"
                           (positionChange) = "onStopEntered($event)"
                           (positionError) = "onStopError($event)"/>
   <div *ngIf="!hasValidStop" [textContent]="stopErrorMsg" class="fahrsim-error"></div>
@@ -11,7 +11,7 @@
 
   <div class=fahrsim-stops>
   <div class="fahrsim-label">Ziel</div>
-  <app-position-selection *ngIf="areWaypointsLoaded" [searchPoint]="this.waypoints[this.waypoints.length - 1]" [firstSelectedOption]="PointSelectionOption.POI"
+  <app-position-selection *ngIf="areWaypointsLoaded" [searchPoint]="waypoints[waypoints.length - 1].coord" [firstSelectedOption]="PointSelectionOption.POI"
                           (positionChange) = "onEndEntered($event)"
                           (positionError) = "onEndError($event)"/>
   <div *ngIf="!hasValidEnd" [textContent]="endErrorMsg" class="fahrsim-error"></div>
@@ -21,12 +21,12 @@
 <div cdkDropList class="example-list" (cdkDropListDropped)="drop($event)">
 <div class="example-box" style="cursor: pointer;">
       <img class=stop-menu-img src="assets/car-svgrepo-com.svg"/>
-{{waypoints[0]}}</div>
-  @for (stop of stops; track $index) {
-  <div class="example-box" cdkDrag>
+{{waypoints[0].coord}}</div>
+  @for (waypoint of waypoints; track $index) {
+  <div *ngIf="$index > 0 && $index < waypoints.length - 1" class="example-box" cdkDrag>
       <img class=stop-menu-img src="assets/drag-svgrepo-com.svg"/>
       <img class=stop-menu-img src="assets/marker-icon-2x-yellow.png"/>
-      <p>{{stop}}</p>
+      <p>{{waypoint.coord}}</p>
       <div style="flex-grow: 1;"></div>
       <button (click)="deleteStop($index)" style="">
       <img class=stop-menu-img src="assets/delete-one-svgrepo-com.svg"/>
@@ -35,7 +35,7 @@
   }
 <div class="example-box" style="cursor: pointer;">
       <img class=stop-menu-img src="assets/marker-icon-2x-red.png"/>
-{{waypoints[waypoints.length - 1]}}</div>
+{{waypoints[waypoints.length - 1].coord}}</div>
 
 </div>
 
