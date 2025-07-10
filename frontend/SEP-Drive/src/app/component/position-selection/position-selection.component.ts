@@ -79,7 +79,7 @@ export class PositionSelectionComponent implements OnInit {
           this.positionError.emit("Aktuelle Position nicht verfügbar, überprüfen sie ihre einstellungen");
         else {
           this.positionChange.emit(this.currentPosition);
-          this.positionChangeLabel.emit("Aktuelle Position");
+          this.positionChangeLabel.emit("Aktueller Standort");
         }
 
         break;

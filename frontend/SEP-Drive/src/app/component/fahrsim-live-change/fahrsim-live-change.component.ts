@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FahrsimServiceService } from '../../service/fahrsim-service.service';
+import { FahrsimServiceService, recalculateResponse } from '../../service/fahrsim-service.service';
 import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Position } from 'geojson';
 import { PositionSelectionOption } from '../../model/PositionSelectionOption';
 import { UserRole } from '../../model/UserRole';
 import { Waypoint } from '../../model/Waypoint';
+
 
 @Component({
   selector: 'app-fahrsim-live-change',
@@ -13,7 +14,8 @@ import { Waypoint } from '../../model/Waypoint';
   styleUrl: './fahrsim-live-change.component.css'
 })
 export class FahrsimLiveChangeComponent {
-  waypoints: Waypoint[] = [];
+  protected waypoints: Waypoint[] = [];
+  protected recalculateResponse!: recalculateResponse;
 
   protected areWaypointsLoaded: boolean = false;
   protected disableRecalculate: boolean = false;
@@ -30,8 +32,8 @@ export class FahrsimLiveChangeComponent {
   getWaypoints() {
     this.fahrsimService.getRemainingWaypointCoords().subscribe({
       next: (waypoints) => {
-      this.waypoints = waypoints.map((coord) => {return {coord: coord}});
-      this.areWaypointsLoaded = true;
+        this.waypoints = waypoints.map((coord) => { return { coord: coord } });
+        this.areWaypointsLoaded = true;
       },
       error: (error) => { this.routeErrorMsg = error.error }
     })
@@ -47,8 +49,13 @@ export class FahrsimLiveChangeComponent {
 
   buttonRecalculateRoute() {
     this.disableRecalculate = true;
-    this.fahrsimService.recalculateRoute(this.waypoints.map((waypoint) => {return waypoint.coord})).subscribe({
-      next: () => { this.routeErrorMsg = "Route neu-berechnet!"; this.disableRecalculate = false; },
+    this.fahrsimService.recalculateRoute(this.waypoints.map((waypoint) => { return waypoint.coord })).subscribe({
+      next: (response: recalculateResponse) => {
+        this.routeErrorMsg = "Route neu-berechnet!";
+        this.recalculateResponse = response;
+        console.log(this.recalculateResponse);
+        this.disableRecalculate = false;
+      },
       error: (error) => {
         this.routeErrorMsg = error.error;
         console.log(error.error);
@@ -79,7 +86,7 @@ export class FahrsimLiveChangeComponent {
   }
 
   onStopEntered(coordinates: [number, number]) {
-    this.stopCoordToBeInserted = {coord: [...coordinates]};
+    this.stopCoordToBeInserted = { coord: [...coordinates] };
     this.hasValidStop = true;
     this.stopErrorMsg = '';
   }
@@ -98,7 +105,7 @@ export class FahrsimLiveChangeComponent {
   }
 
   onEndEntered(coordinates: [number, number]) {
-    this.endCoordToBeInserted = {coord: [...coordinates]};
+    this.endCoordToBeInserted = { coord: [...coordinates] };
     this.hasValidEnd = true;
     this.endErrorMsg = '';
   }
@@ -117,4 +124,39 @@ export class FahrsimLiveChangeComponent {
 
     this.waypoints[this.waypoints.length - 1] = this.endCoordToBeInserted;
   }
+
+  getDistanceString() {
+    let rawDistance = this.recalculateResponse.distance;
+    let distance = Math.floor(rawDistance) / 1000;
+    return distance.toString().replace('.', ',') + 'km';
+  }
+
+  getDurationString() {
+    let duration = this.recalculateResponse.duration;
+
+    let inMins = duration / 60;
+    let inHours = inMins / 60;
+    let inDays = inHours / 24;
+
+    let days = Math.floor(inDays);
+    let hours = (inDays - days) * 24;
+    let roundedHours = Math.floor(hours);
+    let mins = (hours - roundedHours) * 60;
+    let roundedMins = Math.floor(mins);
+    let seconds = Math.floor((mins - roundedMins) * 60);
+
+    let daysString = days > 0 ? (days + "d, ") : "";
+    let hoursString = roundedHours > 0 ? (roundedHours + "h, ") : "";
+    let minsString = roundedMins > 0 ? (roundedMins + "min, ") : "";
+
+    return daysString + hoursString + minsString + seconds + "s";
+  }
+
+  getPriceString() {
+    let rawPrice = this.recalculateResponse.price;
+    let price = Math.floor(rawPrice * 100) / 100;
+
+    return (price + "€").replace('.', ',');
+  }
+
 }

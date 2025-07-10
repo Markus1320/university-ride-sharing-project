@@ -38,7 +38,11 @@ public class FahrSimController {
 	private final RouteService routeService;
 	private final SimpMessagingTemplate simpMessagingTemplate;
 
-	public FahrSimController(FahrSimContainer fahrSimContainer, UserRepository userRepository, RideRequestRepository rideRequestRepository, RouteService routeService, SimpMessagingTemplate simpMessagingTemplate, RideRequestService rideRequestService) {
+    private record RecalculateResponse(BigDecimal price, double distance, double duration){}
+
+	public FahrSimController(FahrSimContainer fahrSimContainer, UserRepository userRepository,
+			RideRequestRepository rideRequestRepository, RouteService routeService,
+			SimpMessagingTemplate simpMessagingTemplate, RideRequestService rideRequestService) {
 		this.fahrSimContainer = fahrSimContainer;
 		this.userRepository = userRepository;
 		this.rideRequestRepository = rideRequestRepository;
@@ -49,7 +53,8 @@ public class FahrSimController {
 
 	@MessageMapping("/send")
 	public void handleCommand(@Payload String message, Principal principal) {
-		User user = userRepository.findByUsername(principal.getName()).orElseThrow(() -> new IllegalArgumentException("User not found"));
+		User user = userRepository.findByUsername(principal.getName())
+				.orElseThrow(() -> new IllegalArgumentException("User not found"));
 		long userId = user.getId();
 
 		FahrSim fahrSim;
@@ -77,10 +82,11 @@ public class FahrSimController {
 		} else if (message.startsWith("SPEED:")) {
 			String split[] = message.split(":");
 			try {
-			int speed = Integer.valueOf(split[1]);
-			fahrSim.updateSpeed(speed);
+				int speed = Integer.valueOf(split[1]);
+				fahrSim.updateSpeed(speed);
 			} catch (NumberFormatException e) {
-				simpMessagingTemplate.convertAndSendToUser(user.getUsername(), "/topic/listen", e.getMessage());
+				simpMessagingTemplate.convertAndSendToUser(user.getUsername(), "/topic/listen",
+						e.getMessage());
 			}
 		}
 	}
@@ -89,49 +95,61 @@ public class FahrSimController {
 	ResponseEntity<double[][]> getRemainingWaypointCoords(Principal principal) {
 		FahrSim fahrSim;
 		try {
-			User user = userRepository.findByUsername(principal.getName()).orElseThrow(() -> new IllegalArgumentException("Nutzer nicht gefunden!"));
+			User user = userRepository.findByUsername(principal.getName())
+					.orElseThrow(() -> new IllegalArgumentException("Nutzer nicht gefunden!"));
 			long userId = user.getId();
 
 			fahrSim = fahrSimContainer.getFahrSimByUserId(userId);
 		} catch (Exception e) {
 			return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-		}	
-		
+		}
+
 		double[][] result = fahrSim.getRemainingWaypointCoords();
 		return new ResponseEntity<double[][]>(result, HttpStatus.OK);
 	}
 
 	@PostMapping("/api/fahrsim/recalculateRoute")
-	ResponseEntity<String> recalculateRoute(@RequestBody RouteRequest coordinates, Principal principal) {
+	ResponseEntity<?> recalculateRoute(@RequestBody RouteRequest coordinates, Principal principal) {
 		FahrSim fahrSim;
 		RouteInfo newRouteInfo;
 		BigDecimal newPrice;
 		try {
-			User user = userRepository.findByUsername(principal.getName()).orElseThrow(() -> new IllegalArgumentException("Nutzer nicht gefunden!"));
+			User user = userRepository.findByUsername(principal.getName())
+					.orElseThrow(() -> new IllegalArgumentException("Nutzer nicht gefunden!"));
 			long userId = user.getId();
-			if (user.getRole() != Role.CUSTOMER) {throw new IllegalArgumentException("Nur Kunden können die Fahrt ändern!");}
+			if (user.getRole() != Role.CUSTOMER) {
+				throw new IllegalArgumentException("Nur Kunden können die Fahrt ändern!");
+			}
 
 			fahrSim = fahrSimContainer.getFahrSimByUserId(userId);
-			if (!fahrSim.isSimPaused()){throw new IllegalArgumentException("Die Fahrt hat noch nicht begonnen!");}
-			if (!fahrSim.isSimPaused()){throw new IllegalArgumentException("Die Fahrt ist nicht pausiert!");}
-			if (fahrSim.isSimFinished()){throw new IllegalArgumentException("Die Fahrt ist bereits beendet!");}
+			if (!fahrSim.isSimPaused()) {
+				throw new IllegalArgumentException("Die Fahrt hat noch nicht begonnen!");
+			}
+			if (!fahrSim.isSimPaused()) {
+				throw new IllegalArgumentException("Die Fahrt ist nicht pausiert!");
+			}
+			if (fahrSim.isSimFinished()) {
+				throw new IllegalArgumentException("Die Fahrt ist bereits beendet!");
+			}
 
-			System.out.println("[Recalculate] coordinates: " + Arrays.deepToString(coordinates.coordinates()) + " " + fahrSim.getCurrentPosition()[0] + " " + fahrSim.getCurrentPosition()[1]);
-			if (!Arrays.equals(fahrSim.getCurrentPosition(), coordinates.coordinates()[0])){throw new IllegalArgumentException("Aktuelle Position ist falsch!");}
+			if (!Arrays.equals(fahrSim.getCurrentPosition(), coordinates.coordinates()[0])) {
+				throw new IllegalArgumentException("Aktuelle Position ist falsch!");
+			}
 
-			newRouteInfo = routeService.getRoute(coordinates);	
-			
-            newPrice = rideRequestService.calculatePrice(fahrSim.getCarClass(), newRouteInfo.getDistance());
-            Account customerAccount = user.getAccount();
-            if (newPrice.compareTo(customerAccount.getBalance()) == 1) {throw new IllegalArgumentException("Sie haben nicht genug Guthaben!");}
+			newRouteInfo = routeService.getRoute(coordinates);
+
+			newPrice = rideRequestService.calculatePrice(fahrSim.getCarClass(), newRouteInfo.getDistance());
+			Account customerAccount = user.getAccount();
+			if (newPrice.compareTo(customerAccount.getBalance()) == 1) {
+				throw new IllegalArgumentException("Sie haben nicht genug Guthaben!");
+			}
 
 		} catch (Exception e) {
 			return ResponseEntity.badRequest().body(e.getMessage());
-		}	
-		
-		System.out.println("[Recalculate] Just before fahrsim call " + Arrays.deepToString(coordinates.coordinates()));
+		}
+
 		fahrSim.recalculate(newRouteInfo, newPrice);
-		return ResponseEntity.ok(newRouteInfo.getRouteGeoJson());
+		return ResponseEntity.ok(new RecalculateResponse(newPrice, newRouteInfo.getDistance(), newRouteInfo.getDuration()));
 
 	}
 }

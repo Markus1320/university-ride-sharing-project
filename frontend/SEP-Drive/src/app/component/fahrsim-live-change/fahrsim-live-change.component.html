@@ -61,12 +61,8 @@
         <img class="stop-menu-img" src="assets/drag-svgrepo-com.svg" />
         <img class="stop-menu-img" src="assets/marker-icon-2x-yellow.png" />
         <div class="fahrsim-position-label">
-          @if (waypoints[$index].label) {
-            <h4>{{ waypoints[$index].label }}</h4>
+            <h4 *ngIf="waypoints[$index].label">{{ waypoints[$index].label }}</h4>
             {{ waypoints[$index].coord }}
-          } @else {
-            {{ waypoints[$index].coord }}
-          }
         </div>
         <div style="flex-grow: 1"></div>
         <button (click)="deleteStop($index)" style="">
@@ -77,12 +73,8 @@
     <div class="example-box" style="cursor: pointer">
       <img class="stop-menu-img" src="assets/marker-icon-2x-red.png" />
       <div class="fahrsim-position-label">
-        @if (waypoints[waypoints.length - 1].label) {
-          <h4>{{ waypoints[waypoints.length - 1].label }}</h4>
+        <h4 *ngIf="waypoints[waypoints.length - 1].label">{{ waypoints[waypoints.length - 1].label }}</h4>
           {{ waypoints[waypoints.length - 1].coord }}
-        } @else {
-          {{ waypoints[waypoints.length - 1].coord }}
-        }
       </div>
     </div>
   </div>
@@ -95,4 +87,16 @@
   >
     Route neu-berechnen
   </button>
+      <!-- Info -->
+    <div *ngIf="recalculateResponse" class="fahrsim-info-box">
+      <div>
+      Distanz: {{getDistanceString()}}
+      </div>
+      <div>
+      Dauer: {{getDurationString()}}
+      </div>
+      <div>
+      Preis: {{getPriceString()}}
+      </div>
+  </div>
 </div>

@@ -3,6 +3,12 @@ import { HttpClient } from "@angular/common/http";
 import { backendUrl } from "../../environments/environment"
 import { getAuthenticationHeader } from "./HeaderHelper";
 
+export interface recalculateResponse {
+  price: number,
+  distance: number,
+  duration: number
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -34,6 +40,6 @@ export class FahrsimServiceService {
       coordinates: coords
     };
 
-    return this.http.post<string>(url, body, { headers: header });
+    return this.http.post<recalculateResponse>(url, body, { headers: header });
   }
 }

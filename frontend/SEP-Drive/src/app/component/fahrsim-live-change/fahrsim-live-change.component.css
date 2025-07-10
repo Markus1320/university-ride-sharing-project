@@ -11,12 +11,12 @@
   /* align-items: center; */
   /* justify-content: center; */
 
-  z-index:1000;
+  z-index:999;
   background: white;
   position: absolute;
-  top: 10%;
-  left: 15%;
-  transform: translateX(-50%);
+  top: 3%;
+  left: 5%;
+  /* transform: translateX(-50%); */
 
   max-height: 700px;
   max-width: 500px;
@@ -132,4 +132,11 @@
 .fahrsim-position-label {
   display: flex;
   flex-direction: column;
+}
+
+.fahrsim-info-box {
+  margin-bottom: 10px;
+  text-align: center;
+  word-wrap: break-word;
+  width: 95%;
 }

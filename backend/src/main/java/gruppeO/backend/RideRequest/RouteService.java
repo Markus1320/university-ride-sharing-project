@@ -1,9 +1,11 @@
 package gruppeO.backend.RideRequest;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
 
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.util.UriBuilder;
@@ -45,6 +47,11 @@ public class RouteService {
                 .header("Content-Type", "application/json")
                 .body(coordinates)
                 .retrieve()
+                .onStatus(HttpStatusCode::is4xxClientError,
+                        (request, presponse) -> {
+                            throw new IllegalArgumentException(
+                                    "Route konnte nicht berechnet werden! Bitte überprüfen Sie ob alle Koordinaten nahe einer Straße sind.");
+                        })
                 .body(String.class);
 
         RouteInfo routeInfo = new RouteInfo();
@@ -61,7 +68,7 @@ public class RouteService {
             int[] waypoint_indices = objectMapper.convertValue(
                     jsonNode.path("features").path(0).path("properties").path("way_points"), int[].class);
             var waypoints = new ArrayList<double[]>();
-            for (int waypoint_index: waypoint_indices) {
+            for (int waypoint_index : waypoint_indices) {
                 waypoints.add(routeCoords[waypoint_index]);
             }
 
@@ -77,7 +84,7 @@ public class RouteService {
             throw new RuntimeException("Couldn't parse json");
         }
 
-        return routeInfo ;
+        return routeInfo;
     }
 
     public String getPOIs(String request) {
