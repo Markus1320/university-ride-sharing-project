@@ -41,7 +41,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       console.log(value)
     });
 
-    this.chatService.getMessages(username, password).subscribe((value: any) => {
+    this.chatService.getMessages(username, password).subscribe((value) => {
       console.log("Vergangene Nachrichten:")
       console.log(value);
       this.messages = value;
@@ -97,12 +97,12 @@ export class ChatComponent implements OnInit, OnDestroy {
         this.client.subscribe('/user/topic/chat/read', message => {
           console.log("Nachricht gelesen in Chatroom:")
           console.log(message.body);
-          const x = message.body
+          const chatRoom = message.body
           const match = this.chatPartners.find(entry => {
             return entry.split(":")[1] === message.body.split(":")[1];
           });
           for (const message of this.messages[match!]) {
-            if(message.sender.toLowerCase() == x.split(":")[0].toLowerCase())
+            if(message.sender.toLowerCase() == chatRoom.split(":")[0].toLowerCase())
             message.read = true;
           }
           if(match == this.selectedPartner && this.editingMessage) {
