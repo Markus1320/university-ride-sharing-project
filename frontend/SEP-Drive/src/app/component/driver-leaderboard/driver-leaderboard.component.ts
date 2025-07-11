@@ -149,17 +149,17 @@ export class DriverLeaderboardComponent implements OnInit {
   }
 
   getDistanceString(distance : number) {
-    return this.round(distance/1000).toString().replace(".", ",") + "km";
+    return this.round(distance/1000, 3).toString().replace(".", ",") + "km";
   }
 
   getDurationString(duration : number) {
     return getDurationString(duration);
   }
 
-  round(x : number) {
-    x *= 1000;
+  round(x : number, length : number) {
+    x *= 10^length;
     x = Math.round(x);
-    return x/1000;
+    return x/10^length;
   }
   getSortOptions() {
     return Object.values(SortOption);
