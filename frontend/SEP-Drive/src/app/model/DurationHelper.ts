@@ -1,5 +1,5 @@
-export function getDurationString(seconds : number) {
-  let inMins = seconds / 60;
+export function getDurationString(duration : number) {
+  let inMins = duration / 60;
   let inHours =  inMins / 60;
   let inDays = inHours / 24;
 
