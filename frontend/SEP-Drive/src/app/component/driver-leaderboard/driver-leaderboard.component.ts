@@ -2,6 +2,9 @@ import {Component, OnInit} from '@angular/core';
 import {User} from "../../model/User";
 import {UserServiceService} from "../../service/user-service.service";
 import {UserRole} from "../../model/UserRole";
+import {DriverLeaderboardServiceService} from "../../service/driver-leaderboard-service.service";
+import {LeaderboardEntry} from "../../model/LeaderaboardEntry";
+import {getDurationString} from "../../model/DurationHelper";
 
 
 enum SortOption {
@@ -21,14 +24,14 @@ enum SortOption {
 })
 export class DriverLeaderboardComponent implements OnInit {
 
-  drivers : User[] = [];
-  allDrivers : User[] = [];
+  drivers : LeaderboardEntry[] = [];
+  allDrivers : LeaderboardEntry[] = [];
 
   searchText: string = "";
   isAsc : boolean = false;
   currentSortOption : SortOption = SortOption.USERNAME;
 
-  constructor(private userService : UserServiceService) {
+  constructor(private userService : UserServiceService, private leaderboardService : DriverLeaderboardServiceService) {
   }
 
   ngOnInit() {
@@ -42,19 +45,17 @@ export class DriverLeaderboardComponent implements OnInit {
 
     if(!username || !password) return;
 
-    this.userService.getUsers(username, password).subscribe({
-      next: (users : User[]) => {
-        this.drivers = users.filter((user : User) => {
-          return user.role == UserRole.DRIVER;
-        });
-        this.allDrivers = this.drivers;
+    this.leaderboardService.getLeaderboard(username, password).subscribe({
+      next: (entry : LeaderboardEntry[]) => {
+        this.drivers = entry;
+        this.allDrivers = entry;
       }
     });
   }
 
   onSearchTextChanged() {
     this.drivers = this.allDrivers.filter((value) => {
-      return value.username.toLowerCase().includes(this.searchText.toLowerCase());
+      return value.user.username.toLowerCase().includes(this.searchText.toLowerCase());
     });
   }
 
@@ -72,9 +73,9 @@ export class DriverLeaderboardComponent implements OnInit {
       case SortOption.USERNAME: {
         this.drivers.sort((a, b) => {
           if(this.isAsc)
-            return this.compare(a.username, b.username);
+            return this.compare(a.user.username, b.user.username);
 
-          return this.compare(b.username, a.username);
+          return this.compare(b.user.username, a.user.username);
         })
         break;
       }
@@ -82,18 +83,18 @@ export class DriverLeaderboardComponent implements OnInit {
       case SortOption.NAME: {
         this.drivers.sort((a, b) => {
           if(this.isAsc)
-            return this.compare(a.firstName+a.lastName, b.firstName+b.lastName);
+            return this.compare(a.user.firstName+a.user.lastName, b.user.firstName+b.user.lastName);
 
-          return this.compare(b.firstName+b.lastName, a.firstName+a.lastName);
+          return this.compare(b.user.firstName+b.user.lastName, a.user.firstName+a.user.lastName);
         })
         break;
       }
       case SortOption.TOTALDISTANCE: {
         this.drivers.sort((a, b) => {
           if(this.isAsc)
-            return this.compare(a.totalDistance, b.totalDistance);
+            return this.compare(a.user.totalDistance, b.user.totalDistance);
 
-          return this.compare(b.totalDistance, a.totalDistance);
+          return this.compare(b.user.totalDistance, a.user.totalDistance);
         })
         break;
       }
@@ -109,27 +110,27 @@ export class DriverLeaderboardComponent implements OnInit {
       case SortOption.TOTALDURATION: {
         this.drivers.sort((a, b) => {
           if(this.isAsc)
-            return this.compare(1, 2);
+            return this.compare(a.duration, b.duration);
 
-          return this.compare(2, 1);
+          return this.compare(b.duration, a.duration);
         })
         break;
       }
       case SortOption.TOTALDRIVES: {
         this.drivers.sort((a, b) => {
           if(this.isAsc)
-            return this.compare(5, 6);
+            return this.compare(a.rides, b.rides);
 
-          return this.compare(6, 3);
+          return this.compare(b.rides, a.rides);
         })
         break;
       }
       case SortOption.EARNEDMONEY: {
         this.drivers.sort((a, b) => {
           if(this.isAsc)
-            return this.compare(10, 3);
+            return this.compare(a.earnings, b.earnings);
 
-          return this.compare(4, 7);
+          return this.compare(b.earnings, a.earnings);
         })
         break;
       }
@@ -148,7 +149,17 @@ export class DriverLeaderboardComponent implements OnInit {
   }
 
   getDistanceString(distance : number) {
-    return distance.toString().replace(".", ",") + "km";
+    return this.round(distance/1000).toString().replace(".", ",") + "km";
+  }
+
+  getDurationString(duration : number) {
+    return getDurationString(duration*60);
+  }
+
+  round(x : number) {
+    x *= 1000;
+    x = Math.round(x);
+    return x/1000;
   }
   getSortOptions() {
     return Object.values(SortOption);

@@ -17,13 +17,13 @@
       </th>
     </tr>
     <tr class="driver-leaderboard-table-rows" *ngFor="let driver of drivers">
-      <td [textContent]="driver.username"></td>
-      <td [textContent]="driver.firstName + ' ' + driver.lastName"></td>
-      <td [textContent]="getDistanceString(driver.totalDistance)"></td>
+      <td [textContent]="driver.user.username"></td>
+      <td [textContent]="driver.user.firstName + ' ' + driver.user.lastName"></td>
+      <td [textContent]="getDistanceString(driver.distance)"></td>
       <td [textContent]="driver.rating"></td>
-      <td [textContent]="'10h'"></td>
-      <td [textContent]="driver.totalRides"></td>
-      <td [textContent]="'100€'"></td>
+      <td [textContent]="getDurationString(driver.duration)"></td>
+      <td [textContent]="driver.rides"></td>
+      <td [textContent]="driver.earnings + '€'"></td>
     </tr>
   </table>
 </div>
