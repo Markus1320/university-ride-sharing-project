@@ -20,7 +20,7 @@
       <td [textContent]="driver.user.username"></td>
       <td [textContent]="driver.user.firstName + ' ' + driver.user.lastName"></td>
       <td [textContent]="getDistanceString(driver.distance)"></td>
-      <td [textContent]="driver.rating"></td>
+      <td [textContent]="round(driver.rating)"></td>
       <td [textContent]="getDurationString(driver.duration)"></td>
       <td [textContent]="driver.rides"></td>
       <td [textContent]="driver.earnings + '€'"></td>
