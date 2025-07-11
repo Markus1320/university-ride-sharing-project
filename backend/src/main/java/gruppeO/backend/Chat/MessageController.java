@@ -46,7 +46,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
         catch(Exception e){
        MessageDTO error = new MessageDTO();
        error.setContent(e.getMessage());
-          messagingTemplate.convertAndSendToUser(sender.getUsername(), "/topic/chat",error);
+          messagingTemplate.convertAndSendToUser(sender.getUsername(), "/topic/chat/send",error);
 
       }
 

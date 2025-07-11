@@ -9,6 +9,7 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.*;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -60,20 +61,7 @@ public class ChatRoomService {
 
 
     public List<MessageDTO> toMessageDTOList(List<Message> messages) {
-        List<MessageDTO> messageDTOs = new ArrayList<>();
-        for (Message message : messages) {
-            MessageDTO messageDTO = new MessageDTO();
-            messageDTO.setContent(message.getContent());
-            messageDTO.setMessageId(message.getId());
-            messageDTO.setSender(message.getSender().getUsername());
-            messageDTO.setRead(message.isRead());
-            messageDTO.setChatRoomid(message.getChatRoom().getId());
-            messageDTO.setDate(message.getDate());
-            messageDTO.setReceiver(message.getReceiver().getUsername());
-            messageDTOs.add(messageDTO);
-        }
-
-        return  messageDTOs;
+       return messages.stream().map(this::toMessageDTO).collect(Collectors.toList());
     }
 
     //sammeln der bereits gesendete Nachrichten
@@ -86,6 +74,8 @@ public class ChatRoomService {
         } else {
             chatRooms = chatRoomRepository.findAllByKunde_Id(user.getId());
         }
+
+
 
         Map<String, List<MessageDTO>> map = new HashMap<>();
         for (ChatRoom chatRoom : chatRooms) {
