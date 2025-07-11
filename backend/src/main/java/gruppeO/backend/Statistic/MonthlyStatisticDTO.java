@@ -4,13 +4,13 @@ import java.math.BigDecimal;
 
 public class MonthlyStatisticDTO {
 
-    private final Integer month;
+    private final int month;
     private final BigDecimal totalEarnings;
-    private final Double totalDistance;
-    private final Double totalDuration;
-    private final Double avgRating;
+    private final double totalDistance;
+    private final double totalDuration;
+    private final double avgRating;
 
-    public MonthlyStatisticDTO(Integer month, BigDecimal totalEarnings, Double totalDistance, Double totalDuration, Double avgRating) {
+    public MonthlyStatisticDTO(int month, BigDecimal totalEarnings, double totalDistance, double totalDuration, double avgRating) {
         this.month = month;
         this.totalEarnings = totalEarnings;
         this.totalDistance = totalDistance;
@@ -18,9 +18,9 @@ public class MonthlyStatisticDTO {
         this.avgRating = avgRating;
     }
 
-    public Integer getMonth() { return month; }
+    public int getMonth() { return month; }
     public BigDecimal getTotalEarnings() { return totalEarnings; }
-    public Double getTotalDistance() { return totalDistance; }
-    public Double getTotalDuration() { return totalDuration; }
-    public Double getAvgRating() { return avgRating; }
+    public double getTotalDistance() { return totalDistance; }
+    public double getTotalDuration() { return totalDuration; }
+    public double getAvgRating() { return avgRating; }
 }
