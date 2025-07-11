@@ -10,9 +10,10 @@ export function getDurationString(duration : number) {
   let roundedMins = Math.floor(mins);
   let seconds = Math.floor((mins - roundedMins) * 60);
 
+  let secondsString = seconds > 0 ? (seconds + "s") : "";
   let daysString = days > 0 ? (days + "d, ") : "";
   let hoursString = roundedHours > 0 ? (roundedHours + "h, ") : "";
   let minsString = roundedMins > 0 ? (roundedMins + "min, ") : "";
 
-  return daysString + hoursString + minsString + seconds + "s";
+  return seconds == 0 && mins == 0 && hours == 0 && days == 0 ? "0" : daysString + hoursString + minsString + secondsString;
 }
