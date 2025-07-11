@@ -1,6 +1,5 @@
 package gruppeO.backend.Statistic;
 
-import gruppeO.backend.benutzerverwaltung.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,12 +13,10 @@ import java.util.List;
 public class StatisticsController {
 
     private final StatisticsService statisticsService;
-    private final UserRepository userRepository;
 
 
-    public StatisticsController(StatisticsService statisticsService, UserRepository userRepository) {
+    public StatisticsController(StatisticsService statisticsService) {
         this.statisticsService = statisticsService;
-        this.userRepository = userRepository;
     }
 
     @GetMapping("/monthly")
