@@ -92,9 +92,9 @@ export class DriverLeaderboardComponent implements OnInit {
       case SortOption.TOTALDISTANCE: {
         this.drivers.sort((a, b) => {
           if(this.isAsc)
-            return this.compare(a.user.totalDistance, b.user.totalDistance);
+            return this.compare(a.distance, b.distance);
 
-          return this.compare(b.user.totalDistance, a.user.totalDistance);
+          return this.compare(b.distance, a.distance);
         })
         break;
       }
