@@ -49,8 +49,8 @@ public class InitDatabaseTestData {
                 newUser.setLastName("Mustermann");
                 newUser.setBirthDate(LocalDate.parse("1999-04-20"));
                 newUser.setRole(Role.CUSTOMER);
-                newUser.setRating(3);
-                newUser.setTotalRides(7);
+                newUser.setRating(0);
+                newUser.setTotalRides(5);
                 newUser.setProfilePictureFile("");
                 newUser.setOtpVerified(true);
                 newUser.setLastVerificationDate(LocalDateTime.now());
@@ -75,7 +75,7 @@ public class InitDatabaseTestData {
                 newUser.setBirthDate(LocalDate.parse("1990-09-10"));
                 newUser.setRole(Role.CUSTOMER);
                 newUser.setRating(3);
-                newUser.setTotalRides(0);
+                newUser.setTotalRides(3);
                 newUser.setProfilePictureFile("");
                 newUser.setOtpVerified(true);
                 newUser.setLastVerificationDate(LocalDateTime.now());
@@ -99,7 +99,7 @@ public class InitDatabaseTestData {
                 newUser.setBirthDate(LocalDate.parse("1995-03-26"));
                 newUser.setRole(Role.CUSTOMER);
                 newUser.setRating(3);
-                newUser.setTotalRides(0);
+                newUser.setTotalRides(4);
                 newUser.setProfilePictureFile("");
                 newUser.setOtpVerified(true);
                 newUser.setLastVerificationDate(LocalDateTime.now());
@@ -122,7 +122,7 @@ public class InitDatabaseTestData {
                 newUser.setBirthDate(LocalDate.parse("2003-07-26"));
                 newUser.setRole(Role.CUSTOMER);
                 newUser.setRating(4);
-                newUser.setTotalRides(0);
+                newUser.setTotalRides(3);
                 newUser.setProfilePictureFile("");
                 newUser.setOtpVerified(true);
                 newUser.setLastVerificationDate(LocalDateTime.now());
@@ -168,7 +168,7 @@ public class InitDatabaseTestData {
                 newUser.setBirthDate(LocalDate.parse("1998-09-11"));
                 newUser.setRole(Role.CUSTOMER);
                 newUser.setRating(1);
-                newUser.setTotalRides(0);
+                newUser.setTotalRides(3);
                 newUser.setProfilePictureFile("");
                 newUser.setOtpVerified(true);
                 newUser.setLastVerificationDate(LocalDateTime.now());
@@ -191,8 +191,8 @@ public class InitDatabaseTestData {
                 newUser.setBirthDate(LocalDate.parse("2003-03-04"));
                 newUser.setRole(Role.DRIVER);
                 newUser.setCarClass(CarClass.DELUXE);
-                newUser.setRating(3);
-                newUser.setTotalRides(7);
+                newUser.setRating(0);
+                newUser.setTotalRides(18);
                 newUser.setProfilePictureFile("");
                 newUser.setOtpVerified(true);
                 newUser.setLastVerificationDate(LocalDateTime.now());

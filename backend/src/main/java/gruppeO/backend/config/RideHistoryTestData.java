@@ -376,7 +376,7 @@ public class RideHistoryTestData {
         history17.setKunde(kunde4);
         history17.setBenutzernameKunde(kunde4.getUsername());
         history17.setFirstnameKunde(kunde4.getFirstName());
-        history17.setLastNameKunde(kunde.getLastName());
+        history17.setLastNameKunde(kunde4.getLastName());
         history17.setDistance(65.4*1000);
         history17.setDuration(40.0*60);
         history17.setBewertungKunde(4);
@@ -425,13 +425,129 @@ public class RideHistoryTestData {
     public void Bewertungtest(){
         User kunde = userRepository.findById(1).orElseThrow();
         Bewertung eins=new Bewertung();
+        //Bewertung
         eins.setKunde(kunde);
         eins.setWert(2);
        // bewertungRepository.save(eins);
         Bewertung eins2=new Bewertung();
         eins2.setKunde(kunde);
-        eins2.setWert(1);
+        eins2.setWert(4);
+        Bewertung drei=new Bewertung();
+        drei.setKunde(kunde);
+        drei.setWert(4);
+        Bewertung vier=new Bewertung();
+        drei.setKunde(kunde);
+        vier.setWert(4);
+        Bewertung fünf=new Bewertung();
+        drei.setKunde(kunde);
+        fünf.setWert(5);
        // bewertungRepository.save(eins2);
+
+     //Bewertung Lisa
+     User fahrer= userRepository.findById(6).orElseThrow();
+     Bewertung einsF=new Bewertung();
+     eins.setKunde(fahrer);
+     eins.setWert(2);
+     Bewertung einsF2=new Bewertung();
+     einsF2.setKunde(fahrer);
+     einsF2.setWert(3);
+     Bewertung einsF3=new Bewertung();
+     einsF3.setKunde(fahrer);
+     einsF3.setWert(3);
+     Bewertung einsF4=new Bewertung();
+     einsF4.setKunde(fahrer);
+     einsF4.setWert(3);
+     Bewertung einsF5=new Bewertung();
+     einsF5.setKunde(fahrer);
+     einsF5.setWert(4);
+     Bewertung einsF6=new Bewertung();
+     einsF6.setKunde(fahrer);
+     einsF6.setWert(4);
+     Bewertung einsF7=new Bewertung();
+     einsF7.setKunde(fahrer);
+     einsF7.setWert(4);
+     Bewertung einsF8=new Bewertung();
+     einsF8.setKunde(fahrer);
+     einsF8.setWert(4);
+     Bewertung einsF9=new Bewertung();
+     einsF9.setKunde(fahrer);
+     einsF9.setWert(4);
+     Bewertung einsF10=new Bewertung();
+     einsF10.setKunde(fahrer);
+     einsF10.setWert(4);
+     Bewertung einsF11=new Bewertung();
+     einsF11.setKunde(fahrer);
+     einsF11.setWert(4);
+     Bewertung einsF12=new Bewertung();
+     einsF12.setKunde(fahrer);
+     einsF12.setWert(4);
+     Bewertung einsF13=new Bewertung();
+     einsF13.setKunde(fahrer);
+     einsF13.setWert(4);
+     Bewertung einsF14=new Bewertung();
+     einsF14.setKunde(fahrer);
+     einsF14.setWert(4);
+     Bewertung einsF15=new Bewertung();
+     einsF15.setKunde(fahrer);
+     einsF15.setWert(4);
+     Bewertung einsF16=new Bewertung();
+     einsF16.setKunde(fahrer);
+     einsF16.setWert(5);
+     Bewertung einsF17=new Bewertung();
+     einsF17.setKunde(fahrer);
+     einsF17.setWert(5);
+     Bewertung einsF18=new Bewertung();
+     einsF18.setKunde(fahrer);
+     einsF18.setWert(5);
+
+     //Bewertun
+     User Anna=userRepository.findById(2).orElseThrow();
+     Bewertung bewertung=new Bewertung();
+bewertung.setKunde(Anna);
+bewertung.setWert(5);
+Bewertung bewertung2=new Bewertung();
+bewertung2.setKunde(Anna);
+bewertung2.setWert(5);
+Bewertung bewertung3=new Bewertung();
+bewertung3.setKunde(Anna);
+bewertung3.setWert(2);
+
+ User Timmy=userRepository.findById(4).orElseThrow();
+ Bewertung T=new Bewertung();
+ T.setKunde(Timmy);
+T.setWert(4);
+ Bewertung T1=new Bewertung();
+T1.setKunde(Timmy);
+T1.setWert(4);
+ Bewertung T2=new Bewertung();
+ T2.setKunde(Timmy);
+ T2.setWert(3);
+
+ User Jack=userRepository.findById(3).orElseThrow();
+ Bewertung J=new Bewertung();
+ J.setKunde(Jack);
+ J.setWert(4);
+ Bewertung J1=new Bewertung();
+ J1.setKunde(Jack);
+ J1.setWert(4);
+ Bewertung J2=new Bewertung();
+ J2.setKunde(Jack);
+ J2.setWert(4);
+ Bewertung J3=new Bewertung();
+ J3.setKunde(Jack);
+J3.setWert(5);
+
+
+User Emily=userRepository.findById(5).orElseThrow();
+Bewertung E=new Bewertung();
+E.setKunde(Emily);
+E.setWert(3);
+Bewertung E1=new Bewertung();
+E.setKunde(Emily);
+E1.setWert(4);
+Bewertung E2=new Bewertung();
+E2.setKunde(Emily);
+E2.setWert(5);
         System.out.println("Testdaten gespeichert!");
 
     }
