@@ -1,19 +1,19 @@
 <div class="position-selection-container">
   <select
     class="input-field"
-    [(ngModel)]="currentOption"
+    [(ngModel)]="data.selectedOption"
     (change)="onOptionChanged()">
     <option *ngFor="let option of getOptions()" [textContent]="option"></option>
   </select>
 
   <!-- Start - Adresse Input -->
-  <app-address-input *ngIf="currentOption == PointSelectionOption.ADDRESS"
+  <app-address-input *ngIf="data.selectedOption == PointSelectionOption.ADDRESS"
                      class="ride-request-point-input"
-                     [address]="currentAddress" (focusout)="onAddressChanged()"/>
+                     [address]="data.address" (focusout)="onAddressChanged()"/>
 
   <!-- Start - POI Input -->
-  <div class="ride-request-point-input" *ngIf="currentOption == PointSelectionOption.POI">
-    <input class="input-field" (change)="onPOIChanged()" [(ngModel)]="selectedPOI"
+  <div class="ride-request-point-input" *ngIf="data.selectedOption == PointSelectionOption.POI">
+    <input class="input-field" (change)="onPOIChanged()" [(ngModel)]="data.poi"
            [attr.list]="datalistId"/>
     <datalist [id]="datalistId">
       <option *ngFor="let poi of getPOIs()" [textContent]="poi"></option>
@@ -21,8 +21,8 @@
   </div>
 
   <!-- Start - Koordinaten Input -->
-  <div class="ride-request-point-input" *ngIf="currentOption == PointSelectionOption.COORDINATES">
-    <input class="input-field" [(ngModel)]="currentCoordinates[0]" (focusout)="onCoordinatesChanged()" type="number"/>
-    <input class="input-field" [(ngModel)]="currentCoordinates[1]" (focusout)="onCoordinatesChanged()" type="number"/>
+  <div class="ride-request-point-input" *ngIf="data.selectedOption == PointSelectionOption.COORDINATES">
+    <input class="input-field" [(ngModel)]="data.coordinates[0]" (focusout)="onCoordinatesChanged()" type="number"/>
+    <input class="input-field" [(ngModel)]="data.coordinates[1]" (focusout)="onCoordinatesChanged()" type="number"/>
   </div>
 </div>

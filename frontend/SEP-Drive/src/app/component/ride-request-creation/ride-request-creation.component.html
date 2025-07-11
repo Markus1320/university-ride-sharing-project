@@ -7,6 +7,19 @@
                               (positionError) = "onStartError($event)"/>
       <span *ngIf="!hasValidStart" [textContent]="startErrorMsg" class="error-text"></span>
 
+      <label class="ride-request-label">Zwischenstopps</label>
+      <div class="stops-container">
+        <div *ngFor="let stop of stopsData" class="stop-position-delete-container">
+          <app-position-selection [(ngModel)]="stop.data"
+                                  [firstSelectedOption]="PointSelectionOption.ADDRESS"
+                                  [excludedSelectionOptions]="[PointSelectionOption.CURRENTPOSITION]"
+                                  (positionChange)="onStopPositionChanged(stop.index, $event)"
+                                  (positionError)="onStopPositionError(stop.index, $event)"/>
+          <button class="app-button app-button-red stop-delete-button" (click)="onDeleteStopButtonClicked(stop.index)"><span class="fas fa-trash"></span></button>
+        </div>
+        <button class="input-field" (click)="onAddStopButtonClicked()">Hinzufügen</button>
+      </div>
+
       <label class="ride-request-label">Ende</label>
       <app-position-selection [firstSelectedOption]="PointSelectionOption.ADDRESS"
                               [excludedSelectionOptions]="[PointSelectionOption.CURRENTPOSITION]"

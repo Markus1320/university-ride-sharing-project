@@ -1,17 +1,21 @@
-import { Component, EventEmitter, Input, OnInit, Output, output } from '@angular/core';
+import {Component, EventEmitter, forwardRef, Input, OnInit, Output} from '@angular/core';
 import { PositionSelectionOption } from "../../model/PositionSelectionOption";
 import { PointOfInterest } from "../../model/PointOfInterest";
 import { Address } from "../../model/Address";
 import { RouteServiceService } from "../../service/route-service.service";
 import { HttpErrorResponse } from "@angular/common/module.d-CnjH8Dlt";
+import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
+import {error} from "@angular/compiler-cli/src/transformers/util";
+import {PositionSelectionData} from "../../model/PositionSelectionData";
 
 @Component({
   selector: 'app-position-selection',
   standalone: false,
+  providers: [{provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PositionSelectionComponent), multi: true}],
   templateUrl: './position-selection.component.html',
   styleUrl: './position-selection.component.css'
 })
-export class PositionSelectionComponent implements OnInit {
+export class PositionSelectionComponent implements OnInit, ControlValueAccessor {
   @Output()
   positionChange = new EventEmitter<[number, number]>();
   @Output()
@@ -26,13 +30,10 @@ export class PositionSelectionComponent implements OnInit {
 
   pois: Map<string, PointOfInterest> = new Map<string, PointOfInterest>();
 
-  currentOption: PositionSelectionOption = PositionSelectionOption.CURRENTPOSITION;
-
   currentPosition: [number, number] = [NaN, NaN];
-  currentAddress: Address = new Address();
-  selectedPOI: string = "";
-  currentCoordinates: [number, number] = [0, 0];
 
+  data : PositionSelectionData = new PositionSelectionData();
+  onChange = (t : any) => {};
 
   @Input()
   searchPoint: [number, number] = [7.011384, 51.462302];
@@ -47,7 +48,7 @@ export class PositionSelectionComponent implements OnInit {
           if (value.length == 0) {
             this.registerPOIs(this.routeService.getDefaultPOIs());
           }
-          this.registerPOIs(value);
+          else this.registerPOIs(value);
           console.log(this.pois)
         },
       error:
@@ -60,23 +61,23 @@ export class PositionSelectionComponent implements OnInit {
     if (!this.excludedSelectionOptions.includes(PositionSelectionOption.CURRENTPOSITION)) {
       navigator.geolocation.getCurrentPosition((position) => {
         this.currentPosition = [position.coords.longitude, position.coords.latitude];
-        if (this.currentOption == PositionSelectionOption.CURRENTPOSITION)
-          this.onOptionChanged();
+        if (this.data.selectedOption == PositionSelectionOption.CURRENTPOSITION)
+          this.onOptionChanged(false);
       }, () => {
         this.currentPosition = [NaN, NaN];
-        if (this.currentOption == PositionSelectionOption.CURRENTPOSITION) this.onOptionChanged();
+        if (this.data.selectedOption == PositionSelectionOption.CURRENTPOSITION) this.onOptionChanged();
       });
     }
 
-    this.currentOption = this.firstSelectedOption;
-    this.onOptionChanged();
+    this.data.selectedOption = this.firstSelectedOption;
+    this.onOptionChanged(false);
   }
 
-  onOptionChanged() {
-    switch (this.currentOption) {
+  onOptionChanged(onChange : boolean = true) {
+    switch (this.data.selectedOption) {
       case PositionSelectionOption.CURRENTPOSITION: {
         if (isNaN(this.currentPosition[0]))
-          this.positionError.emit("Aktuelle Position nicht verfügbar, überprüfen sie ihre einstellungen");
+          this.positionError.emit("Aktuelle Position nicht verfügbar, überprüfen sie ihre Einstellungen");
         else {
           this.positionChange.emit(this.currentPosition);
           this.positionChangeLabel.emit("Aktueller Standort");
@@ -85,49 +86,55 @@ export class PositionSelectionComponent implements OnInit {
         break;
       }
       case PositionSelectionOption.ADDRESS: {
-        this.onAddressChanged();
+        this.onAddressChanged(onChange);
         break;
       }
       case PositionSelectionOption.POI: {
-        this.onPOIChanged();
+        this.onPOIChanged(onChange);
         break;
       }
       case PositionSelectionOption.COORDINATES: {
-        this.onCoordinatesChanged();
+        this.onCoordinatesChanged(onChange);
         break;
       }
     }
   }
 
-  onAddressChanged() {
-    if (!this.currentAddress.isValid()) {
+  onAddressChanged(callOnChange : boolean = true) {
+    if (!this.data.address.isValid()) {
       this.positionError.emit("Die Adresseingabe ist nicht korrekt!");
+      if(callOnChange) this.onChange(this.data);
       return;
     }
-    this.routeService.getAddressCoordinates(this.currentAddress).subscribe({
+    this.routeService.getAddressCoordinates(this.data.address).subscribe({
       next: (coords) => {
         this.positionChange.emit(coords);
-        this.positionChangeLabel.emit(this.currentAddress.toString());
+        this.positionChangeLabel.emit(this.data.address.toString());
+        if(callOnChange) this.onChange(this.data)
       },
       error: (error: Error) => {
         this.positionError.emit(error.message);
+        if(callOnChange) this.onChange(this.data);
       }
     });
   }
 
-  onPOIChanged() {
-    if (!this.pois.has(this.selectedPOI)) {
+  onPOIChanged(callOnChange : boolean = true) {
+    if (!this.pois.has(this.data.poi)) {
       this.positionError.emit("Ausgewähltes POI existiert nicht!");
+      if(callOnChange) this.onChange(this.data);
       return;
     }
 
-    let poi = this.pois.get(this.selectedPOI) as PointOfInterest;
+    let poi = this.pois.get(this.data.poi) as PointOfInterest;
     this.positionChange.emit(poi.coordinates);
     this.positionChangeLabel.emit(poi.name);
+    if(callOnChange) this.onChange(this.data);
   }
 
-  onCoordinatesChanged() {
-    this.positionChange.emit(this.currentCoordinates);
+  onCoordinatesChanged(callOnChange : boolean = true) {
+    this.positionChange.emit(this.data.coordinates);
+    if(callOnChange) this.onChange(this.data);
   }
 
   registerPOIs(pois: PointOfInterest[]) {
@@ -151,4 +158,19 @@ export class PositionSelectionComponent implements OnInit {
   }
 
   protected readonly PointSelectionOption = PositionSelectionOption;
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+  }
+
+  writeValue(obj: any): void {
+    if(obj == null) this.data = new PositionSelectionData();
+    else this.data = obj;
+
+    this.data.selectedOption = this.firstSelectedOption;
+    this.onOptionChanged(false);
+  }
 }

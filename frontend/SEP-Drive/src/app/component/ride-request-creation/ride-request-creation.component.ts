@@ -5,8 +5,9 @@ import {RideRequestServiceService} from "../../service/ride-request-service.serv
 import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
 import {RideRequest} from "../../model/RideRequest";
 import {PositionSelectionOption} from "../../model/PositionSelectionOption"
-import {PointOfInterest} from "../../model/PointOfInterest";
 import {Route} from "../../model/Route";
+import {PositionSelectionData} from "../../model/PositionSelectionData";
+import {getDurationString} from "../../model/DurationHelper";
 
 @Component({
   selector: 'app-ride-request-creation',
@@ -15,8 +16,6 @@ import {Route} from "../../model/Route";
   styleUrl: './ride-request-creation.component.css'
 })
 export class RideRequestCreationComponent implements OnInit{
-  pois : Map<string, PointOfInterest> = new Map<string, PointOfInterest>();
-
   rideRequest : RideRequest = new RideRequest();
 
   hasValidStart : boolean = false;
@@ -30,17 +29,18 @@ export class RideRequestCreationComponent implements OnInit{
   currentRoute : Route = new Route(null);
   hasRoute : boolean = false;
 
+  stopsData : {index : number, data: PositionSelectionData}[] = [];
+
   @Output()
   rideRequestCreated = new EventEmitter<void>();
 
   protected readonly PointSelectionOption = PositionSelectionOption;
 
   constructor(private routeService : RouteServiceService,
-              private rideRequestService: RideRequestServiceService) {
-  }
+              private rideRequestService: RideRequestServiceService)
+  { }
 
-  ngOnInit() {
-  }
+  ngOnInit() { }
 
   onStartPositionChanged(coordinates : [number, number])
   {
@@ -52,6 +52,7 @@ export class RideRequestCreationComponent implements OnInit{
   }
 
   onStartError(error : string) {
+    this.rideRequest.start = [NaN, NaN];
     this.hasValidStart = false;
     this.startErrorMsg = error;
     this.resetErrors();
@@ -68,6 +69,7 @@ export class RideRequestCreationComponent implements OnInit{
   }
 
   onEndError(error : string) {
+    this.rideRequest.end = [NaN, NaN];
     this.hasValidEnd = false;
     this.endErrorMsg = error;
     this.resetErrors();
@@ -77,13 +79,13 @@ export class RideRequestCreationComponent implements OnInit{
 
   checkRoute()
   {
-    if(!this.hasValidStart || !this.hasValidEnd) {
+    if(!this.rideRequest.isValid()) {
       this.currentRoute = new Route(null);
       this.hasRoute = false;
       return;
     }
 
-    this.routeService.getRoute(this.rideRequest.start, this.rideRequest.end, [])
+    this.routeService.getRoute(this.rideRequest.start, this.rideRequest.end, this.rideRequest.stops)
       .subscribe({
         next: (route) => {
           this.currentRoute = route;
@@ -126,6 +128,33 @@ export class RideRequestCreationComponent implements OnInit{
       });
   }
 
+  onStopPositionChanged(index : number, coordinates : [number, number]) {
+    this.rideRequest.stops[index] = coordinates;
+    this.checkRoute();
+  }
+
+  onStopPositionError(index : number, error : string) {
+    this.rideRequest.stops[index] = [NaN, NaN];
+    this.checkRoute();
+  }
+
+  onAddStopButtonClicked() {
+    this.rideRequest.stops.push([NaN, NaN]);
+    this.stopsData.push({index: this.stopsData.length, data: new PositionSelectionData()});
+  }
+
+  onDeleteStopButtonClicked(index : number) {
+    this.rideRequest.stops = this.rideRequest.stops.filter((value, i, ) => {
+      return i != index;
+    });
+    this.stopsData = this.stopsData.filter((value ) => {
+      return value.index != index;
+    });
+
+    this.updateIndices();
+    this.checkRoute();
+  }
+
   getDistanceString() {
     let rawDistance = this.currentRoute.getDistance();
     let distance = Math.floor(rawDistance * 1000) / 1000;
@@ -135,22 +164,7 @@ export class RideRequestCreationComponent implements OnInit{
   getDurationString() {
     let duration = this.currentRoute.getDuration();
 
-    let inMins = duration / 60;
-    let inHours =  inMins / 60;
-    let inDays = inHours / 24;
-
-    let days = Math.floor(inDays);
-    let hours = (inDays - days) * 24;
-    let roundedHours = Math.floor(hours);
-    let mins = (hours - roundedHours) * 60;
-    let roundedMins = Math.floor(mins);
-    let seconds = Math.floor((mins - roundedMins) * 60);
-
-    let daysString = days > 0 ? (days + "d, ") : "";
-    let hoursString = roundedHours > 0 ? (roundedHours + "h, ") : "";
-    let minsString = roundedMins > 0 ? (roundedMins + "min, ") : "";
-
-    return daysString + hoursString + minsString + seconds + "s";
+    return getDurationString(duration);
   }
 
   getPriceString() {
@@ -164,5 +178,13 @@ export class RideRequestCreationComponent implements OnInit{
   resetErrors() {
     this.creationErrorMsg = '';
     this.routeErrorMsg = '';
+  }
+
+  updateIndices() {
+    let i = 0;
+    for(let stop of this.stopsData) {
+      stop.index = i;
+      i++;
+    }
   }
 }
