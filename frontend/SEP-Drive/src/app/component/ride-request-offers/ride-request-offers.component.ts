@@ -1,14 +1,14 @@
-import {Component, EventEmitter, Input, OnInit, Output, output} from '@angular/core';
-import {RideRequest} from "../../model/RideRequest";
-import {RideOffer} from "../../model/RideOffer";
-import {RideOfferServiceService} from "../../service/ride-offer-service.service";
-import {HttpErrorResponse} from "@angular/common/module.d-CnjH8Dlt";
-import {OfferStatus} from "../../model/OfferStatus";
-import {RideRequestServiceService} from "../../service/ride-request-service.service";
-import {NotificationServiceService} from "../../service/notification-service.service";
+import { Component, EventEmitter, Input, OnInit, Output, output } from '@angular/core';
+import { RideRequest } from "../../model/RideRequest";
+import { RideOffer } from "../../model/RideOffer";
+import { RideOfferServiceService } from "../../service/ride-offer-service.service";
+import { HttpErrorResponse } from "@angular/common/module.d-CnjH8Dlt";
+import { OfferStatus } from "../../model/OfferStatus";
+import { RideRequestServiceService } from "../../service/ride-request-service.service";
+import { NotificationServiceService } from "../../service/notification-service.service";
 
 enum SortOption {
-  USERNAME= "Nutzername",
+  USERNAME = "Nutzername",
   RATING = "Bewertung",
   TOTALRIDES = "Fahrten",
   TOTALDISTANCE = "Distanz"
@@ -23,17 +23,17 @@ enum SortOption {
 export class RideRequestOffersComponent implements OnInit {
 
   @Input()
-  rideRequest : RideRequest = new RideRequest();
-  offers : RideOffer[] = [];
+  rideRequest: RideRequest = new RideRequest();
+  offers: RideOffer[] = [];
   @Output()
   offerAccepted = new EventEmitter<void>();
   @Output()
   rideRequestDeleted = new EventEmitter<void>();
-  currentSelectedOffer : RideOffer | null = null;
-  currentSortOption : SortOption = SortOption.USERNAME;
-  isAsc : boolean = false;
+  currentSelectedOffer: RideOffer | null = null;
+  currentSortOption: SortOption = SortOption.USERNAME;
+  isAsc: boolean = false;
 
-  constructor(private offerService : RideOfferServiceService, private rideRequestService : RideRequestServiceService, private notificationService : NotificationServiceService) {
+  constructor(private offerService: RideOfferServiceService, private rideRequestService: RideRequestServiceService, private notificationService: NotificationServiceService) {
   }
 
   ngOnInit(): void {
@@ -47,14 +47,14 @@ export class RideRequestOffersComponent implements OnInit {
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
 
-    if(!username || !password) return;
-    if(this.currentSelectedOffer == null) return;
+    if (!username || !password) return;
+    if (this.currentSelectedOffer == null) return;
 
     this.offerService.acceptOffer(username, password, this.currentSelectedOffer.id).subscribe({
       next: (value) => {
         this.offerAccepted.emit();
       },
-      error: (error : HttpErrorResponse) => {
+      error: (error: HttpErrorResponse) => {
         console.log(error.error);
       }
     })
@@ -65,14 +65,14 @@ export class RideRequestOffersComponent implements OnInit {
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
 
-    if(!username || !password) return;
-    if(this.currentSelectedOffer == null) return;
+    if (!username || !password) return;
+    if (this.currentSelectedOffer == null) return;
 
     this.offerService.rejectOffer(username, password, this.currentSelectedOffer.id).subscribe({
       next: (value) => {
         this.getOffers();
       },
-      error: (error : HttpErrorResponse) => {
+      error: (error: HttpErrorResponse) => {
         console.log(error.error);
       }
     })
@@ -83,25 +83,25 @@ export class RideRequestOffersComponent implements OnInit {
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
 
-    if(!username || !password) return;
+    if (!username || !password) return;
 
     console.log(this.rideRequest);
 
     this.offerService.getOffers(username, password, this.rideRequest.id).subscribe({
       next: (value: RideOffer[]) => {
-        this.offers = value.filter((offer : RideOffer) => offer.status == OfferStatus.PENDING);
-        if(this.offers.find((rideOffer : RideOffer) => rideOffer.id == this.currentSelectedOffer?.id)
+        this.offers = value.filter((offer: RideOffer) => offer.status == OfferStatus.PENDING);
+        if (this.offers.find((rideOffer: RideOffer) => rideOffer.id == this.currentSelectedOffer?.id)
           == undefined) {
           this.currentSelectedOffer = null;
         }
       },
-      error: (error : HttpErrorResponse) => {
+      error: (error: HttpErrorResponse) => {
         console.log(error.error);
       }
     });
   }
 
-  sortRideRequests(sortOptionString : string) {
+  sortRideRequests(sortOptionString: string) {
     const sortOption = sortOptionString as SortOption;
 
     if (this.currentSortOption == sortOption) {
@@ -114,7 +114,7 @@ export class RideRequestOffersComponent implements OnInit {
     switch (sortOption) {
       case SortOption.USERNAME: {
         this.offers.sort((a, b) => {
-          if(this.isAsc)
+          if (this.isAsc)
             return this.compare(a.driver.username, b.driver.username);
 
           return this.compare(b.driver.username, a.driver.username);
@@ -124,7 +124,7 @@ export class RideRequestOffersComponent implements OnInit {
 
       case SortOption.RATING: {
         this.offers.sort((a, b) => {
-          if(this.isAsc)
+          if (this.isAsc)
             return this.compare(a.id, b.id);
 
           return this.compare(b.id, a.id);
@@ -133,7 +133,7 @@ export class RideRequestOffersComponent implements OnInit {
       }
       case SortOption.TOTALRIDES: {
         this.offers.sort((a, b) => {
-          if(this.isAsc)
+          if (this.isAsc)
             return this.compare(a.driver.totalRides, b.driver.totalRides);
 
           return this.compare(b.driver.totalRides, a.driver.totalRides);
@@ -142,7 +142,7 @@ export class RideRequestOffersComponent implements OnInit {
       }
       case SortOption.TOTALDISTANCE: {
         this.offers.sort((a, b) => {
-          if(this.isAsc)
+          if (this.isAsc)
             return this.compare(a.driver.totalDistance, b.driver.totalDistance);
 
           return this.compare(b.driver.totalDistance, a.driver.totalDistance);
@@ -152,14 +152,14 @@ export class RideRequestOffersComponent implements OnInit {
     }
   }
 
-  getSortSymbol(searchOption : string): string {
-    if(this.currentSortOption == searchOption) {
+  getSortSymbol(searchOption: string): string {
+    if (this.currentSortOption == searchOption) {
       return this.isAsc ? "↑" : "↓";
     }
     return "↑";
   }
 
-  onOfferClicked(offer : RideOffer) {
+  onOfferClicked(offer: RideOffer) {
     this.currentSelectedOffer = offer;
   }
 
@@ -171,24 +171,24 @@ export class RideRequestOffersComponent implements OnInit {
     const username = sessionStorage.getItem("username");
     const password = sessionStorage.getItem("password");
 
-    if(!username || !password) return;
+    if (!username || !password) return;
 
     this.rideRequestService.deleteActive(username, password).subscribe({
       next: (value) => {
         this.rideRequestDeleted.emit();
       },
-      error: (error : HttpErrorResponse) => {
+      error: (error: HttpErrorResponse) => {
         console.log(error.error);
       }
     });
   }
 
-  compare(a : any, b : any) : number {
+  compare(a: any, b: any): number {
     return a > b ? 1 : a < b ? -1 : 0;
   }
 
-  getDistanceString(distance : number) {
-    return distance.toString().replace(".", ",") + "km";
+  getDistanceString(distance: number) {
+    return (distance / 1000).toString().replace(".", ",") + "km";
   }
 
   onNewOffer() {
