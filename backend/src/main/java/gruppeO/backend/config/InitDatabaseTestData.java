@@ -122,7 +122,7 @@ public class InitDatabaseTestData {
                 newUser.setBirthDate(LocalDate.parse("2003-07-26"));
                 newUser.setRole(Role.CUSTOMER);
                 newUser.setRating(3.7);
-                newUser.setTotalRides(3);
+                newUser.setTotalRides(7);
                 newUser.setProfilePictureFile("");
                 newUser.setOtpVerified(true);
                 newUser.setLastVerificationDate(LocalDateTime.now());
@@ -217,7 +217,7 @@ public class InitDatabaseTestData {
                 newUser.setRole(Role.DRIVER);
                 newUser.setCarClass(CarClass.DELUXE);
                 newUser.setRating(3);
-                newUser.setTotalRides(0);
+                newUser.setTotalRides(2);
                 newUser.setProfilePictureFile("");
                 newUser.setOtpVerified(true);
                 newUser.setLastVerificationDate(LocalDateTime.now());
@@ -232,7 +232,7 @@ public class InitDatabaseTestData {
                 userRepository.save(newUser);
             }
 
-            rideHistoryTestData.createTestData();
+
             if (userservice.getUserByUsername("Markus1320").isEmpty()) {
 
                 User newUser = new User();
@@ -245,7 +245,7 @@ public class InitDatabaseTestData {
                 newUser.setRole(Role.DRIVER);
                 newUser.setCarClass(CarClass.DELUXE);
                 newUser.setRating(5);
-                newUser.setTotalRides(0);
+                newUser.setTotalRides(1);
                 newUser.setProfilePictureFile("");
                 newUser.setOtpVerified(true);
                 newUser.setLastVerificationDate(LocalDateTime.now());
@@ -257,7 +257,7 @@ public class InitDatabaseTestData {
 
                 userRepository.save(newUser);
             }
-            rideHistoryTestData.createTestData();
+
             if (userservice.getUserByUsername("Mr Bean").isEmpty()) {
 
                 User newUser = new User();
@@ -270,7 +270,7 @@ public class InitDatabaseTestData {
                 newUser.setRole(Role.DRIVER);
                 newUser.setCarClass(CarClass.SMALL);
                 newUser.setRating(5);
-                newUser.setTotalRides(0);
+                newUser.setTotalRides(1);
                 newUser.setProfilePictureFile("");
                 newUser.setOtpVerified(true);
                 newUser.setLastVerificationDate(LocalDateTime.now());
@@ -282,6 +282,7 @@ public class InitDatabaseTestData {
 
                 userRepository.save(newUser);
             }
+            rideHistoryTestData.createTestData();
 
             chatRoomTest.createTestData();
 

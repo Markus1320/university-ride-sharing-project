@@ -45,20 +45,11 @@ public class RideHistoryTestData {
         User kunde2 = userRepository.findById(3).orElseThrow();
         User kunde3 = userRepository.findById(4).orElseThrow();
         User kunde4 = userRepository.findById(5).orElseThrow();
+        User fahrerL= userRepository.findById(7).orElseThrow();
+        User fahrerM= userRepository.findById(8).orElseThrow();
+        User fahrerB= userRepository.findById(9).orElseThrow();
 
-        /*
-         * RideRequest req1 = new RideRequest();
-         * req1.setKundeRQ(kunde);
-         * req1.setFahrerRQ(fahrer);
-         * req1.setDistanceRQ(12.3 * 1000);
-         * req1.setDurationRQ(25.0 * 60);
-         * req1.setCustomerRating(5);
-         * req1.setDriverRating(4);
-         * req1.setPrice(BigDecimal.valueOf(10.00));
-         * req1.setStatus(RideRequestStatus.BEENDET);
-         * req1.setActive(true);
-         * req1.setCreatedDateTime(LocalDateTime.now());
-         */
+
 
         RideHistory history = new RideHistory();
         history.setFahrer(fahrer);
@@ -400,6 +391,87 @@ public class RideHistoryTestData {
         history18.setEndTime(LocalDateTime.of(2025, 9, 20, 10, 9));
         rideHistoryRepository.save(history18);
 
+
+        //RideHistory Lana
+        RideHistory history19 = new RideHistory();
+        history19.setFahrer(fahrerL);
+        history19.setBenutzernameFahrer(fahrerL.getUsername());
+        history19.setFirstNameFahrer(fahrerL.getFirstName());
+        history19.setLastNameFahrer(fahrerL.getLastName());
+        history19.setKunde(kunde3);
+        history19.setBenutzernameKunde(kunde3.getUsername());
+        history19.setFirstnameKunde(kunde3.getFirstName());
+        history19.setLastNameKunde(kunde3.getLastName());
+        history19.setDistance(5.3 * 1000);
+        history19.setDuration(89.0 * 60);
+        history19.setBewertungKunde(0);
+        history19.setBewertungFahrer(3);
+        history19.setPrice(BigDecimal.valueOf(50.00));
+        history19.setEndTime(LocalDateTime.of(2025, 7, 20, 10, 9));
+        rideHistoryRepository.save(history19);
+
+        RideHistory history20 = new RideHistory();
+        history20.setFahrer(fahrerL);
+        history20.setBenutzernameFahrer(fahrerL.getUsername());
+        history20.setFirstNameFahrer(fahrerL.getFirstName());
+        history20.setLastNameFahrer(fahrerL.getLastName());
+        history20.setKunde(kunde3);
+        history20.setBenutzernameKunde(kunde3.getUsername());
+        history20.setFirstnameKunde(kunde3.getFirstName());
+        history20.setLastNameKunde(kunde3.getLastName());
+        history20.setDistance(188.9 * 1000);
+        history20.setDuration(56.0 * 60);
+        history20.setBewertungKunde(0);
+        history20.setBewertungFahrer(3);
+        history20.setPrice(BigDecimal.valueOf(75.00));
+        history20.setEndTime(LocalDateTime.of(2025, 3, 20, 16, 13));
+        rideHistoryRepository.save(history20);
+
+
+
+        //RideHistory Markus
+        RideHistory history21 = new RideHistory();
+        history21.setFahrer(fahrerM);
+        history21.setBenutzernameFahrer(fahrerM.getUsername());
+        history21.setFirstNameFahrer(fahrerM.getFirstName());
+        history21.setLastNameFahrer(fahrerM.getLastName());
+        history21.setKunde(kunde3);
+        history21.setBenutzernameKunde(kunde3.getUsername());
+        history21.setFirstnameKunde(kunde3.getFirstName());
+        history21.setLastNameKunde(kunde3.getLastName());
+        history21.setDistance(125.3 * 1000);
+        history21.setDuration(44.0 * 60);
+        history21.setBewertungKunde(0);
+        history21.setBewertungFahrer(5);
+        history21.setPrice(BigDecimal.valueOf(50.00));
+        history21.setEndTime(LocalDateTime.of(2025, 11, 18, 10, 9));
+        rideHistoryRepository.save(history21);
+
+
+
+
+        //RideHistory Mr Bean
+
+        RideHistory history22 = new RideHistory();
+        history22.setFahrer(fahrerB);
+        history22.setBenutzernameFahrer(fahrerB.getUsername());
+        history22.setFirstNameFahrer(fahrerB.getFirstName());
+        history22.setLastNameFahrer(fahrerB.getLastName());
+        history22.setKunde(kunde3);
+        history22.setBenutzernameKunde(kunde3.getUsername());
+        history22.setFirstnameKunde(kunde3.getFirstName());
+        history22.setLastNameKunde(kunde3.getLastName());
+        history22.setDistance(18.3 * 1000);
+        history22.setDuration(66.0 * 60);
+        history22.setBewertungKunde(0);
+        history22.setBewertungFahrer(5);
+        history22.setPrice(BigDecimal.valueOf(53.00));
+        history22.setEndTime(LocalDateTime.of(2025, 12, 18, 10, 19));
+        rideHistoryRepository.save(history22);
+
+
+
+
         Bewertung eins = new Bewertung();
         eins.setKunde(fahrer);
         eins.setWert(2);
@@ -416,7 +488,7 @@ public class RideHistoryTestData {
         // rideHistoryService.saveMethod(req2);
         // rideHistoryService.saveMethod(req3);
         // rideHistoryService.saveMethod(req4);
-        System.out.println("Testdaten gespeichert!");
+       // System.out.println("Testdaten gespeichert!");
 
         // public void Bewertungtest(){
         User kundeM = userRepository.findById(1).orElseThrow();
@@ -445,9 +517,9 @@ public class RideHistoryTestData {
         // bewertungRepository.save(eins2);
 
         // Bewertung Lisa
-        User fahrerL = userRepository.findById(6).orElseThrow();
+        User fahrerLi = userRepository.findById(6).orElseThrow();
         Bewertung einsF = new Bewertung();
-        eins.setFahrer(fahrerL);
+        eins.setFahrer(fahrerLi);
         eins.setWert(2);
         bewertungRepository.save(einsF);
 
@@ -582,15 +654,68 @@ public class RideHistoryTestData {
         bewertungRepository.save(E2);
 
         var lisa_history = rideHistoryRepository.findAllByFahrer_Id(6);
+        double sum_distanceL = 0;
+        long sum_durationL = 0;
+
+        for (var histroy: lisa_history) {
+            sum_distanceL += histroy.getDistance();
+            sum_durationL += (long) histroy.getDuration();
+
+        }
+        fahrer.setDistanceDriver(sum_distanceL);
+        fahrer.setTotalDriveTime(sum_durationL);
+        userRepository.save(fahrer);
+
+        var lana_history = rideHistoryRepository.findAllByFahrer_Id(7);
         double sum_distance = 0;
         long sum_duration = 0;
-        for (var histroy: lisa_history) {
+        for (var histroy: lana_history) {
             sum_distance += histroy.getDistance();
-            sum_duration += histroy.getDuration();
+            sum_duration += (long) histroy.getDuration();
         }
-        fahrer.setDistanceDriver(sum_distance);
-        fahrer.setTotalDriveTime(sum_duration);
-        userRepository.save(fahrer);
+        fahrerL.setDistanceDriver(sum_distance);
+        fahrerL.setTotalDriveTime(sum_duration);
+        userRepository.save(fahrerL);
+        var bean_history = rideHistoryRepository.findAllByFahrer_Id(9);
+        double sum_distanceB = 0;
+        long sum_durationB = 0;
+        for (var histroy: bean_history) {
+            sum_distanceB += histroy.getDistance();
+            sum_durationB+= (long) histroy.getDuration();
+        }
+        fahrerB.setDistanceDriver(sum_distanceB);
+        fahrerB.setTotalDriveTime(sum_durationB);
+        userRepository.save(fahrerB);
+        var markus_history = rideHistoryRepository.findAllByFahrer_Id(8);
+        double sum_distanceM = 0;
+        long sum_durationM = 0;
+        for (var histroy: markus_history) {
+            sum_distanceM += histroy.getDistance();
+            sum_durationM+= (long) histroy.getDuration();
+        }
+        fahrerM.setDistanceDriver(sum_distanceM);
+        fahrerM.setTotalDriveTime(sum_durationM);
+        userRepository.save(fahrerM);
+//Bwertung Fahrer
+        User Lana= userRepository.findById(7).orElseThrow();
+        Bewertung FL=new Bewertung();
+        FL.setFahrer(Lana);
+        FL.setWert(3);
+        bewertungRepository.save(FL);
+        Bewertung FL1=new Bewertung();
+        FL1.setFahrer(Lana);
+        FL1.setWert(3);
+        bewertungRepository.save(FL1);
+User Markus= userRepository.findById(8).orElseThrow();
+        Bewertung FM=new Bewertung();
+        FM.setFahrer(Markus);
+        FM.setWert(5);
+        bewertungRepository.save(FM);
+User Bean= userRepository.findById(9).orElseThrow();
+        Bewertung FB=new Bewertung();
+        FB.setFahrer(Bean);
+        FB.setWert(5);
+        bewertungRepository.save(FB);
 
         System.out.println("Testdaten gespeichert!");
     }
