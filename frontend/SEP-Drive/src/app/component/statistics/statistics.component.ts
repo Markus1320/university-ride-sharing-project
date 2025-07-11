@@ -104,7 +104,7 @@ export class StatisticsComponent implements OnInit {
 
   round(x : number) {
     x *= 1000;
-    x = Math.round(x);
+    x = Math.floor(x);
     return x/1000;
   }
 

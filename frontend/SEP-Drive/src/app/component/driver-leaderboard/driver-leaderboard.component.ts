@@ -158,7 +158,7 @@ export class DriverLeaderboardComponent implements OnInit {
 
   round(x : number, length : number) {
     x *= 10^length;
-    x = Math.round(x);
+    x = Math.floor(x);
     return x/10^length;
   }
   getSortOptions() {
