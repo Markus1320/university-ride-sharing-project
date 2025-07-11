@@ -11,9 +11,9 @@ export function getDurationString(duration : number) {
   let seconds = Math.floor((mins - roundedMins) * 60);
 
   let secondsString = seconds > 0 ? (seconds + "s") : "";
-  let daysString = days > 0 ? (days + "d" + (hours > 0 || mins > 0 || seconds > 0) ? ", " : "") : "";
-  let hoursString = roundedHours > 0 ? (roundedHours + "h" + (mins > 0 || seconds > 0) ? ", " : "") : "";
-  let minsString = roundedMins > 0 ? (roundedMins + "min" + (seconds > 0) ? ", " : "") : "";
+  let daysString = days > 0 ? (days + "d" + (hours > 0 || mins > 0 || seconds > 0 ? ", " : "")) : "";
+  let hoursString = roundedHours > 0 ? (roundedHours + "h" + (mins > 0 || seconds > 0 ? ", " : "")) : "";
+  let minsString = roundedMins > 0 ? (roundedMins + "min" + (seconds > 0 ? ", " : "")) : "";
 
   return seconds == 0 && mins == 0 && hours == 0 && days == 0 ? "0" : daysString + hoursString + minsString + secondsString;
 }
