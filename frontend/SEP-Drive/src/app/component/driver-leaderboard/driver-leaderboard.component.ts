@@ -153,7 +153,7 @@ export class DriverLeaderboardComponent implements OnInit {
   }
 
   getDurationString(duration : number) {
-    return getDurationString(duration*60);
+    return getDurationString(duration);
   }
 
   round(x : number) {

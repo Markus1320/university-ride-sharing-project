@@ -23,7 +23,7 @@ export class StatisticsComponent implements OnInit {
 
   data : any = [];
   colorScheme = 'vivid';
-  rangeOption : RangeOption = RangeOption.DAILY;
+  rangeOption : RangeOption = RangeOption.MONTHLY;
   statisticOption : StatisticOption = StatisticOption.MONEY;
   selectedMonth : string = "Januar";
   selectedYear : number = 2025;
@@ -96,10 +96,16 @@ export class StatisticsComponent implements OnInit {
   getStatisticValue(statistic : Statistics) {
     switch (this.statisticOption) {
       case StatisticOption.MONEY: return statistic.earnings;
-      case StatisticOption.DISTANCE: return statistic.distance;
-      case StatisticOption.DURATION: return statistic.duration;
+      case StatisticOption.DISTANCE: return this.round(statistic.distance / 1000);
+      case StatisticOption.DURATION: return this.round(statistic.duration/60/60);
       case StatisticOption.RATING: return statistic.rating;
     }
+  }
+
+  round(x : number) {
+    x *= 1000;
+    x = Math.round(x);
+    return x/1000;
   }
 
   onRangeOptionChanged() {
