@@ -1,0 +1,18 @@
+export function getDurationString(seconds : number) {
+  let inMins = seconds / 60;
+  let inHours =  inMins / 60;
+  let inDays = inHours / 24;
+
+  let days = Math.floor(inDays);
+  let hours = (inDays - days) * 24;
+  let roundedHours = Math.floor(hours);
+  let mins = (hours - roundedHours) * 60;
+  let roundedMins = Math.floor(mins);
+  let seconds = Math.floor((mins - roundedMins) * 60);
+
+  let daysString = days > 0 ? (days + "d, ") : "";
+  let hoursString = roundedHours > 0 ? (roundedHours + "h, ") : "";
+  let minsString = roundedMins > 0 ? (roundedMins + "min, ") : "";
+
+  return daysString + hoursString + minsString + seconds + "s";
+}
