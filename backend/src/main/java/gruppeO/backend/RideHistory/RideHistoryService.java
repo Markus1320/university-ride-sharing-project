@@ -6,6 +6,7 @@ import gruppeO.backend.benutzerverwaltung.*;
 import org.springframework.stereotype.Service;
 
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +42,6 @@ public void saveMethod(RideRequest rideRequest) {
     rideHistory.setLastNameFahrer(rideRequest.getFahrerRQ().getLastName());
 
     //andere
-
     rideHistory.setEndTime(LocalDateTime.now());
     rideHistory.setPrice(rideRequest.getPrice());
     rideHistory.setDuration(rideRequest.getDurationRQ());
@@ -55,8 +55,15 @@ public void saveMethod(RideRequest rideRequest) {
   User fahrer=rideRequest.getFahrerRQ();
   fahrer.setTotalRides(fahrer.getTotalRides() + 1);
   fahrer.setDistanceDriver(fahrer.getDistanceDriver() +rideRequest.getDistanceRQ());
+
   fahrer.setTotalDriveTime(fahrer.getTotalDriveTime() + Math.round(rideRequest.getDurationRQ()));
- //speichern der neuen Anzahl der Gesamtfahrten+gefahrene Distanz Fahrer
+// Umsatz addieren
+    BigDecimal currentEarnings = fahrer.getTotalEarnings() != null ? fahrer.getTotalEarnings() : BigDecimal.ZERO;
+    BigDecimal ridePrice = rideRequest.getPrice() != null ? rideRequest.getPrice() : BigDecimal.ZERO;
+    fahrer.setTotalEarnings(currentEarnings.add(ridePrice));
+
+
+    //speichern der neuen Anzahl der Gesamtfahrten+gefahrene Distanz Fahrer
   userRepository.save(kunde);
   userRepository.save(fahrer);
     //speichern

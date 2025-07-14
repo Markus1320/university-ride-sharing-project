@@ -6,6 +6,7 @@ import gruppeO.backend.Account.Account;
 import gruppeO.backend.benutzerverwaltung.userprofile.CarClass;
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import java.time.LocalDateTime;
@@ -39,6 +40,7 @@ public class User {
     private double totalRatings;
     private double distanceDriver;
     private long totalDriveTime;
+    private BigDecimal totalEarnings = BigDecimal.ZERO;
     // Als Base64 encodiert
     @Lob
     private String profilePictureFile;
@@ -82,6 +84,14 @@ public class User {
         this.totalRatings = totalRatings;
         this.carClass = carClass;
         this.account = account;
+    }
+
+    public BigDecimal getTotalEarnings() {
+        return totalEarnings;
+    }
+
+    public void setTotalEarnings(BigDecimal totalEarnings) {
+        this.totalEarnings = totalEarnings;
     }
 
     public Long getId() {

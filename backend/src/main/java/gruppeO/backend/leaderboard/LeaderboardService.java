@@ -36,7 +36,8 @@ public class LeaderboardService {
                         user.getRating(),
                         user.getTotalDriveTime(),
                         user.getTotalRides(),
-                        user.getAccount().getBalance().doubleValue()
+                        user.getTotalEarnings()
+
                 );
                 leaderboard.add(dto);
             }

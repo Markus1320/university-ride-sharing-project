@@ -2,6 +2,8 @@ package gruppeO.backend.leaderboard;
 
 import gruppeO.backend.benutzerverwaltung.UserDTO;
 
+import java.math.BigDecimal;
+
 public class LeaderboardDTO {
 
     private UserDTO user;
@@ -9,9 +11,10 @@ public class LeaderboardDTO {
     private double averageRating;
     private long totalDriveTime;
     private int totalRides;
-    private double totalEarnings;
+    private BigDecimal totalEarnings;
 
-    public LeaderboardDTO(UserDTO user, double totalDistance, double averageRating, long totalDriveTime, int totalRides, double totalEarnings) {
+
+    public LeaderboardDTO(UserDTO user, double totalDistance, double averageRating, long totalDriveTime, int totalRides, BigDecimal totalEarnings) {
         this.user = user;
         this.totalDistance = totalDistance;
         this.averageRating = averageRating;
@@ -40,7 +43,7 @@ public class LeaderboardDTO {
         return totalRides;
     }
 
-    public double getTotalEarnings() {
+    public BigDecimal getTotalEarnings() {
         return totalEarnings;
     }
 }

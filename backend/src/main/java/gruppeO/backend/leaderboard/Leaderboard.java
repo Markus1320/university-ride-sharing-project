@@ -3,6 +3,8 @@ package gruppeO.backend.leaderboard;
 import gruppeO.backend.benutzerverwaltung.User;
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 @Entity
 public class Leaderboard {
 
@@ -17,11 +19,11 @@ public class Leaderboard {
     private double averageRating;
     private long totalDriveTime;
     private int totalRides;
-    private double totalEarnings;
+    private BigDecimal totalEarnings;
 
     public Leaderboard() {}
 
-    public Leaderboard(User user, double totalDistance, double averageRating, long totalDriveTime, int totalRides, double totalEarnings) {
+    public Leaderboard(User user, double totalDistance, double averageRating, long totalDriveTime, int totalRides, BigDecimal totalEarnings) {
         this.user = user;
         this.totalDistance = totalDistance;
         this.averageRating = averageRating;
@@ -54,10 +56,6 @@ public class Leaderboard {
         return totalRides;
     }
 
-    public double getTotalEarnings() {
-        return totalEarnings;
-    }
-
     public void setTotalDistance(double totalDistance) {
         this.totalDistance = totalDistance;
     }
@@ -74,7 +72,11 @@ public class Leaderboard {
         this.totalRides = totalRides;
     }
 
-    public void setTotalEarnings(double totalEarnings) {
+    public BigDecimal getTotalEarnings() {
+        return totalEarnings;
+    }
+
+    public void setTotalEarnings(BigDecimal totalEarnings) {
         this.totalEarnings = totalEarnings;
     }
 }
