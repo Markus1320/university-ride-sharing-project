@@ -2,6 +2,7 @@ package gruppeO.backend;
 
 import gruppeO.backend.RideHistory.RideHistory;
 import gruppeO.backend.RideHistory.RideHistoryRepository;
+import gruppeO.backend.Statistic.DailyStatisticDTO;
 import gruppeO.backend.Statistic.MonthlyStatisticDTO;
 import gruppeO.backend.Statistic.StatisticsService;
 import org.junit.jupiter.api.Test;
@@ -28,6 +29,8 @@ public class StatisticsServiceTest {
 
     @Test
     void shouldCalculateMonthlyStatisticsCorrectly() {
+        String username = "Anna";
+
         // Zwei Fahrten im Januar
         RideHistory ride1 = new RideHistory();
         ride1.setEndTime(LocalDateTime.of(2025, 1, 10, 14, 0));
@@ -43,12 +46,13 @@ public class StatisticsServiceTest {
         ride2.setDuration(10);
         ride2.setBewertungFahrer(4);
 
-        when(rideHistoryRepository.findByEndTimeBetween(
+        when(rideHistoryRepository.findByBenutzernameFahrerAndEndTimeBetween(
+                username,
                 LocalDateTime.of(2025, 1, 1, 0, 0),
                 LocalDateTime.of(2026, 1, 1, 0, 0)
         )).thenReturn(List.of(ride1, ride2));
 
-        List<MonthlyStatisticDTO> result = statisticsService.getMonthlyStatistics(2025);
+        List<MonthlyStatisticDTO> result = statisticsService.getMonthlyStatistics(username, 2025);
 
         assertEquals(1, result.size());
 

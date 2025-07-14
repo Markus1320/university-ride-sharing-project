@@ -19,12 +19,12 @@ public class StatisticsService {
     }
 
 
-    public List<MonthlyStatisticDTO> getMonthlyStatistics(int year) {
+    public List<MonthlyStatisticDTO> getMonthlyStatistics(String username, int year) {
 
         LocalDateTime start = LocalDateTime.of(year, 1, 1, 0, 0);
         LocalDateTime end = LocalDateTime.of(year + 1, 1, 1, 0, 0);
 
-        List<RideHistory> rides = rideHistoryRepository.findByEndTimeBetween(start, end);
+        List<RideHistory> rides = rideHistoryRepository.findByBenutzernameFahrerAndEndTimeBetween(username, start, end);
 
         // Gruppierung nach Monat
         Map<Integer, List<RideHistory>> grouped = rides.stream()
@@ -68,11 +68,11 @@ public class StatisticsService {
     }
 
 
-    public List<DailyStatisticDTO> getDailyStatistics(int month, int year) {
+    public List<DailyStatisticDTO> getDailyStatistics(String username, int month, int year) {
         LocalDateTime start = LocalDateTime.of(year, month, 1, 0, 0);
         LocalDateTime end = start.plusMonths(1); // nächster Monat
 
-        List<RideHistory> rides = rideHistoryRepository.findByEndTimeBetween(start, end);
+        List<RideHistory> rides = rideHistoryRepository.findByBenutzernameFahrerAndEndTimeBetween(username, start, end);
 
         // Gruppierung nach Tagen
         Map<Integer, List<RideHistory>> grouped = rides.stream()

@@ -30,7 +30,9 @@ public class StatisticsController {
                 throw new IllegalArgumentException("Ungültiges Jahr");
             }
 
-            List<MonthlyStatisticDTO> statistics = statisticsService.getMonthlyStatistics(year);
+            String username = principal.getName();
+
+            List<MonthlyStatisticDTO> statistics = statisticsService.getMonthlyStatistics(username, year);
 
             return ResponseEntity.ok(statistics);
 
@@ -56,7 +58,9 @@ public class StatisticsController {
                 throw new IllegalArgumentException("Ungültiges Jahr");
             }
 
-            List<DailyStatisticDTO> statistics = statisticsService.getDailyStatistics(month, year);
+            String username = principal.getName();
+
+            List<DailyStatisticDTO> statistics = statisticsService.getDailyStatistics(username, month, year);
 
             return ResponseEntity.ok(statistics);
 

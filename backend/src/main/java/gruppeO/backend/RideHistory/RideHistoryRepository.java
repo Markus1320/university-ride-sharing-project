@@ -13,6 +13,6 @@ public interface RideHistoryRepository extends JpaRepository<RideHistory, Long> 
     List<RideHistory> findAllByKunde_Id(long id);
     List<RideHistory> findAllByFahrer_Id(long id);
     Optional <RideHistory>findByRideRequestid(long id);
-    List<RideHistory> findByEndTimeBetween(LocalDateTime start, LocalDateTime end);
+    List<RideHistory> findByBenutzernameFahrerAndEndTimeBetween(String username, LocalDateTime start, LocalDateTime end);
 
 }
