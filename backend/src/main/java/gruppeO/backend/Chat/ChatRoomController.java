@@ -37,15 +37,14 @@ public class ChatRoomController {
 
         if (user.isPresent()) {
             UserDTO dto=userService.toDTO(user.get());
-            try {
+
                 Map<String, List<MessageDTO>> AllMessages = chatRoomService.getAllMessages(dto);
                 return new ResponseEntity<>(AllMessages, HttpStatus.OK);
-            } catch (Exception e) {
-                return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
-            }
-        }
 
-        return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
+        }else {
+
+            return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
+        }
     }
 
 
