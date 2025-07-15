@@ -58,9 +58,22 @@ public void saveMethod(RideRequest rideRequest) {
 
   fahrer.setTotalDriveTime(fahrer.getTotalDriveTime() + Math.round(rideRequest.getDurationRQ()));
 // Umsatz addieren
-    BigDecimal currentEarnings = fahrer.getTotalEarnings() != null ? fahrer.getTotalEarnings() : BigDecimal.ZERO;
-    BigDecimal ridePrice = rideRequest.getPrice() != null ? rideRequest.getPrice() : BigDecimal.ZERO;
+    BigDecimal currentEarnings;
+    if (fahrer.getTotalEarnings() != null) {
+        currentEarnings = fahrer.getTotalEarnings();
+    } else {
+        currentEarnings = BigDecimal.ZERO;
+    }
+
+    BigDecimal ridePrice;
+    if (rideRequest.getPrice() != null) {
+        ridePrice = rideRequest.getPrice();
+    } else {
+        ridePrice = BigDecimal.ZERO;
+    }
+
     fahrer.setTotalEarnings(currentEarnings.add(ridePrice));
+
 
 
     //speichern der neuen Anzahl der Gesamtfahrten+gefahrene Distanz Fahrer
