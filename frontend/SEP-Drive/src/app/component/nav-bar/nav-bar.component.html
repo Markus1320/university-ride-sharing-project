@@ -2,7 +2,7 @@
   <a class="nav-bar-button" routerLink="ride-request">Fahrtanfrage</a>
   <a class="nav-bar-button" routerLink="user-profiles">Benutzer</a>
   <a class="nav-bar-button" routerLink="leaderboard">Leaderboard</a>
-  <a class="nav-bar-button" routerLink="statistics">Statistiken</a>
+  <a *ngIf="user && user.role == driverRole" class="nav-bar-button" routerLink="statistics">Statistiken</a>
 
   <div class="nav-bar-gap"></div>
 

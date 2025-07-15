@@ -20,6 +20,7 @@ export class NavBarComponent implements OnInit{
   notifications : Notification[] = [];
   showNotificationsModal : boolean = false;
   unreadCount : number = 0;
+  driverRole: UserRole = UserRole.DRIVER;
 
   constructor(private router : Router, private userService : UserServiceService,
               private notificationService : NotificationServiceService,
