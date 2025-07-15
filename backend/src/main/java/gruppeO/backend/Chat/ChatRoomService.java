@@ -9,7 +9,7 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.*;
-import java.util.stream.Collectors;
+
 
 
 @Service
@@ -61,10 +61,12 @@ public class ChatRoomService {
 
 
     public List<MessageDTO> toMessageDTOList(List<Message> messages) {
-       return messages.stream().map(this::toMessageDTO).collect(Collectors.toList());
+
+        return messages.stream().map(this::toMessageDTO).toList();
     }
 
-    //sammeln der bereits gesendete Nachrichten
+
+    //sammeln der bereits gesendeten Nachrichten
     public Map<String, List<MessageDTO>> getAllMessages(UserDTO user) {
 
         List<ChatRoom> chatRooms;

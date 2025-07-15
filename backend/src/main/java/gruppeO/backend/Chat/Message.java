@@ -1,11 +1,6 @@
 package gruppeO.backend.Chat;
-
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import gruppeO.backend.benutzerverwaltung.User;
 import jakarta.persistence.*;
-
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -19,7 +14,7 @@ public class Message {
    private LocalDateTime date;
 
     @ManyToOne
-    @JsonBackReference
+
     private ChatRoom chatRoom;
 
     @ManyToOne

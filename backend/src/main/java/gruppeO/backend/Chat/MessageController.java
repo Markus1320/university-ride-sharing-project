@@ -15,13 +15,13 @@ public class MessageController {
 private final MessageService messageService;
 private final UserService Userservice;
 private final SimpMessagingTemplate messagingTemplate;
-private final ChatRoomService chatRoomService;
 
-public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate, ChatRoomService chatRoomService) {
+
+public MessageController(MessageService messageService,UserService Userservice, SimpMessagingTemplate messagingTemplate) {
     this.messageService = messageService;
     this.Userservice = Userservice;
     this.messagingTemplate = messagingTemplate;
-    this.chatRoomService = chatRoomService;
+
 
 }
 
@@ -61,7 +61,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
     User sender=this.Userservice.getUserByUsername(principal.getName()).orElseThrow(() -> new IllegalArgumentException("Der Sender konnte nicht gefunden"));
 
       try{
-          System.out.println("wird bearbeitet.....");
+          System.out.println("wird bearbeitet");
 
           messageService.editMessage(messageedit);
           String tosend=messageService.findUser(sender.getUsername(),messageedit.getChatRoomid());
@@ -87,7 +87,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
     User sender=this.Userservice.getUserByUsername(principal.getName()).orElseThrow(()-> new IllegalArgumentException("Der Sender konnte nicht gefunden"));
 
         try {
-            System.out.println("wird gelöscht....");
+            System.out.println("wird gelöscht");
 
             messageService.deleteMessage(messagedelete);
             String tosend = messageService.findUser(sender.getUsername(), messagedelete.getChatRoomid());
@@ -98,7 +98,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
         catch(Exception e){
            MessageDTO error = new MessageDTO();
            error.setContent(e.getMessage());
-            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat/edited",error);
+            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat/deleted",error);
         }
 
 
@@ -124,7 +124,7 @@ public MessageController(MessageService messageService,UserService Userservice, 
         }
         catch (Exception e) {
 
-            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/read",e.getMessage());
+            messagingTemplate.convertAndSendToUser(sender.getUsername(),"/topic/chat/read",e.getMessage());
         }
 
     }

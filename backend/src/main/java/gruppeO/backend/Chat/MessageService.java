@@ -4,7 +4,6 @@ import gruppeO.backend.benutzerverwaltung.Role;
 import gruppeO.backend.benutzerverwaltung.User;
 import gruppeO.backend.benutzerverwaltung.UserRepository;
 import gruppeO.backend.rideoffer.RideOfferRepository;
-import gruppeO.backend.rideoffer.RideOfferService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
@@ -17,38 +16,35 @@ public class MessageService {
     private final ChatRoomRepository chatRoomRepository;
     private final UserRepository userRepository;
     private final ChatRoomService chatRoomService;
-    private final RideOfferRepository rideOfferRepository;
 
-    public MessageService(MessageRepository messageRepository, ChatRoomRepository chatRoomRepository, UserRepository userRepository, ChatRoomService chatRoomService,RideOfferService rideOfferService,RideOfferRepository rideOfferRepository) {
+
+    public MessageService(MessageRepository messageRepository, ChatRoomRepository chatRoomRepository, UserRepository userRepository, ChatRoomService chatRoomService,RideOfferRepository rideOfferRepository) {
         this.messageRepository = messageRepository;
         this.chatRoomRepository = chatRoomRepository;
         this.userRepository = userRepository;
         this.chatRoomService = chatRoomService;
-        this.rideOfferRepository = rideOfferRepository;
+
 
     }
 
     @Transactional
     public MessageDTO sendMessage(MessageDTO message){
-        Optional<ChatRoom> chatRoom = chatRoomRepository.findById(message.getChatRoomid());
-       Optional<User>  sender= userRepository.findByUsername(message.getSender());
-       Optional<User>  receiver= userRepository.findByUsername(message.getReceiver());
+        ChatRoom chatRoom = chatRoomRepository.findById(message.getChatRoomid()).orElseThrow(()->new IllegalArgumentException("Chatroom existiert nicht!"));
+       User sender= userRepository.findByUsername(message.getSender()).orElseThrow(()->new IllegalArgumentException("Sender existiert nicht!"));
+       User  receiver= userRepository.findByUsername(message.getReceiver()).orElseThrow(()->new IllegalArgumentException("Receiver existiert nicht!"));
 
 
-        if (chatRoom.isPresent()&&sender.isPresent()&&receiver.isPresent()) {
-            //rideOfferRepository.findByFahrerRQAndStatus(chatRoom.get().getFahrer(), OfferStatus.PENDING).orElseThrow(()->new RuntimeException("Sie haben kein Angebot vorliegen und können keine Nachrichten schicken"));
+
             Message messagesave = new Message();
             messagesave.setContent(message.getContent());
-            messagesave.setChatRoom(chatRoom.get());
+            messagesave.setChatRoom(chatRoom);
             messagesave.setIsRead(false);
-            messagesave.setSender(sender.get());
+            messagesave.setSender(sender);
             messagesave.setDate(LocalDateTime.now());
-            messagesave.setReceiver(receiver.get());
+            messagesave.setReceiver(receiver);
             messageRepository.save(messagesave);
             return chatRoomService.toMessageDTO(messagesave);
-        } else {
-            throw new IllegalArgumentException("Es existiert kein ChatRoom");
-        }
+
 
 
     }
