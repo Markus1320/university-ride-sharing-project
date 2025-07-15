@@ -11,6 +11,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Component
 public class RideHistoryTestData {
@@ -716,6 +717,20 @@ User Bean= userRepository.findById(9).orElseThrow();
         FB.setFahrer(Bean);
         FB.setWert(5);
         bewertungRepository.save(FB);
+
+        List<User> users = userRepository.findAll();
+        for (var user: users) {
+            if (user.getRole() == Role.CUSTOMER) {
+                continue;
+            }
+            List<RideHistory> history_list = rideHistoryRepository.findAllByFahrer_Id(user.getId());
+            BigDecimal sum = BigDecimal.ZERO;
+            for (var history_entry: history_list) {
+               sum = sum.add(history_entry.getPrice());
+            }
+            user.setTotalEarnings(sum);
+            userRepository.save(user);
+        }
 
         System.out.println("Testdaten gespeichert!");
     }
