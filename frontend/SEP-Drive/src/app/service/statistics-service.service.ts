@@ -18,7 +18,7 @@ export class StatisticsServiceService {
     return this.http.get(backendUrl + "/api/statistics/daily?month=" + month + "&year=" + year, {headers: header}).pipe(map((json) => {
       const array = json as any[];
       let statistics : Statistics[] = [];
-      for(let i = 0; i < this.getMonthDayCount(month, year); i++) {
+      for(let i = 1; i <= this.getMonthDayCount(month, year); i++) {
         const statisticJson = array.find((element) => {
           return element.day == i;
         });
@@ -37,11 +37,10 @@ export class StatisticsServiceService {
     return this.http.get(backendUrl + "/api/statistics/monthly?year=" + year, {headers: header}).pipe(map((json) => {
       const array = json as any[];
       let statistics : Statistics[] = [];
-      for(let i = 0; i < 12; i++) {
+      for(let i = 1; i <= 12; i++) {
         const statisticJson = array.find((element) => {
           return element.month == i;
         });
-
         if(statisticJson == undefined) statistics.push(new Statistics());
         else statistics.push(this.parseStatistic(statisticJson));
       }
