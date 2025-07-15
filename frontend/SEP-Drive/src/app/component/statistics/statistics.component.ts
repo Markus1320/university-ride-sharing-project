@@ -96,7 +96,7 @@ export class StatisticsComponent implements OnInit {
   getStatisticValue(statistic : Statistics) {
     switch (this.statisticOption) {
       case StatisticOption.MONEY: return statistic.earnings;
-      case StatisticOption.DISTANCE: return this.round(statistic.distance / 1000);
+      case StatisticOption.DISTANCE: return this.round(statistic.distance/1000);
       case StatisticOption.DURATION: return this.round(statistic.duration/60/60);
       case StatisticOption.RATING: return statistic.rating;
     }
