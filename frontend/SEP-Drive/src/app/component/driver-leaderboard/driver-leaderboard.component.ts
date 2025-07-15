@@ -55,7 +55,7 @@ export class DriverLeaderboardComponent implements OnInit {
 
   onSearchTextChanged() {
     this.drivers = this.allDrivers.filter((value) => {
-      return (value.user.firstName+value.user.lastName).toLowerCase().includes(this.searchText.toLowerCase());
+      return (value.user.firstName+value.user.lastName).toLowerCase().includes(this.searchText.trim().toLowerCase());
     });
   }
 
