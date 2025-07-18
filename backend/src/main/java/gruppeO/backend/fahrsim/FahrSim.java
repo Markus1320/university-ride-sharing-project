@@ -193,8 +193,6 @@ public class FahrSim extends Thread {
 			waypointCoords.add(routeCoords[waypoint_indices[i]]);
 		}
 		
-		System.out.println(firstIndex + " " + Arrays.toString(waypoint_indices) + " " +Arrays.deepToString(waypointCoords.toArray(new double[0][])));
-		System.out.println(routeCoords[firstIndex]);
 		return waypointCoords.toArray(new double[0][]);
 	}
 

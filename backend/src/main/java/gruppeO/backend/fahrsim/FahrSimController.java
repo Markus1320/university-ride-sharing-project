@@ -92,7 +92,7 @@ public class FahrSimController {
 	}
 
 	@GetMapping("/api/fahrsim/getRemainingWaypointCoords")
-	ResponseEntity<double[][]> getRemainingWaypointCoords(Principal principal) {
+	ResponseEntity<?> getRemainingWaypointCoords(Principal principal) {
 		FahrSim fahrSim;
 		try {
 			User user = userRepository.findByUsername(principal.getName())
@@ -101,7 +101,7 @@ public class FahrSimController {
 
 			fahrSim = fahrSimContainer.getFahrSimByUserId(userId);
 		} catch (Exception e) {
-			return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+			return new ResponseEntity<String>(e.getMessage(), HttpStatus.BAD_REQUEST);
 		}
 
 		double[][] result = fahrSim.getRemainingWaypointCoords();
@@ -122,7 +122,7 @@ public class FahrSimController {
 			}
 
 			fahrSim = fahrSimContainer.getFahrSimByUserId(userId);
-			if (!fahrSim.isSimPaused()) {
+			if (!fahrSim.isSimRunning()) {
 				throw new IllegalArgumentException("Die Fahrt hat noch nicht begonnen!");
 			}
 			if (!fahrSim.isSimPaused()) {
@@ -140,16 +140,16 @@ public class FahrSimController {
 
 			newPrice = rideRequestService.calculatePrice(fahrSim.getCarClass(), newRouteInfo.getDistance());
 			Account customerAccount = user.getAccount();
-			if (newPrice.compareTo(customerAccount.getBalance()) == 1) {
+			if (newPrice.compareTo(customerAccount.getBalance()) > 0) {
 				throw new IllegalArgumentException("Sie haben nicht genug Guthaben!");
 			}
 
 		} catch (Exception e) {
-			return ResponseEntity.badRequest().body(e.getMessage());
+			return new ResponseEntity<String>(e.getMessage(), HttpStatus.BAD_REQUEST);
 		}
 
 		fahrSim.recalculate(newRouteInfo, newPrice);
-		return ResponseEntity.ok(new RecalculateResponse(newPrice, newRouteInfo.getDistance(), newRouteInfo.getDuration()));
+		return new ResponseEntity<RecalculateResponse>(new RecalculateResponse(newPrice, newRouteInfo.getDistance(), newRouteInfo.getDuration()), HttpStatus.OK);
 
 	}
 }
